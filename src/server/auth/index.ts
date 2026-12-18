@@ -5,7 +5,16 @@ import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { z } from "zod";
 import { hasPermission, parseRoles, type Permission, type Role } from "@/domain/permissions";
+import { env } from "@/lib/env";
 import { auth } from "./config";
+
+/**
+ * Better Auth se niega a arrancar en producción sin BETTER_AUTH_SECRET. Sin él, la parte pública
+ * de la tienda (catálogo, carrito) debe seguir funcionando: se comporta como si nadie hubiera
+ * iniciado sesión y las páginas de cuenta llevan a /entrar.
+ */
+export const authConfigured = Boolean(env.BETTER_AUTH_SECRET) || process.env.NODE_ENV !== "production";
+let warnedMissingSecret = false;
 
 /**
  * Funciones de autenticación para Server Components y Server Actions.
@@ -31,6 +40,11 @@ const ROLE_PRIORITY: Role[] = ["admin", "support", "customer"];
 
 /** Usuario de la sesión actual, o null. Se deduplica por petición. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  if (!authConfigured) {
+    if (!warnedMissingSecret) console.error("[auth] Falta BETTER_AUTH_SECRET: las cuentas están desactivadas.");
+    warnedMissingSecret = true;
+    return null;
+  }
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
   const u = session.user as typeof session.user & { role?: string | null; phone?: string | null; documentType?: string | null; documentNumber?: string | null; banned?: boolean | null };
@@ -97,6 +111,9 @@ const MESSAGES: Record<string, string> = {
 };
 
 function toResult(error: unknown): AuthResult {
+  if (!authConfigured) {
+    return { ok: false, code: "AUTH_NOT_CONFIGURED", error: "Las cuentas de cliente todavía no están activadas. Inténtalo más tarde." };
+  }
   if (error instanceof APIError) {
     const code = (error.body as { code?: string } | undefined)?.code ?? (error.status === 429 ? "TOO_MANY_REQUESTS" : undefined);
     return { ok: false, code, error: (code && MESSAGES[code]) || "No pudimos completar la operación. Inténtalo de nuevo." };
