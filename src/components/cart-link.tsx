@@ -9,7 +9,7 @@ export function CartLinkShell({ count }: { count?: number }) {
     <Link
       href="/carrito"
       aria-label={label}
-      className={`relative flex h-11 items-center gap-2 rounded-full px-3 hover:bg-stone-100 ${focusRing}`}
+      className={`relative flex h-11 items-center gap-2 rounded-sm px-3 hover:text-brand ${focusRing}`}
     >
       <CartIcon />
       <span className="hidden text-sm sm:inline">Carrito</span>

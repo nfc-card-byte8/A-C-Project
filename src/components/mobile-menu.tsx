@@ -51,6 +51,7 @@ export function MobileMenu({ categories }: Props) {
             <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-stone-500">Categorías</p>
             <ul>
               <MenuLink href="/productos">Todos los productos</MenuLink>
+              <MenuLink href="/ofertas">Ofertas</MenuLink>
               {categories.map((c) => (
                 <MenuLink key={c.slug} href={`/productos?categoria=${c.slug}`}>
                   {c.name}

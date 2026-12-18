@@ -144,7 +144,7 @@ async function CartContents() {
 export default function CartPage() {
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl">Carrito</h1>
+      <h1 className="mb-6 font-display text-3xl font-medium sm:text-4xl">Carrito</h1>
       <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-stone-200" aria-label="Cargando carrito" />}>
         <CartContents />
       </Suspense>

@@ -30,12 +30,12 @@ export function SearchForm({ id, className, defaultValue = "" }: { id: string; c
         placeholder="Buscar perfumes, maquillaje, marcas…"
         autoComplete="off"
         enterKeyHint="search"
-        className="block h-11 w-full rounded-full border border-stone-300 bg-stone-50 pl-4 pr-12 text-base placeholder:text-stone-500 focus:border-brand focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm"
+        className="block h-11 w-full rounded-sm border border-ink/70 bg-white pl-4 pr-14 text-base placeholder:text-ink-soft/80 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm md:h-12"
       />
       <button
         type="submit"
         className={cn(
-          "absolute inset-y-1 right-1 flex w-9 items-center justify-center rounded-full bg-brand text-white hover:bg-brand-dark",
+          "absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-sm bg-ink text-white hover:bg-brand",
           focusRing,
         )}
       >

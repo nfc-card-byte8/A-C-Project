@@ -31,7 +31,7 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/productos">
   return (
     <>
       <div className="mb-4">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h1 className="font-display text-3xl font-medium sm:text-4xl">
           {query.q ? `Resultados para “${query.q}”` : (category?.name ?? "Todos los productos")}
         </h1>
         <p className="mt-1 text-sm text-stone-600" aria-live="polite">
@@ -64,7 +64,7 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/productos">
 
 function NoResults({ query }: { query: CatalogQuery }) {
   return (
-    <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center">
+    <div className="border border-dashed border-line bg-white p-8 text-center">
       <p className="font-medium">No encontramos productos con esos criterios.</p>
       <p className="mt-1 text-sm text-stone-600">
         {query.q ? "Revisa la ortografía o prueba con menos palabras." : "Prueba a quitar algún filtro."}

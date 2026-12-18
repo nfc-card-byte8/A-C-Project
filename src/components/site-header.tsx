@@ -16,12 +16,30 @@ function Brand() {
   return (
     <Link
       href="/"
-      className={`flex shrink-0 items-center gap-2 rounded-lg text-lg font-semibold tracking-tight text-brand ${focusRing}`}
+      className={`flex shrink-0 items-center gap-2.5 rounded-sm text-brand ${focusRing}`}
     >
-      <Image src="/logo.png" alt="" width={40} height={40} priority />
-      <span className="hidden sm:inline">A/C Project</span>
+      <Image src="/logo.png" alt="" width={48} height={48} priority className="size-10 md:size-12" />
+      <span className="hidden flex-col leading-none sm:flex">
+        <span className="font-display text-2xl font-semibold tracking-tight text-ink">A/C Project</span>
+        <span className="mt-1 text-[11px] tracking-[0.18em] text-ink-soft">perfumería y belleza</span>
+      </span>
       <span className="sr-only sm:hidden">A/C Project, inicio</span>
     </Link>
+  );
+}
+
+/** Franja superior con la promesa de la tienda, como las barras de aviso de las grandes tiendas de lujo. */
+function AnnouncementBar() {
+  return (
+    <div className="bg-brand-dark text-white">
+      <p className="mx-auto flex max-w-7xl items-center justify-center gap-6 px-4 py-2 text-center text-xs sm:text-[13px]">
+        <span>Productos 100 % originales, garantizados</span>
+        <span className="hidden text-brand-accent sm:inline" aria-hidden>
+          ✦
+        </span>
+        <span className="hidden sm:inline">Envíos a todo Ecuador</span>
+      </p>
+    </div>
   );
 }
 
@@ -35,23 +53,24 @@ export async function SiteHeader() {
   const cats = categories.map((c) => ({ slug: c.slug, name: c.name }));
 
   return (
-    <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 bg-white">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
       >
         Saltar al contenido
       </a>
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-2 sm:gap-4 sm:px-6">
+      <AnnouncementBar />
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-2 sm:gap-4 sm:px-6 md:h-20">
         <MobileMenu categories={cats} />
         <Brand />
-        <Suspense fallback={<SearchForm id="buscar" className="mx-4 hidden flex-1 md:block" />}>
-          <SearchBox id="buscar" className="mx-4 hidden flex-1 md:block" />
+        <Suspense fallback={<SearchForm id="buscar" className="mx-6 hidden max-w-2xl flex-1 md:block lg:mx-10" />}>
+          <SearchBox id="buscar" className="mx-6 hidden max-w-2xl flex-1 md:block lg:mx-10" />
         </Suspense>
         <nav aria-label="Cuenta y carrito" className="ml-auto flex items-center gap-1">
           <Link
             href="/ayuda"
-            className={`hidden h-11 items-center rounded-full px-3 text-sm hover:bg-stone-100 lg:flex ${focusRing}`}
+            className={`hidden h-11 items-center rounded-sm px-3 text-sm hover:text-brand lg:flex ${focusRing}`}
           >
             Ayuda
           </Link>
@@ -63,28 +82,33 @@ export async function SiteHeader() {
           </Suspense>
         </nav>
       </div>
-      <div className="px-3 pb-3 md:hidden">
+      <div className="border-b border-line px-3 pb-3 md:hidden">
         <Suspense fallback={<SearchForm id="buscar-movil" />}>
           <SearchBox id="buscar-movil" />
         </Suspense>
       </div>
-      <nav aria-label="Categorías" className="hidden border-t border-stone-100 lg:block">
-        <ul className="mx-auto flex max-w-7xl gap-1 px-4 text-sm sm:px-6">
-          <li>
-            <Link href="/productos" className={`block rounded px-3 py-2.5 hover:text-brand ${focusRing}`}>
-              Todo
+      <nav aria-label="Categorías" className="hidden bg-ink text-white lg:block">
+        <ul className="mx-auto flex max-w-7xl items-stretch px-4 text-[15px] sm:px-6">
+          {[{ href: "/productos", name: "Todo" }, ...cats.map((c) => ({ href: `/productos?categoria=${c.slug}`, name: c.name }))].map(
+            (item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`block border-b-2 border-transparent px-4 py-3 hover:border-brand-accent ${focusRing} focus-visible:outline-white`}
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ),
+          )}
+          <li className="ml-auto">
+            <Link
+              href="/ofertas"
+              className={`block border-b-2 border-transparent px-4 py-3 font-semibold text-brand-accent hover:border-brand-accent ${focusRing} focus-visible:outline-white`}
+            >
+              Ofertas
             </Link>
           </li>
-          {cats.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={`/productos?categoria=${c.slug}`}
-                className={`block rounded px-3 py-2.5 hover:text-brand ${focusRing}`}
-              >
-                {c.name}
-              </Link>
-            </li>
-          ))}
         </ul>
       </nav>
     </header>

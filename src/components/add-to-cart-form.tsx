@@ -44,7 +44,7 @@ export function AddToCartForm({ variants }: { variants: Variant[] }) {
               <label
                 key={v.id}
                 className={cn(
-                  "flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand",
+                  "flex min-h-11 cursor-pointer items-center rounded-sm border px-4 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand",
                   v.stock === 0 ? "border-stone-200 text-stone-400 line-through" : "border-stone-300 hover:border-brand",
                 )}
               >
@@ -69,12 +69,12 @@ export function AddToCartForm({ variants }: { variants: Variant[] }) {
 
       <div className="flex gap-3">
         {!soldOut && (
-          <div className="flex items-center rounded-full border border-stone-300 bg-white">
+          <div className="flex items-center rounded-sm border border-stone-300 bg-white">
             <button
               type="button"
               onClick={() => setQuantity(Math.max(1, qty - 1))}
               disabled={qty <= 1}
-              className={cn("flex size-11 items-center justify-center rounded-full text-lg disabled:opacity-40", focusRing)}
+              className={cn("flex size-11 items-center justify-center rounded-sm text-lg disabled:opacity-40", focusRing)}
               aria-label="Quitar una unidad"
             >
               −
@@ -95,7 +95,7 @@ export function AddToCartForm({ variants }: { variants: Variant[] }) {
               type="button"
               onClick={() => setQuantity(Math.min(max, qty + 1))}
               disabled={qty >= max}
-              className={cn("flex size-11 items-center justify-center rounded-full text-lg disabled:opacity-40", focusRing)}
+              className={cn("flex size-11 items-center justify-center rounded-sm text-lg disabled:opacity-40", focusRing)}
               aria-label="Añadir una unidad"
             >
               +

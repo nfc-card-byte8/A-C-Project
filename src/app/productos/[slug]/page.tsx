@@ -95,7 +95,7 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
       <article className="grid gap-8 md:grid-cols-2 lg:gap-12">
         <div className="md:sticky md:top-32 md:self-start">
           {/* Las fotos actuales miden ~108 px: se limitan a 360 px para que no se vean borrosas. */}
-          <div className="flex justify-center rounded-2xl border border-stone-200 bg-white p-4">
+          <div className="flex justify-center border border-line bg-white p-8">
             <div className="w-full max-w-[360px]">
             <ProductImage
               image={product.images[0] ?? null}
@@ -107,8 +107,8 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
           </div>
         </div>
         <div>
-          {product.brand && <p className="text-sm font-medium uppercase tracking-wide text-brand">{product.brand}</p>}
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{product.name}</h1>
+          {product.brand && <p className="font-display text-2xl font-semibold">{product.brand}</p>}
+          <h1 className="mt-1 text-xl leading-snug text-ink-soft sm:text-2xl">{product.name}</h1>
           <div className="mt-6">
             <AddToCartForm
               variants={product.variants.map((v) => ({
@@ -120,9 +120,9 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
               }))}
             />
           </div>
-          <ul className="mt-6 grid gap-3 rounded-2xl bg-white p-4 text-sm ring-1 ring-stone-200">
+          <ul className="mt-6 grid gap-3 border-y border-line py-5 text-sm">
             <li className="flex gap-3"><TruckIcon className="shrink-0 text-brand" />Envío a todo Ecuador. El costo se calcula al pagar.</li>
-            <li className="flex gap-3"><ShieldIcon className="shrink-0 text-brand" />Pago seguro con tarjeta, transferencia o contra entrega.</li>
+            <li className="flex gap-3"><ShieldIcon className="shrink-0 text-brand" />Producto original garantizado. Pago seguro con tarjeta, transferencia o contra entrega.</li>
             <li className="flex gap-3"><ChatIcon className="shrink-0 text-brand" />¿Dudas? Escríbenos desde Ayuda y soporte.</li>
           </ul>
           {product.description && (
