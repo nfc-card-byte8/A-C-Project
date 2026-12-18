@@ -8,6 +8,7 @@ import { getCatalogIndex, listCategories } from "@/server/catalog";
 export default async function HomePage() {
   const [index, categories] = await Promise.all([getCatalogIndex(), listCategories()]);
   const available = index.filter((p) => p.inStock);
+  const featured = available.filter((p) => p.featured).slice(0, 10);
   const newest = [...available].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 10);
   const byCategory = categories
     .map((c) => {
@@ -72,6 +73,15 @@ export default async function HomePage() {
           ))}
         </ul>
       </section>
+
+      {featured.length > 0 && (
+        <section aria-labelledby="destacados">
+          <h2 id="destacados" className="mb-4 text-xl font-semibold">
+            Destacados
+          </h2>
+          <ProductGrid products={featured} />
+        </section>
+      )}
 
       <section aria-labelledby="novedades">
         <div className="mb-4 flex items-baseline justify-between">

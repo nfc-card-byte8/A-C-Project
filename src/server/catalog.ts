@@ -109,6 +109,7 @@ export async function getCatalogIndex(): Promise<CatalogEntry[]> {
             ? cheapest.compareAtPriceCents
             : null,
         inStock: p.variants.some((v) => v.stock > 0),
+        featured: p.featured,
         createdAt: p.createdAt.toISOString(),
       };
     });

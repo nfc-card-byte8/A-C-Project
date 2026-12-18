@@ -1,30 +1,7 @@
-/** Las 24 provincias de Ecuador, para direcciones de envío. */
-export const PROVINCES = [
-  "Azuay",
-  "Bolívar",
-  "Cañar",
-  "Carchi",
-  "Chimborazo",
-  "Cotopaxi",
-  "El Oro",
-  "Esmeraldas",
-  "Galápagos",
-  "Guayas",
-  "Imbabura",
-  "Loja",
-  "Los Ríos",
-  "Manabí",
-  "Morona Santiago",
-  "Napo",
-  "Orellana",
-  "Pastaza",
-  "Pichincha",
-  "Santa Elena",
-  "Santo Domingo de los Tsáchilas",
-  "Sucumbíos",
-  "Tungurahua",
-  "Zamora Chinchipe",
-] as const;
+import { ECUADOR_PROVINCES } from "@/db/ecuador";
+
+/** Las 24 provincias de Ecuador (fuente única: src/db/ecuador.ts). */
+export const PROVINCES = ECUADOR_PROVINCES;
 
 /** Fecha y hora en formato local de Ecuador (UTC-5, sin horario de verano). */
 const dateTime = new Intl.DateTimeFormat("es-EC", {

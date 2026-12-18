@@ -17,6 +17,8 @@ export type CatalogEntry = {
   fromPriceCents: number;
   compareAtPriceCents: number | null;
   inStock: boolean;
+  /** Marcado como destacado en el panel de administración. */
+  featured?: boolean;
   createdAt: string;
 };
 
