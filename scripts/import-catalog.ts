@@ -12,7 +12,7 @@
  */
 import "dotenv/config";
 import { readFileSync } from "node:fs";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { z } from "zod";
@@ -83,7 +83,7 @@ async function main() {
       await tx.insert(schema.productImages).values({ productId: product.id, url: p.image, alt: p.name });
 
       for (const [position, v] of p.variants.entries()) {
-        await tx
+        const [variant] = await tx
           .insert(schema.productVariants)
           .values({
             productId: product.id,
@@ -98,7 +98,18 @@ async function main() {
           .onConflictDoUpdate({
             target: schema.productVariants.sku,
             set: { name: v.name, position, costCents: v.referencePriceCents, costCurrency: v.referenceCurrency },
+          })
+          // xmax = 0 solo en filas recién insertadas: así el stock inicial queda en el historial una vez.
+          .returning({ id: schema.productVariants.id, inserted: sql<boolean>`xmax = 0` });
+        if (variant.inserted) {
+          await tx.insert(schema.inventoryMovements).values({
+            variantId: variant.id,
+            quantityDelta: PROVISIONAL_STOCK,
+            stockAfter: PROVISIONAL_STOCK,
+            reason: "initial",
+            note: "Importación del catálogo",
           });
+        }
       }
     }
   });
