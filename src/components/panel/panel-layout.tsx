@@ -1,4 +1,5 @@
-import { PanelNav, type PanelNavItem } from "./panel-nav";
+import { Suspense } from "react";
+import { PanelNav, PanelNavLinks, type PanelNavItem } from "./panel-nav";
 
 /** Estructura común de /cuenta, /admin y /soporte. */
 export function PanelLayout({
@@ -16,12 +17,14 @@ export function PanelLayout({
 }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-10">
-      <aside className="lg:sticky lg:top-32 lg:self-start">
+      <aside className="min-w-0 lg:sticky lg:top-32 lg:self-start">
         <div className="mb-3 flex items-center gap-2">
           <p className="font-semibold">{title}</p>
           {badge}
         </div>
-        <PanelNav items={nav} label={navLabel} />
+        <Suspense fallback={<PanelNavLinks items={nav} label={navLabel} pathname="" />}>
+          <PanelNav items={nav} label={navLabel} />
+        </Suspense>
       </aside>
       <div className="min-w-0">{children}</div>
     </div>

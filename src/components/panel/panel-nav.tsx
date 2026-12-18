@@ -14,7 +14,11 @@ export type PanelNavItem = { href: string; label: string; icon: keyof typeof ICO
  * Navegación de los paneles: barra lateral en escritorio y pestañas desplazables en móvil.
  */
 export function PanelNav({ items, label }: { items: PanelNavItem[]; label: string }) {
-  const pathname = usePathname();
+  return <PanelNavLinks items={items} label={label} pathname={usePathname()} />;
+}
+
+/** Versión sin ruta activa: se usa de fallback mientras se conoce la URL (rutas dinámicas). */
+export function PanelNavLinks({ items, label, pathname }: { items: PanelNavItem[]; label: string; pathname: string }) {
   return (
     <nav aria-label={label}>
       <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { FilterTabs, param, withParams } from "@/components/panel/data";
 import { PageHeader, StatCard } from "@/components/panel/panel-layout";
@@ -30,6 +31,8 @@ function Change({ pct }: { pct: number | null }) {
 
 async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["searchParams"] }) {
   const days = param((await searchParams).dias) ?? "30";
+  await connection(); // el rango depende de la hora actual: siempre en tiempo de petición
+
   const stats = await getDashboardStats(lastDays(Number(days) || 30));
   const s = stats.sales;
   const maxDay = Math.max(1, ...stats.revenueByDay.map((d) => d.revenueCents));

@@ -17,6 +17,14 @@ import { confirmPaymentAction, internalNoteAction, refundAction, updateOrderStat
 
 export const metadata: Metadata = { title: "Pedido" };
 
+const PAYMENT_ROW_STATUS: Record<string, string> = {
+  pending: "pendiente",
+  approved: "aprobado",
+  rejected: "rechazado",
+  cancelled: "cancelado",
+  refunded: "reembolsado",
+};
+
 const BILLING_DOC: Record<string, string> = { cedula: "Cédula", ruc: "RUC", pasaporte: "Pasaporte", consumidor_final: "Consumidor final" };
 
 async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["params"] }) {
@@ -100,7 +108,7 @@ async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["par
               {order.payments.map((p) => (
                 <li key={p.id}>
                   {PAYMENT_METHOD[p.provider] ?? p.provider} · {formatPrice(p.amountCents)} ·{" "}
-                  <span className="font-medium">{p.status}</span>
+                  <span className="font-medium">{PAYMENT_ROW_STATUS[p.status] ?? p.status}</span>
                   {p.cardBrand && ` · ${p.cardBrand} ****${p.cardLast4}`}
                   <span className="block text-xs text-stone-500">{formatDateTime(p.createdAt)}</span>
                 </li>

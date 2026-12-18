@@ -7,7 +7,6 @@ import { TicketSettingsForm } from "@/components/support/ticket-settings-form";
 import { TicketReplyForm, TicketThread } from "@/components/support/ticket-thread";
 import { Badge } from "@/components/ui/badge";
 import { cardClass } from "@/components/ui/styles";
-import { isStaff } from "@/domain/permissions";
 import { cn } from "@/lib/cn";
 import { formatDate, formatDateTime } from "@/lib/ecuador";
 import { ORDER_STATUS, statusInfo, TICKET_PRIORITY, TICKET_STATUS } from "@/lib/labels";
@@ -47,7 +46,8 @@ async function Ticket({ params }: { params: PageProps<"/soporte/tickets/[id]">["
               body: m.body,
               createdAt: m.createdAt,
               authorName: m.author?.name ?? null,
-              fromStaff: !!m.author && isStaff(m.author.role),
+              // Del equipo es todo lo que no escribió el propio cliente (los mensajes del sistema no tienen autor).
+              fromStaff: m.authorId !== ticket.userId,
               isInternal: m.isInternal,
             }))}
           />
@@ -61,6 +61,7 @@ async function Ticket({ params }: { params: PageProps<"/soporte/tickets/[id]">["
               Gestión
             </h2>
             <TicketSettingsForm
+              key={`${ticket.status}-${ticket.priority}-${ticket.assignedTo}`}
               action={ticketSettingsAction}
               ticketId={ticket.id}
               status={ticket.status}

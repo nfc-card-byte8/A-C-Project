@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { hasPermission, type Permission } from "@/domain/permissions";
 import { getCurrentUser } from "@/server/auth";
 import { Badge } from "../ui/badge";
-import { PanelNav, type PanelNavItem } from "./panel-nav";
+import { PanelNav, PanelNavLinks, type PanelNavItem } from "./panel-nav";
 
 const ITEMS: (PanelNavItem & { permission: Permission })[] = [
   { href: "/admin", label: "Resumen", icon: "chart", exact: true, permission: "metrics:read" },
@@ -22,7 +22,9 @@ async function Nav() {
         <p className="font-semibold">Panel del equipo</p>
         {role && <Badge tone="brand">{role}</Badge>}
       </div>
-      <PanelNav items={items} label="Panel del equipo" />
+      <Suspense fallback={<PanelNavLinks items={items} label="Panel del equipo" pathname="" />}>
+        <PanelNav items={items} label="Panel del equipo" />
+      </Suspense>
     </>
   );
 }
@@ -34,7 +36,7 @@ async function Nav() {
 export function StaffLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-10">
-      <aside className="lg:sticky lg:top-32 lg:self-start">
+      <aside className="min-w-0 lg:sticky lg:top-32 lg:self-start">
         <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-stone-200" />}>
           <Nav />
         </Suspense>

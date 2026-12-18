@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef, type RefObject } from "react";
 import { CloseIcon, MenuIcon } from "./ui/icons";
 import { focusRing } from "./ui/styles";
 
@@ -14,15 +14,12 @@ type Props = { categories: { slug: string; name: string }[] };
  */
 export function MobileMenu({ categories }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const pathname = usePathname();
-
-  // Cierra el menú al navegar.
-  useEffect(() => {
-    ref.current?.close();
-  }, [pathname]);
 
   return (
     <>
+      <Suspense>
+        <CloseOnNavigate dialog={ref} />
+      </Suspense>
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
@@ -82,4 +79,13 @@ function MenuLink({ href, children }: { href: string; children: React.ReactNode 
       </Link>
     </li>
   );
+}
+
+/** Cierra el menú al navegar. Va en su propio Suspense porque leer la URL es dinámico. */
+function CloseOnNavigate({ dialog }: { dialog: RefObject<HTMLDialogElement | null> }) {
+  const pathname = usePathname();
+  useEffect(() => {
+    dialog.current?.close();
+  }, [dialog, pathname]);
+  return null;
 }
