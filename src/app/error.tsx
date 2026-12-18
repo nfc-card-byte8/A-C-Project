@@ -1,0 +1,15 @@
+"use client";
+
+import { buttonClass } from "@/components/ui/styles";
+
+export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  return (
+    <div className="mx-auto max-w-lg py-12 text-center">
+      <h1 className="font-display text-2xl font-medium">Algo salió mal</h1>
+      <p className="mt-2 text-ink-soft">Inténtalo de nuevo en unos segundos. Si el problema sigue, escríbenos desde Ayuda.</p>
+      <button type="button" onClick={reset} className={buttonClass("primary", "mt-6")}>
+        Reintentar
+      </button>
+    </div>
+  );
+}

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AddToCartForm } from "@/components/add-to-cart-form";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ProductGrid } from "@/components/product-grid";
 import { ProductImage } from "@/components/product-image";
-import { getProductBySlug, listActiveProductSlugs } from "@/server/catalog";
+import { ShieldIcon, TruckIcon, ChatIcon } from "@/components/ui/icons";
+import { getProductBySlug, listActiveProductSlugs, listRelatedProducts } from "@/server/catalog";
 
 export async function generateStaticParams() {
   const slugs = await listActiveProductSlugs();
@@ -12,7 +15,13 @@ export async function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/productos/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const product = await getProductBySlug(slug);
-  return product ? { title: product.name, description: product.description.slice(0, 160) } : {};
+  if (!product) return {};
+  const image = product.images[0]?.url;
+  return {
+    title: product.name,
+    description: product.description.slice(0, 160),
+    openGraph: { title: product.name, description: product.description.slice(0, 160), images: image ? [image] : [] },
+  };
 }
 
 const ATTRIBUTE_LABELS: Record<string, string> = {
@@ -21,18 +30,24 @@ const ATTRIBUTE_LABELS: Record<string, string> = {
   formato: "Formato",
 };
 
-function ProductAttributes({ attributes }: { attributes: Record<string, string | number | boolean> }) {
+function ProductAttributes({ attributes, brand }: { attributes: Record<string, string | number | boolean>; brand: string }) {
   const entries = Object.entries(attributes);
+  if (brand) entries.unshift(["marca", brand]);
   if (entries.length === 0) return null;
   return (
-    <dl className="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-stone-200 pt-6 text-sm">
-      {entries.map(([key, value]) => (
-        <div key={key} className="contents">
-          <dt className="text-stone-500">{ATTRIBUTE_LABELS[key] ?? key}</dt>
-          <dd>{String(value)}</dd>
-        </div>
-      ))}
-    </dl>
+    <section aria-labelledby="detalles" className="mt-8 border-t border-line pt-6">
+      <h2 id="detalles" className="mb-3 font-semibold">
+        Detalles
+      </h2>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+        {entries.map(([key, value]) => (
+          <div key={key} className="contents">
+            <dt className="text-ink-soft">{key === "marca" ? "Marca" : (ATTRIBUTE_LABELS[key] ?? key)}</dt>
+            <dd>{String(value)}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 
@@ -40,31 +55,95 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
   const { slug } = await props.params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();
+  const related = await listRelatedProducts(slug);
+  const cheapest = Math.min(...product.variants.map((v) => v.priceCents));
+
+  // Datos estructurados para que Google muestre precio y disponibilidad.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
+    description: product.description,
+    image: product.images.map((i) => i.url),
+    sku: product.variants[0]?.sku,
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "USD",
+      price: (cheapest / 100).toFixed(2),
+      availability: product.variants.some((v) => v.stock > 0)
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+    },
+  };
 
   return (
-    <article className="grid gap-10 md:grid-cols-2">
-      <ProductImage image={product.images[0] ?? null} name={product.name} priority />
-      <div>
-        <p className="text-sm text-stone-500">
-          {[product.category?.name, product.brand].filter(Boolean).join(" · ")}
-        </p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight">{product.name}</h1>
-        <div className="mt-6">
-          <AddToCartForm
-            variants={product.variants.map((v) => ({
-              id: v.id,
-              name: v.name,
-              priceCents: v.priceCents,
-              compareAtPriceCents: v.compareAtPriceCents,
-              stock: v.stock,
-            }))}
-          />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <Breadcrumbs
+        items={[
+          { href: "/", label: "Inicio" },
+          ...(product.category
+            ? [{ href: `/productos?categoria=${product.category.slug}`, label: product.category.name }]
+            : [{ href: "/productos", label: "Productos" }]),
+          { label: product.name },
+        ]}
+      />
+      <article className="grid gap-8 md:grid-cols-2 lg:gap-12">
+        <div className="md:sticky md:top-32 md:self-start">
+          {/* Las fotos actuales miden ~108 px: se limitan a 360 px para que no se vean borrosas. */}
+          <div className="flex justify-center border border-line bg-white p-8">
+            <div className="w-full max-w-[360px]">
+            <ProductImage
+              image={product.images[0] ?? null}
+              name={product.name}
+              priority
+              sizes="360px"
+            />
+            </div>
+          </div>
         </div>
-        {product.description && (
-          <p className="mt-8 whitespace-pre-line leading-relaxed text-stone-700">{product.description}</p>
-        )}
-        <ProductAttributes attributes={product.attributes} />
-      </div>
-    </article>
+        <div>
+          {product.brand && <p className="font-display text-2xl font-semibold">{product.brand}</p>}
+          <h1 className="mt-1 text-xl leading-snug text-ink-soft sm:text-2xl">{product.name}</h1>
+          <div className="mt-6">
+            <AddToCartForm
+              variants={product.variants.map((v) => ({
+                id: v.id,
+                name: v.name,
+                priceCents: v.priceCents,
+                compareAtPriceCents: v.compareAtPriceCents,
+                stock: v.stock,
+              }))}
+            />
+          </div>
+          <ul className="mt-6 grid gap-3 border-y border-line py-5 text-sm">
+            <li className="flex gap-3"><TruckIcon className="shrink-0 text-brand" />Envío a todo Ecuador. El costo se calcula al pagar.</li>
+            <li className="flex gap-3"><ShieldIcon className="shrink-0 text-brand" />Producto original garantizado. Pago seguro con tarjeta, transferencia o contra entrega.</li>
+            <li className="flex gap-3"><ChatIcon className="shrink-0 text-brand" />¿Dudas? Escríbenos desde Ayuda y soporte.</li>
+          </ul>
+          {product.description && (
+            <section aria-labelledby="descripcion" className="mt-8">
+              <h2 id="descripcion" className="mb-2 font-semibold">
+                Descripción
+              </h2>
+              <p className="whitespace-pre-line leading-relaxed text-ink-soft">{product.description}</p>
+            </section>
+          )}
+          <ProductAttributes attributes={product.attributes} brand={product.brand} />
+        </div>
+      </article>
+      {related.length > 0 && (
+        <section aria-labelledby="relacionados" className="mt-16">
+          <h2 id="relacionados" className="mb-4 text-xl font-semibold">
+            También te puede gustar
+          </h2>
+          <ProductGrid products={related} />
+        </section>
+      )}
+    </>
   );
 }
