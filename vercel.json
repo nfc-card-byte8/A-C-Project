@@ -3,5 +3,11 @@
   "framework": "nextjs",
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm run vercel-build",
-  "crons": [{ "path": "/api/cron/pedidos", "schedule": "*/15 * * * *" }]
+  "schedules": {
+    "expirar-pedidos-impagos": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/cron/pedidos",
+      "requestMethod": "GET"
+    }
+  }
 }

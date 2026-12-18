@@ -27,9 +27,21 @@ const schema = z.object({
 
 const empty = (v: string | undefined) => (v === "" ? undefined : v);
 
+/**
+ * URL de la tienda en Vercel: en producción el dominio de producción; en las versiones de prueba
+ * la URL fija de la rama, para que el login, los emails y el retorno de Payphone vuelvan a la misma versión.
+ */
+function vercelUrl(): string | undefined {
+  const host =
+    process.env.VERCEL_ENV === "production"
+      ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+      : (process.env.VERCEL_BRANCH_URL ?? process.env.VERCEL_URL);
+  return host ? `https://${host}` : undefined;
+}
+
 export const env = schema.parse({
   DATABASE_URL: process.env.DATABASE_URL,
-  APP_URL: empty(process.env.APP_URL) ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined),
+  APP_URL: empty(process.env.APP_URL) ?? vercelUrl(),
   BETTER_AUTH_SECRET: empty(process.env.BETTER_AUTH_SECRET),
   RESEND_API_KEY: empty(process.env.RESEND_API_KEY),
   EMAIL_FROM: empty(process.env.EMAIL_FROM),
