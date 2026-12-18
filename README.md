@@ -36,7 +36,10 @@ pnpm dev                    # http://localhost:3000
 
 1. Importar el repositorio en Vercel.
 2. En el proyecto de Vercel, Storage → añadir Neon Postgres y conectarlo (crea `DATABASE_URL`).
-3. Cada push despliega. El script `vercel-build` aplica migraciones, importa el catálogo y compila.
+3. Variables en Vercel (Production y Preview): `BETTER_AUTH_SECRET` (cuentas) y `CRON_SECRET` (tarea programada).
+   Opcionales: `RESEND_API_KEY` + `EMAIL_FROM` (sin ellas no se envían emails y las cuentas nacen confirmadas),
+   `PAYPHONE_TOKEN` + `PAYPHONE_STORE_ID` (pago con tarjeta). Lista completa en `docs/backend.md`.
+4. Cada push despliega. El script `vercel-build` aplica migraciones, importa el catálogo y compila.
 
 ## Scripts
 
