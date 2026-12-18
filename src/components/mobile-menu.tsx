@@ -63,6 +63,7 @@ export function MobileMenu({ categories }: Props) {
             <ul>
               <MenuLink href="/cuenta">Mi cuenta</MenuLink>
               <MenuLink href="/cuenta/pedidos">Mis pedidos</MenuLink>
+              <MenuLink href="/cuenta/deseos">Lista de deseos</MenuLink>
               <MenuLink href="/carrito">Carrito</MenuLink>
               <MenuLink href="/ayuda">Ayuda y soporte</MenuLink>
             </ul>

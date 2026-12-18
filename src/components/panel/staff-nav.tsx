@@ -9,6 +9,7 @@ const ITEMS: (PanelNavItem & { permission: Permission })[] = [
   { href: "/admin/pedidos", label: "Pedidos", icon: "receipt", permission: "order:read" },
   { href: "/admin/productos", label: "Productos", icon: "box", permission: "product:update" },
   { href: "/admin/clientes", label: "Clientes", icon: "users", permission: "customer:read" },
+  { href: "/admin/resenas", label: "Reseñas", icon: "star", permission: "product:update" },
   { href: "/soporte", label: "Soporte", icon: "chat", permission: "ticket:read" },
 ];
 

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AddToCartForm } from "@/components/add-to-cart-form";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductGrid } from "@/components/product-grid";
 import { ProductImage } from "@/components/product-image";
+import { ProductReviews } from "@/components/reviews/product-reviews";
+import { WishlistButton, WishlistButtonShell } from "@/components/wishlist/wishlist-button";
 import { ShieldIcon, TruckIcon, ChatIcon } from "@/components/ui/icons";
 import { focusRing } from "@/components/ui/styles";
 import { brandSlug } from "@/domain/brands";
@@ -129,6 +132,11 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
                 stock: v.stock,
               }))}
             />
+            <div className="mt-2">
+              <Suspense fallback={<WishlistButtonShell />}>
+                <WishlistButton slug={product.slug} />
+              </Suspense>
+            </div>
           </div>
           <ul className="mt-6 grid gap-3 border-y border-line py-5 text-sm">
             <li className="flex gap-3"><TruckIcon className="shrink-0 text-brand" />Envío a todo Ecuador. El costo se calcula al pagar.</li>
@@ -146,9 +154,10 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
           <ProductAttributes attributes={product.attributes} brand={product.brand} />
         </div>
       </article>
+      <ProductReviews slug={product.slug} />
       {related.length > 0 && (
         <section aria-labelledby="relacionados" className="mt-16">
-          <h2 id="relacionados" className="mb-4 text-xl font-semibold">
+          <h2 id="relacionados" className="mb-6 font-display text-2xl font-medium sm:text-[32px]">
             También te puede gustar
           </h2>
           <ProductGrid products={related} />

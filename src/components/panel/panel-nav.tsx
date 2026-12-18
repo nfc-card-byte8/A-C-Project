@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { BoxIcon, ChartIcon, ChatIcon, ReceiptIcon, UsersIcon, UserIcon } from "../ui/icons";
+import { BoxIcon, ChartIcon, ChatIcon, HeartIcon, ReceiptIcon, StarIcon, UsersIcon, UserIcon } from "../ui/icons";
 import { focusRing } from "../ui/styles";
 
-const ICONS = { chart: ChartIcon, box: BoxIcon, receipt: ReceiptIcon, users: UsersIcon, chat: ChatIcon, user: UserIcon };
+const ICONS = { chart: ChartIcon, box: BoxIcon, receipt: ReceiptIcon, users: UsersIcon, chat: ChatIcon, user: UserIcon, heart: HeartIcon, star: StarIcon };
 
 export type PanelNavItem = { href: string; label: string; icon: keyof typeof ICONS; exact?: boolean };
 

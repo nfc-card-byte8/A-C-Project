@@ -6,6 +6,7 @@ import { AccountLink, AccountLinkShell } from "./account-link";
 import { CartLink, CartLinkShell } from "./cart-link";
 import { MobileMenu } from "./mobile-menu";
 import { SearchBox, SearchForm } from "./search-box";
+import { HeartIcon } from "./ui/icons";
 import { focusRing } from "./ui/styles";
 
 /**
@@ -73,6 +74,13 @@ export async function SiteHeader() {
             className={`hidden h-11 items-center rounded-sm px-3 text-sm hover:text-brand lg:flex ${focusRing}`}
           >
             Ayuda
+          </Link>
+          <Link
+            href="/cuenta/deseos"
+            aria-label="Mi lista de deseos"
+            className={`hidden h-11 items-center rounded-sm px-3 hover:text-brand sm:flex ${focusRing}`}
+          >
+            <HeartIcon />
           </Link>
           <Suspense fallback={<AccountLinkShell />}>
             <AccountLink />

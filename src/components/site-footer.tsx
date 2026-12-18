@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { listCategories } from "@/server/catalog";
+import { Newsletter, NewsletterShell } from "./newsletter";
 import { focusRing } from "./ui/styles";
 
 const linkClass = `rounded-sm text-white/70 hover:text-white hover:underline underline-offset-4 ${focusRing} focus-visible:outline-white`;
@@ -38,6 +40,9 @@ export async function SiteFooter() {
 
   return (
     <footer className="mt-20 bg-ink text-white">
+      <Suspense fallback={<NewsletterShell />}>
+        <Newsletter />
+      </Suspense>
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.3fr_repeat(3,1fr)]">
         <div>
           <Link href="/" className={`inline-flex items-center gap-3 rounded-sm ${focusRing} focus-visible:outline-white`}>
