@@ -21,6 +21,7 @@ export type VariantInput = {
 
 export type ProductFormValues = {
   id?: string;
+  featured?: boolean;
   name: string;
   slug: string;
   brand: string;
@@ -57,10 +58,12 @@ export function ProductForm({
   action,
   initial,
   categories,
+  upload,
 }: {
   action: FormAction;
   initial?: ProductFormValues;
   categories: { id: string; name: string }[];
+  upload?: (formData: FormData) => Promise<{ ok: true; url: string } | { ok: false; error: string }>;
 }) {
   const [state, formAction] = useActionState(action, null);
   const [name, setName] = useState(initial?.name ?? "");
@@ -124,6 +127,10 @@ export function ProductForm({
           defaultValue={initial?.status ?? "draft"}
           state={state}
         />
+        <label className="flex min-h-11 items-center gap-2 text-sm sm:col-span-2">
+          <input type="checkbox" name="featured" value="1" defaultChecked={initial?.featured} className="size-4 accent-brand" />
+          Destacar en la portada
+        </label>
         <TextAreaField label="Descripción" name="description" rows={5} defaultValue={initial?.description} state={state} className="sm:col-span-2" />
       </section>
 
@@ -160,6 +167,7 @@ export function ProductForm({
             ))}
           </ul>
         )}
+        {upload && <ImageUploader upload={upload} onAdd={(img) => setImages((xs) => [...xs, img])} />}
         <ImageAdder onAdd={(img) => setImages((xs) => [...xs, img])} />
       </section>
 
@@ -171,7 +179,8 @@ export function ProductForm({
           </button>
         </div>
         <p className="text-sm text-stone-600">
-          Precios en dólares con IVA incluido. El coste es interno y el cliente nunca lo ve.
+          Precios en dólares con IVA incluido. El coste es interno y el cliente nunca lo ve. El stock de una variante ya
+          creada se cambia abajo, en «Ajustar stock», para que quede registrado.
         </p>
         {state?.fieldErrors?.variants && <p className="text-sm text-red-700">{state.fieldErrors.variants[0]}</p>}
         <ul className="space-y-4">
@@ -183,7 +192,14 @@ export function ProductForm({
                 <VariantInputField label="SKU" value={v.sku} onChange={(x) => update(i, { sku: x })} placeholder="AC-001" />
                 <VariantInputField label="Precio $" value={v.price} onChange={(x) => update(i, { price: x })} inputMode="decimal" required />
                 <VariantInputField label="Antes $" value={v.compareAtPrice} onChange={(x) => update(i, { compareAtPrice: x })} inputMode="decimal" />
-                <VariantInputField label="Stock" value={v.stock} onChange={(x) => update(i, { stock: x })} inputMode="numeric" />
+                {v.id ? (
+                  <div>
+                    <span className={labelClass}>Stock</span>
+                    <p className="flex min-h-11 items-center text-sm font-medium">{v.stock} ud</p>
+                  </div>
+                ) : (
+                  <VariantInputField label="Stock inicial" value={v.stock} onChange={(x) => update(i, { stock: x })} inputMode="numeric" />
+                )}
                 <VariantInputField label="Coste $" value={v.cost} onChange={(x) => update(i, { cost: x })} inputMode="decimal" />
               </fieldset>
               {variants.length > 1 && (
@@ -222,6 +238,49 @@ function VariantInputField({
       <span className={labelClass}>{label}</span>
       <input value={value} onChange={(e) => onChange(e.target.value)} className={inputClass} {...props} />
     </label>
+  );
+}
+
+function ImageUploader({
+  upload,
+  onAdd,
+}: {
+  upload: NonNullable<Parameters<typeof ProductForm>[0]["upload"]>;
+  onAdd: (img: { url: string; alt: string }) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <div>
+      <label className={labelClass} htmlFor="product-upload">
+        Subir foto (JPG, PNG o WebP, máx. 5 MB)
+      </label>
+      <input
+        id="product-upload"
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/avif"
+        disabled={busy}
+        aria-describedby={error ? "upload-error" : undefined}
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          setBusy(true);
+          setError(null);
+          const fd = new FormData();
+          fd.set("file", file);
+          const result = await upload(fd);
+          setBusy(false);
+          e.target.value = "";
+          if (result.ok) onAdd({ url: result.url, alt: "" });
+          else setError(result.error);
+        }}
+        className="block text-sm file:mr-3 file:min-h-10 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:text-brand-dark"
+      />
+      <p aria-live="polite" className="mt-1 text-sm">
+        {busy && <span className="text-stone-600">Subiendo…</span>}
+        {error && <span id="upload-error" className="text-red-700">{error}</span>}
+      </p>
+    </div>
   );
 }
 
