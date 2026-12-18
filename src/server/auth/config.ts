@@ -8,7 +8,7 @@ import { adminAc, defaultStatements } from "better-auth/plugins/admin/access";
 import { db } from "@/db/client";
 import * as schema from "@/db/schema";
 import { statements } from "@/domain/permissions";
-import { appUrl, env } from "@/lib/env";
+import { appUrl, emailEnabled, env } from "@/lib/env";
 import { sendEmail } from "@/server/email/send";
 import * as templates from "@/server/email/templates";
 
@@ -60,7 +60,7 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
-    requireEmailVerification: true,
+    requireEmailVerification: emailEnabled,
     minPasswordLength: 8,
     revokeSessionsOnPasswordReset: true,
     resetPasswordTokenExpiresIn: 60 * 60,
@@ -69,14 +69,18 @@ export const auth = betterAuth({
     },
   },
   emailVerification: {
-    sendOnSignUp: true,
-    sendOnSignIn: true,
+    sendOnSignUp: emailEnabled,
+    sendOnSignIn: emailEnabled,
     autoSignInAfterVerification: true,
     expiresIn: 60 * 60 * 24,
     sendVerificationEmail: async ({ user, url }) => {
       await sendEmail(user.email, templates.verifyEmail({ name: user.name, url }), { template: "verify_email", userId: user.id });
     },
   },
+  // Sin email configurado no hay forma de confirmar el correo: la cuenta nace confirmada.
+  databaseHooks: emailEnabled
+    ? undefined
+    : { user: { create: { before: async (user) => ({ data: { ...user, emailVerified: true } }) } } },
   session: {
     expiresIn: 60 * 60 * 24 * 30, // 30 días
     updateAge: 60 * 60 * 24, // renueva una vez al día

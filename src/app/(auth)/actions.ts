@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { emailEnabled } from "@/lib/env";
 import type { FormState } from "@/lib/form-state";
 import { echo, safeReturnPath, str, toFormState } from "@/lib/form-utils";
 import { requestPasswordReset, resendVerificationEmail, resetPassword, signIn, signOut, signUp } from "@/server/auth";
@@ -25,6 +26,8 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
     password: String(formData.get("password") ?? ""),
   });
   if (!result.ok) return toFormState(result, formData);
+  // Sin email configurado la cuenta queda activa y con la sesión iniciada.
+  if (!emailEnabled) redirect("/cuenta?bienvenida=1");
   return {
     ok: true,
     message: `Te enviamos un enlace a ${str(formData, "email")}. Ábrelo para confirmar tu cuenta y empezar a comprar.`,

@@ -52,4 +52,10 @@ export const env = schema.parse({
   CRON_SECRET: empty(process.env.CRON_SECRET),
 });
 
+/**
+ * Sin proveedor de email no se puede confirmar el correo: mientras falte RESEND_API_KEY
+ * (versión de prueba) la cuenta queda activa al registrarse. Con la clave, la confirmación es obligatoria.
+ */
+export const emailEnabled = Boolean(env.RESEND_API_KEY);
+
 export const appUrl = (env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");

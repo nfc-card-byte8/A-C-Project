@@ -106,10 +106,15 @@ afterAll(() => {
 });
 
 describe("cuentas", () => {
-  it("el registro exige verificar el correo antes de entrar", async () => {
+  it("con email configurado, el registro exige verificar el correo; sin él, la cuenta queda activa", async () => {
+    const { emailEnabled } = await import("@/lib/env");
     const email = `noverif+${stamp}@example.com`;
     await auth.api.signUpEmail({ body: { name: "Sin Verificar", email, password } });
-    await expect(auth.api.signInEmail({ body: { email, password } })).rejects.toMatchObject({ body: { code: "EMAIL_NOT_VERIFIED" } });
+    if (emailEnabled) {
+      await expect(auth.api.signInEmail({ body: { email, password } })).rejects.toMatchObject({ body: { code: "EMAIL_NOT_VERIFIED" } });
+    } else {
+      await expect(auth.api.signInEmail({ body: { email, password } })).resolves.toMatchObject({ user: { email } });
+    }
   });
 
   it("rol por defecto: cliente", async () => {
