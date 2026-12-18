@@ -29,7 +29,7 @@ function CategoryChip({ href, active, label }: { href: string; active: boolean; 
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`rounded-full border px-4 py-1.5 ${active ? "border-stone-900 bg-stone-900 text-white" : "border-stone-300 hover:border-stone-900"}`}
+      className={`rounded-full border px-4 py-1.5 ${active ? "border-brand bg-brand text-white" : "border-stone-300 hover:border-brand"}`}
     >
       {label}
     </Link>

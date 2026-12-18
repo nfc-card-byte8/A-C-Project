@@ -1,15 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CartLink } from "./cart-link";
 
 /**
- * El logo definitivo está pendiente: de momento se usa una marca de texto.
- * Cuando llegue, se sustituye solo el contenido de <Brand />.
+ * Logo provisional recortado de una captura; sustituir public/logo.png por el archivo
+ * original sin fondo (idealmente SVG) en cuanto esté disponible.
  */
 function Brand() {
   return (
-    <Link href="/" className="text-lg font-semibold tracking-tight">
-      A/C Project
+    <Link href="/" className="flex items-center gap-3 text-lg font-semibold tracking-tight text-brand">
+      <Image src="/logo.png" alt="" width={44} height={44} priority />
+      <span>A/C Project</span>
     </Link>
   );
 }

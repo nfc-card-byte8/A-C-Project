@@ -36,7 +36,7 @@ export function AddToCartForm({ variants }: { variants: Variant[] }) {
             {variants.map((v) => (
               <label
                 key={v.id}
-                className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm has-[:checked]:border-stone-900 has-[:checked]:bg-stone-900 has-[:checked]:text-white ${v.stock === 0 ? "text-stone-400 line-through" : "border-stone-300"}`}
+                className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white ${v.stock === 0 ? "text-stone-400 line-through" : "border-stone-300"}`}
               >
                 <input
                   type="radio"
@@ -57,7 +57,7 @@ export function AddToCartForm({ variants }: { variants: Variant[] }) {
       <button
         type="submit"
         disabled={soldOut || pending}
-        className="w-full rounded-full bg-stone-900 px-6 py-3 text-sm font-medium text-white hover:bg-stone-700 disabled:cursor-not-allowed disabled:bg-stone-300"
+        className="w-full rounded-full bg-brand px-6 py-3 text-sm font-medium text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-stone-300"
       >
         {soldOut ? "Agotado" : pending ? "Añadiendo…" : "Añadir al carrito"}
       </button>

@@ -1,7 +1,12 @@
 @import "tailwindcss";
 
+/* Colores de marca tomados del logo (sello de lacre granate con ramas rosa). */
 @theme inline {
   --font-sans: var(--font-sans);
+  --color-brand: #7a1f2b;
+  --color-brand-dark: #5c1520;
+  --color-brand-soft: #f3d3d8;
+  --color-brand-accent: #e8a7b0;
 }
 
 body {
