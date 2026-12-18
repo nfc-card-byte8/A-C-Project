@@ -1,17 +1,15 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useEffect, useState, useTransition } from "react";
 import { cn } from "@/lib/cn";
 import type { FormAction } from "@/lib/form-state";
-import { PAYMENT_METHOD } from "@/lib/labels";
 import { formatPrice } from "@/lib/money";
 import { AddressFields, type AddressValues } from "../account/address-form";
-import { FormMessage, SubmitButton, TextAreaField } from "../forms/fields";
+import { Field, FormMessage, SelectField, SubmitButton, TextAreaField } from "../forms/fields";
 import { ProductImage } from "../product-image";
-import { cardClass } from "../ui/styles";
+import { buttonClass, cardClass, inputClass } from "../ui/styles";
 
 export type ShippingOption = {
-  id: string;
   code: string;
   name: string;
   description: string;
@@ -20,8 +18,6 @@ export type ShippingOption = {
   minDays: number | null;
   maxDays: number | null;
   requiresAddress: boolean;
-  /** Precio especial por provincia (p. ej. Galápagos). */
-  provincePrices?: Record<string, number>;
 };
 
 export type CheckoutLine = {
@@ -33,15 +29,35 @@ export type CheckoutLine = {
   image: { url: string; alt: string } | null;
 };
 
+export type Quote = {
+  subtotalCents: number;
+  discountCents: number;
+  shippingCents: number;
+  taxCents: number;
+  totalCents: number;
+  couponError?: string;
+  paymentMethods: { method: string; label: string }[];
+};
+
+type QuoteFn = (input: { shippingMethod: string; province?: string; couponCode?: string }) => Promise<Quote>;
+
 type SavedAddress = AddressValues & { id: string };
 
 const radioCard =
   "flex cursor-pointer gap-3 rounded-xl border border-stone-300 bg-white p-4 has-[:checked]:border-brand has-[:checked]:ring-2 has-[:checked]:ring-brand/20 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand";
 
-function shippingPrice(option: ShippingOption, province: string | undefined, subtotal: number) {
-  if (option.freeOverCents !== null && subtotal >= option.freeOverCents) return 0;
-  return (province ? option.provincePrices?.[province] : undefined) ?? option.priceCents;
-}
+const PAYMENT_HELP: Record<string, string> = {
+  payphone: "Visa o Mastercard, de forma segura. Te llevamos a Payphone para pagar.",
+  bank_transfer: "Te mostramos los datos bancarios al confirmar. Enviamos tu pedido al recibir el pago (plazo: 48 h).",
+  cash_on_delivery: "Pagas en efectivo cuando recibes tu pedido.",
+};
+
+const DOCUMENT_TYPES = [
+  { value: "consumidor_final", label: "Consumidor final (sin datos)" },
+  { value: "cedula", label: "Cédula" },
+  { value: "ruc", label: "RUC" },
+  { value: "pasaporte", label: "Pasaporte" },
+];
 
 function deliveryText(o: ShippingOption) {
   if (o.minDays == null && o.maxDays == null) return null;
@@ -53,81 +69,98 @@ function deliveryText(o: ShippingOption) {
 }
 
 /**
- * Checkout en una sola página: dirección, envío, pago y resumen.
- * El total que se muestra es orientativo; el servidor recalcula todo al confirmar.
+ * Checkout en una sola página: entrega, dirección, factura, pago y resumen.
+ * Cada cambio de envío, provincia o cupón pide al servidor un presupuesto nuevo (quote).
  */
 export function CheckoutForm({
   action,
+  quote: quoteFn,
+  initialQuote,
   lines,
-  subtotalCents,
   addresses,
   shippingOptions,
-  paymentMethods,
   email,
+  billingDefaults,
 }: {
   action: FormAction;
+  quote: QuoteFn;
+  initialQuote: Quote;
   lines: CheckoutLine[];
-  subtotalCents: number;
   addresses: SavedAddress[];
   shippingOptions: ShippingOption[];
-  paymentMethods: string[];
   email: string;
+  billingDefaults: { documentType: string; documentNumber: string; name: string };
 }) {
   const [state, formAction] = useActionState(action, null);
   const defaultAddress = addresses.find((a) => a.isDefault) ?? addresses[0];
   const [addressId, setAddressId] = useState<string>(defaultAddress?.id ?? "new");
   const [newProvince, setNewProvince] = useState<string | undefined>();
   const [shippingCode, setShippingCode] = useState(shippingOptions[0]?.code ?? "");
-  const [payment, setPayment] = useState(paymentMethods[0] ?? "");
+  const [couponInput, setCouponInput] = useState("");
+  const [coupon, setCoupon] = useState("");
+  const [quote, setQuote] = useState(initialQuote);
+  const [payment, setPayment] = useState(initialQuote.paymentMethods[0]?.method ?? "");
+  const [documentType, setDocumentType] = useState(billingDefaults.documentType);
+  const [quoting, startQuote] = useTransition();
 
   const shipping = shippingOptions.find((o) => o.code === shippingCode);
-  const province = addressId === "new" ? newProvince : addresses.find((a) => a.id === addressId)?.province;
-  const shippingCents = shipping ? shippingPrice(shipping, province, subtotalCents) : 0;
-  const totalCents = subtotalCents + shippingCents;
   const needsAddress = shipping?.requiresAddress ?? true;
-  const itemCount = useMemo(() => lines.reduce((n, l) => n + l.quantity, 0), [lines]);
+  const province = !needsAddress
+    ? undefined
+    : addressId === "new"
+      ? newProvince
+      : addresses.find((a) => a.id === addressId)?.province;
+
+  useEffect(() => {
+    startQuote(async () => {
+      const next = await quoteFn({ shippingMethod: shippingCode, province, couponCode: coupon || undefined });
+      setQuote(next);
+      // Si la forma de pago elegida deja de estar disponible (p. ej. contra entrega > $200), se cambia.
+      setPayment((p) => (next.paymentMethods.some((m) => m.method === p) ? p : (next.paymentMethods[0]?.method ?? "")));
+    });
+  }, [quoteFn, shippingCode, province, coupon]);
+
+  const itemCount = lines.reduce((n, l) => n + l.quantity, 0);
+  let step = 0;
 
   return (
     <form action={formAction} className="grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-10" noValidate>
-      <div className="space-y-6">
+      <div className="min-w-0 space-y-6">
         <FormMessage state={state} />
         <p className="text-sm text-stone-600">
           Comprando como <strong>{email}</strong>. Te enviaremos la confirmación a este correo.
         </p>
 
-        <Step n={1} title="Método de entrega">
+        <Step n={++step} title="¿Cómo quieres recibirlo?">
           <div className="grid gap-3">
-            {shippingOptions.map((o) => {
-              const price = shippingPrice(o, province, subtotalCents);
-              return (
-                <label key={o.code} className={radioCard}>
-                  <input
-                    type="radio"
-                    name="shippingMethod"
-                    value={o.code}
-                    checked={shippingCode === o.code}
-                    onChange={() => setShippingCode(o.code)}
-                    className="mt-1 size-4 accent-brand"
-                  />
-                  <span className="flex-1">
-                    <span className="flex justify-between gap-2 font-medium">
-                      {o.name}
-                      <span>{price === 0 ? "Gratis" : formatPrice(price)}</span>
-                    </span>
-                    {o.description && <span className="block text-sm text-stone-600">{o.description}</span>}
-                    {deliveryText(o) && <span className="block text-sm text-stone-600">{deliveryText(o)}</span>}
-                    {o.freeOverCents !== null && price > 0 && (
-                      <span className="block text-xs text-brand">Gratis en compras desde {formatPrice(o.freeOverCents)}</span>
-                    )}
+            {shippingOptions.map((o) => (
+              <label key={o.code} className={radioCard}>
+                <input
+                  type="radio"
+                  name="shippingMethod"
+                  value={o.code}
+                  checked={shippingCode === o.code}
+                  onChange={() => setShippingCode(o.code)}
+                  className="mt-1 size-4 accent-brand"
+                />
+                <span className="flex-1">
+                  <span className="flex justify-between gap-2 font-medium">
+                    {o.name}
+                    <span>{o.priceCents === 0 ? "Gratis" : `Desde ${formatPrice(o.priceCents)}`}</span>
                   </span>
-                </label>
-              );
-            })}
+                  {o.description && <span className="block text-sm text-stone-600">{o.description}</span>}
+                  {deliveryText(o) && <span className="block text-sm text-stone-600">{deliveryText(o)}</span>}
+                  {o.freeOverCents !== null && (
+                    <span className="block text-xs text-brand">Gratis en compras desde {formatPrice(o.freeOverCents)}</span>
+                  )}
+                </span>
+              </label>
+            ))}
           </div>
         </Step>
 
         {needsAddress && (
-          <Step n={2} title="Dirección de entrega">
+          <Step n={++step} title="Dirección de entrega">
             {addresses.length > 0 && (
               <div className="mb-4 grid gap-3">
                 {addresses.map((a) => (
@@ -163,10 +196,12 @@ export function CheckoutForm({
               </div>
             )}
             {addressId === "new" && (
-              <div onChange={(e) => {
-                const t = e.target as unknown as HTMLSelectElement;
-                if (t.name === "province") setNewProvince(t.value);
-              }}>
+              <div
+                onChange={(e) => {
+                  const t = e.target as unknown as HTMLSelectElement;
+                  if (t.name === "province") setNewProvince(t.value);
+                }}
+              >
                 <AddressFields state={state} prefix="co-" />
                 <label className="mt-3 flex min-h-11 items-center gap-2 text-sm">
                   <input type="checkbox" name="saveAddress" value="1" defaultChecked className="size-4 accent-brand" />
@@ -177,21 +212,54 @@ export function CheckoutForm({
           </Step>
         )}
 
-        <Step n={needsAddress ? 3 : 2} title="Forma de pago">
+        <Step n={++step} title="Datos de facturación">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <SelectField
+              label="Factura a nombre de"
+              name="documentType"
+              options={DOCUMENT_TYPES}
+              value={documentType}
+              onChange={(e) => setDocumentType(e.target.value)}
+              state={state}
+            />
+            {documentType !== "consumidor_final" && (
+              <>
+                <Field
+                  label={documentType === "ruc" ? "Número de RUC" : documentType === "cedula" ? "Número de cédula" : "Número de pasaporte"}
+                  name="documentNumber"
+                  inputMode={documentType === "pasaporte" ? "text" : "numeric"}
+                  required
+                  defaultValue={billingDefaults.documentNumber}
+                  state={state}
+                />
+                <Field
+                  label={documentType === "ruc" ? "Razón social" : "Nombre completo"}
+                  name="billingName"
+                  required
+                  defaultValue={billingDefaults.name}
+                  state={state}
+                  className="sm:col-span-2"
+                />
+              </>
+            )}
+          </div>
+        </Step>
+
+        <Step n={++step} title="Forma de pago">
           <div className="grid gap-3">
-            {paymentMethods.map((m) => (
-              <label key={m} className={radioCard}>
+            {quote.paymentMethods.map((m) => (
+              <label key={m.method} className={radioCard}>
                 <input
                   type="radio"
                   name="paymentMethod"
-                  value={m}
-                  checked={payment === m}
-                  onChange={() => setPayment(m)}
+                  value={m.method}
+                  checked={payment === m.method}
+                  onChange={() => setPayment(m.method)}
                   className="mt-1 size-4 accent-brand"
                 />
                 <span className="text-sm">
-                  <span className="block font-medium">{PAYMENT_METHOD[m] ?? m}</span>
-                  <span className="text-stone-600">{PAYMENT_HELP[m]}</span>
+                  <span className="block font-medium">{m.label}</span>
+                  <span className="text-stone-600">{PAYMENT_HELP[m.method]}</span>
                 </span>
               </label>
             ))}
@@ -201,7 +269,11 @@ export function CheckoutForm({
         <TextAreaField label="Notas para tu pedido (opcional)" name="notes" rows={2} maxLength={500} state={state} />
       </div>
 
-      <aside aria-labelledby="resumen-pedido" className={cn(cardClass, "h-fit space-y-4 p-5 lg:sticky lg:top-32")}>
+      <aside
+        aria-labelledby="resumen-pedido"
+        aria-busy={quoting}
+        className={cn(cardClass, "h-fit space-y-4 p-5 lg:sticky lg:top-32")}
+      >
         <h2 id="resumen-pedido" className="text-lg font-semibold">
           Tu pedido ({itemCount})
         </h2>
@@ -221,35 +293,64 @@ export function CheckoutForm({
             </li>
           ))}
         </ul>
-        <dl className="space-y-1 border-t border-stone-200 pt-3 text-sm">
+
+        <div>
+          <label htmlFor="coupon" className="mb-1 block text-sm font-medium">
+            Cupón de descuento
+          </label>
+          <div className="flex gap-2">
+            <input
+              id="coupon"
+              name="couponCode"
+              value={couponInput}
+              onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+              autoComplete="off"
+              aria-describedby={quote.couponError ? "coupon-error" : undefined}
+              className={inputClass}
+            />
+            <button type="button" onClick={() => setCoupon(couponInput.trim())} className={buttonClass("secondary")}>
+              Aplicar
+            </button>
+          </div>
+          {coupon && quote.couponError && (
+            <p id="coupon-error" className="mt-1 text-sm text-red-700">
+              {quote.couponError}
+            </p>
+          )}
+        </div>
+
+        <dl className={cn("space-y-1 border-t border-stone-200 pt-3 text-sm transition-opacity", quoting && "opacity-60")} aria-live="polite">
           <div className="flex justify-between">
             <dt>Subtotal</dt>
-            <dd>{formatPrice(subtotalCents)}</dd>
+            <dd>{formatPrice(quote.subtotalCents)}</dd>
           </div>
+          {quote.discountCents > 0 && (
+            <div className="flex justify-between text-brand">
+              <dt>Descuento</dt>
+              <dd>−{formatPrice(quote.discountCents)}</dd>
+            </div>
+          )}
           <div className="flex justify-between">
             <dt>Envío</dt>
-            <dd>{shippingCents === 0 ? "Gratis" : formatPrice(shippingCents)}</dd>
+            <dd>{needsAddress && !province ? "Elige la provincia" : quote.shippingCents === 0 ? "Gratis" : formatPrice(quote.shippingCents)}</dd>
           </div>
           <div className="flex justify-between pt-2 text-base font-semibold">
             <dt>Total</dt>
-            <dd>{formatPrice(totalCents)}</dd>
+            <dd>{formatPrice(quote.totalCents)}</dd>
+          </div>
+          <div className="flex justify-between text-xs text-stone-500">
+            <dt>IVA incluido (15 %)</dt>
+            <dd>{formatPrice(quote.taxCents)}</dd>
           </div>
         </dl>
-        <p className="text-xs text-stone-500">Precios en USD con IVA incluido. El total final se confirma al pagar.</p>
         <SubmitButton pendingText="Procesando…" className="w-full">
           {payment === "payphone" ? "Continuar al pago" : "Confirmar pedido"}
         </SubmitButton>
+        <p className="text-center text-xs text-stone-500">Al confirmar aceptas los términos de compra.</p>
       </aside>
     </form>
   );
 }
-
-const PAYMENT_HELP: Record<string, string> = {
-  payphone: "Paga de forma segura con Visa o Mastercard. Te llevaremos a Payphone.",
-  transfer: "Te mostramos los datos bancarios al confirmar. Enviamos tu pedido al recibir el pago.",
-  bank_transfer: "Te mostramos los datos bancarios al confirmar. Enviamos tu pedido al recibir el pago.",
-  cash_on_delivery: "Pagas en efectivo al recibir tu pedido.",
-};
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
