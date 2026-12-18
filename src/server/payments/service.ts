@@ -110,7 +110,7 @@ export async function recordManualPayment(orderId: string, input: { actor: { id:
   if (payment && payment.status === "pending") {
     await db
       .update(payments)
-      .set({ status: "approved", approvedAt: new Date(), providerTransactionId: input.reference || null })
+      .set({ status: "approved", approvedAt: new Date(), rawResponse: { manual: true, reference: input.reference ?? null, confirmedBy: input.actor.id } })
       .where(eq(payments.id, payment.id));
   }
   await audit({ actor: input.actor, action: "payment.manual_confirm", entityType: "order", entityId: orderId, after: { reference: input.reference, amountCents: order.totalCents } });

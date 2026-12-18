@@ -186,9 +186,9 @@ describe("pedidos", () => {
     const attempt = order!.payments.find((p) => p.status === "pending")!;
     expect(payphoneAmount).toBe(order!.totalCents);
 
-    const back = await payments.handlePayphoneReturn(987, attempt.clientTransactionId);
+    const back = await payments.handlePayphoneReturn(stamp % 1_000_000_000, attempt.clientTransactionId);
     expect(back).toEqual({ status: "approved", orderNumber: res.number });
-    const again = await payments.handlePayphoneReturn(987, attempt.clientTransactionId);
+    const again = await payments.handlePayphoneReturn(stamp % 1_000_000_000, attempt.clientTransactionId);
     expect(again.status).toBe("approved"); // idempotente
 
     const paid = await db.query.orders.findFirst({ where: eq(schema.orders.id, order!.id), with: { payments: true } });

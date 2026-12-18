@@ -57,6 +57,7 @@ Esquema, enums, búsqueda y proveedor: [docs/base-de-datos.md](docs/base-de-dato
 - [x] Carrito persistente (cookie + base de datos)
 - [x] Catálogo real del PDF: 64 fichas (65 artículos), 5 categorías, marca y atributos
 - [ ] Precios de venta definitivos (ahora = precio de referencia del PDF) y stock real (ahora 1 ud.)
-- [ ] Checkout y pagos
-- [ ] Cuentas de cliente y panel de administración
+- [x] Backend de checkout y pagos (Payphone, transferencia, contra entrega), cuentas, admin y soporte: ver [docs/backend.md](docs/backend.md)
+- [ ] Páginas de cuenta, checkout, panel de administración y panel de soporte (frontend)
+- [ ] Contratar Payphone y Resend, y cargar sus claves en Vercel
 - [ ] Despliegue
