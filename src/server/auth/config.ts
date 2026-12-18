@@ -44,7 +44,9 @@ export const roles = {
 export const auth = betterAuth({
   appName: "A/C Project",
   baseURL: appUrl,
-  secret: env.BETTER_AUTH_SECRET,
+  // Durante `next build` no hay peticiones: un secreto provisional evita el error de "default secret".
+  // En ejecución, sin BETTER_AUTH_SECRET Better Auth se niega a arrancar en producción (es lo correcto).
+  secret: env.BETTER_AUTH_SECRET ?? (process.env.NEXT_PHASE === "phase-production-build" ? "build-only-placeholder-secret-not-used-at-runtime" : undefined),
   // En Vercel la misma versión responde también en su URL única de despliegue.
   trustedOrigins: [appUrl, ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : [])],
   database: drizzleAdapter(db, { provider: "pg", usePlural: true, schema }),

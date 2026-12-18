@@ -14,7 +14,7 @@ con mensajes en español listos para mostrar.
 | Otros pagos | Transferencia/depósito y contra entrega | Muy usados en Ecuador; se confirman a mano desde el panel. |
 | Emails | [Resend](https://resend.com) | API simple, plan gratuito de 3.000 emails/mes. Sin clave, los emails salen por consola. |
 | Fotos de producto | Vercel Blob | Se conecta desde Vercel → Storage; sin servidor propio. |
-| Tareas programadas | Vercel Cron (`vercel.json`) | Cancela pedidos impagos cada 15 min. |
+| Tareas programadas | Vercel Cron (`vercel.json`) + `after()` | Cancela pedidos impagos: con Vercel Schedules y, como respaldo, tras cada compra y al abrir el listado de pedidos. |
 
 ## Roles y permisos (`src/domain/permissions.ts`)
 
@@ -51,7 +51,7 @@ Rutas HTTP: `/api/auth/*` (Better Auth), `/api/pagos/payphone/retorno` (vuelta d
    confirma (obligatorio en < 5 min), comprueba importe e id, y marca el pedido como pagado. Idempotente.
 4. Transferencia: el pedido queda «Pendiente de pago» con los datos bancarios; el equipo lo confirma en el panel.
 5. Contra entrega (hasta $200): pasa directo a «En preparación»; se marca cobrado al entregar.
-6. Impagos: Payphone caduca a la hora y transferencia a las 48 h; la tarea programada los cancela y devuelve el stock.
+6. Impagos: Payphone caduca a la hora y transferencia a las 48 h; se cancelan y el stock vuelve (Vercel Schedules, y además tras cada compra y al abrir pedidos en el panel).
 7. Cada cambio de estado pasa por `changeOrderStatus` (valida la transición, historial, auditoría, email al cliente).
 
 ## Variables de entorno

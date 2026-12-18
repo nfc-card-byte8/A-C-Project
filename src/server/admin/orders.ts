@@ -9,12 +9,18 @@ import { can, requirePermission } from "@/server/auth";
 import { audit } from "@/server/audit";
 import { changeOrderStatus, OrderError } from "@/server/order-workflow";
 import { recordManualPayment } from "@/server/payments/service";
+import { after } from "next/server";
 import type { AdminResult } from "./products";
 
 const PAGE_SIZE = 25;
 
 export async function listOrders(input: { status?: OrderStatus; q?: string; from?: Date; to?: Date; page?: number } = {}) {
   await requirePermission("order:read");
+  // Al abrir el listado también se cancelan los impagos caducados (ver expireUnpaidOrders).
+  after(async () => {
+    const { expireUnpaidOrders } = await import("@/server/orders");
+    await expireUnpaidOrders().catch((error) => console.error("[admin] expireUnpaidOrders:", error));
+  });
   const page = Math.max(1, input.page ?? 1);
   const q = input.q?.trim().replace(/^#/, "");
   const conditions: (SQL | undefined)[] = [
