@@ -164,7 +164,7 @@ export function CheckoutForm({
             )}
             {addressId === "new" && (
               <div onChange={(e) => {
-                const t = e.target as HTMLSelectElement;
+                const t = e.target as unknown as HTMLSelectElement;
                 if (t.name === "province") setNewProvince(t.value);
               }}>
                 <AddressFields state={state} prefix="co-" />
