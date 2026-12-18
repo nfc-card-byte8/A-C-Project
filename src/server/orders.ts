@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { and, asc, count, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
+import { after } from "next/server";
 import { z } from "zod";
 import { db } from "@/db/client";
 import { CONSUMIDOR_FINAL_ID, ECUADOR_PROVINCES } from "@/db/ecuador";
@@ -257,6 +258,10 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
   const cartId = await readCartId();
   if (!cartId) return { ok: false, error: "Tu carrito está vacío." };
+
+  // Respaldo del Schedule de Vercel (que en Hobby puede retrasarse): cada compra libera, tras
+  // responder al cliente, el stock de pedidos impagos caducados.
+  after(() => expireUnpaidOrders().catch((error) => console.error("[orders] expireUnpaidOrders:", error)));
 
   let created: { id: string; number: number; status: OrderStatus; phone: string | null };
   try {
@@ -549,7 +554,7 @@ export async function retryPayment(number: number): Promise<{ ok: true; url: str
 
 /**
  * Cancela pedidos impagos pasado su plazo (Payphone 1 h, transferencia 48 h) y devuelve el stock.
- * Lo llama /api/cron/pedidos cada 15 minutos.
+ * Lo llaman /api/cron/pedidos (Vercel Schedules) y cada compra nueva (con after()).
  */
 export async function expireUnpaidOrders(now = new Date()): Promise<number> {
   const minTimeout = Math.min(...Object.values(PAYMENT_TIMEOUT_MINUTES).filter((m): m is number => m !== null));
