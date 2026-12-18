@@ -112,3 +112,16 @@ function PasswordField(props: { label: string; name: string; autoComplete: strin
     </div>
   );
 }
+
+export function ResendVerificationForm({ action, email }: { action: FormAction; email: string }) {
+  const [state, formAction] = useActionState(action, null);
+  return (
+    <form action={formAction} className="space-y-4" noValidate>
+      <FormMessage state={state} />
+      <Field label="Correo electrónico" name="email" type="email" autoComplete="email" required defaultValue={email} state={state} />
+      <SubmitButton pendingText="Enviando…" variant="secondary" className="w-full">
+        Reenviar el enlace
+      </SubmitButton>
+    </form>
+  );
+}

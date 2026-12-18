@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { listCategories } from "@/server/catalog";
-import { AccountLink } from "./account-link";
+import { AccountLink, AccountLinkShell } from "./account-link";
 import { CartLink, CartLinkShell } from "./cart-link";
 import { MobileMenu } from "./mobile-menu";
 import { SearchBox, SearchForm } from "./search-box";
@@ -55,7 +55,9 @@ export async function SiteHeader() {
           >
             Ayuda
           </Link>
-          <AccountLink />
+          <Suspense fallback={<AccountLinkShell />}>
+            <AccountLink />
+          </Suspense>
           <Suspense fallback={<CartLinkShell />}>
             <CartLink />
           </Suspense>
