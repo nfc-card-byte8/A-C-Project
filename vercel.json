@@ -2,5 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run vercel-build"
+  "buildCommand": "pnpm run vercel-build",
+  "schedules": {
+    "expirar-pedidos-impagos": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/cron/pedidos",
+      "requestMethod": "GET"
+    }
+  }
 }

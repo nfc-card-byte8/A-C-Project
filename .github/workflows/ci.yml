@@ -35,4 +35,5 @@ jobs:
       - run: pnpm db:check
       - run: pnpm db:seed
       - run: pnpm db:seed:reference
+      - run: pnpm test:integration
       - run: pnpm build

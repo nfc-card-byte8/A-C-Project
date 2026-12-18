@@ -8,7 +8,7 @@ import { assertQuantity, CartError, computeTotals } from "@/domain/cart";
 const CART_COOKIE = "cart_id";
 const CART_MAX_AGE = 60 * 60 * 24 * 30; // 30 días
 
-async function readCartId(): Promise<string | null> {
+export async function readCartId(): Promise<string | null> {
   const value = (await cookies()).get(CART_COOKIE)?.value;
   return value && /^[0-9a-f-]{36}$/i.test(value) ? value : null;
 }
