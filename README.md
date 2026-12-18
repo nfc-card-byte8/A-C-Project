@@ -31,6 +31,12 @@ pnpm db:seed                # importa el catálogo (data/catalog.json)
 pnpm dev                    # http://localhost:3000
 ```
 
+## Despliegue (Vercel + Neon)
+
+1. Importar el repositorio en Vercel.
+2. En el proyecto de Vercel, Storage → añadir Neon Postgres y conectarlo (crea `DATABASE_URL`).
+3. Cada push despliega. El script `vercel-build` aplica migraciones, importa el catálogo y compila.
+
 ## Scripts
 
 - `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
