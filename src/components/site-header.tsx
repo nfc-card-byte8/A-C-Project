@@ -103,6 +103,14 @@ export async function SiteHeader() {
           )}
           <li className="ml-auto">
             <Link
+              href="/marcas"
+              className={`block border-b-2 border-transparent px-4 py-3 hover:border-brand-accent ${focusRing} focus-visible:outline-white`}
+            >
+              Marcas
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/ofertas"
               className={`block border-b-2 border-transparent px-4 py-3 font-semibold text-brand-accent hover:border-brand-accent ${focusRing} focus-visible:outline-white`}
             >

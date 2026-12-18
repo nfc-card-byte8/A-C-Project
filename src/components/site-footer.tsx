@@ -13,6 +13,7 @@ export async function SiteFooter() {
       links: [
         { href: "/productos", label: "Todo el catálogo" },
         { href: "/ofertas", label: "Ofertas" },
+        { href: "/marcas", label: "Marcas" },
         ...categories.map((c) => ({ href: `/productos?categoria=${c.slug}`, label: c.name })),
       ],
     },

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartForm } from "@/components/add-to-cart-form";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductGrid } from "@/components/product-grid";
 import { ProductImage } from "@/components/product-image";
 import { ShieldIcon, TruckIcon, ChatIcon } from "@/components/ui/icons";
+import { focusRing } from "@/components/ui/styles";
+import { brandSlug } from "@/domain/brands";
 import { getProductBySlug, listActiveProductSlugs, listRelatedProducts } from "@/server/catalog";
 
 export async function generateStaticParams() {
@@ -107,7 +110,14 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
           </div>
         </div>
         <div>
-          {product.brand && <p className="font-display text-2xl font-semibold">{product.brand}</p>}
+          {product.brand && (
+            <Link
+              href={`/marcas/${brandSlug(product.brand)}`}
+              className={`font-display text-2xl font-semibold hover:text-brand ${focusRing}`}
+            >
+              {product.brand}
+            </Link>
+          )}
           <h1 className="mt-1 text-xl leading-snug text-ink-soft sm:text-2xl">{product.name}</h1>
           <div className="mt-6">
             <AddToCartForm

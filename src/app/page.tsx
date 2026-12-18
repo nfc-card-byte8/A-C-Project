@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { savingsPercent } from "@/components/price";
 import { ProductGrid } from "@/components/product-grid";
+import { brandSlug } from "@/domain/brands";
 import { SectionHeading } from "@/components/section-heading";
 import { ShieldIcon, TruckIcon, ChatIcon } from "@/components/ui/icons";
 import { buttonClass, focusRing } from "@/components/ui/styles";
@@ -84,12 +85,12 @@ export default async function HomePage() {
 
       {brands.length > 0 && (
         <section aria-labelledby="marcas">
-          <SectionHeading id="marcas" title="Marcas" />
+          <SectionHeading id="marcas" title="Marcas" href="/marcas" linkText="Ver todas las marcas" />
           <ul className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-6">
             {brands.map((b) => (
               <li key={b} className="border-b border-r border-line">
                 <Link
-                  href={`/productos?marca=${encodeURIComponent(b)}`}
+                  href={`/marcas/${brandSlug(b)}`}
                   className={`flex h-24 items-center justify-center px-3 text-center font-display text-xl font-semibold hover:bg-mist hover:text-brand ${focusRing}`}
                 >
                   {b}
