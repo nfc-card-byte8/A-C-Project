@@ -12,7 +12,10 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx scripts/import-catalog.ts",
-    "vercel-build": "drizzle-kit migrate && tsx scripts/import-catalog.ts && next build"
+    "db:seed:reference": "tsx scripts/seed-reference.ts",
+    "db:set-role": "tsx scripts/set-role.ts",
+    "db:check": "drizzle-kit check",
+    "vercel-build": "drizzle-kit migrate && tsx scripts/import-catalog.ts && tsx scripts/seed-reference.ts && next build"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",
