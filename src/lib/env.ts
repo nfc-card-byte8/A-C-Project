@@ -1,9 +1,43 @@
 import { z } from "zod";
 
+/**
+ * Variables de entorno. Solo DATABASE_URL es obligatoria para arrancar; el resto tiene
+ * valores por defecto de desarrollo o desactiva la integración si falta (emails a consola,
+ * Payphone no disponible), para que la tienda funcione en local y en CI sin cuentas externas.
+ */
 const schema = z.object({
   DATABASE_URL: z.url(),
+  /** URL pública de la tienda, p. ej. https://acproject.ec. En Vercel se deduce de VERCEL_URL. */
+  APP_URL: z.url().optional(),
+  /** Secreto de Better Auth (mín. 32 caracteres). Obligatorio en producción. */
+  BETTER_AUTH_SECRET: z.string().min(32).optional(),
+  /** Emails (Resend). Sin clave, los emails se escriben en la consola del servidor. */
+  RESEND_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().default("A/C Project <tienda@example.com>"),
+  /** Correo que recibe avisos internos (pedido nuevo, ticket nuevo). */
+  STAFF_NOTIFICATIONS_EMAIL: z.email().optional(),
+  /** Payphone (Botón de pagos). Sin token, el pago con tarjeta no se ofrece. */
+  PAYPHONE_TOKEN: z.string().optional(),
+  PAYPHONE_STORE_ID: z.string().optional(),
+  /** Datos para pago por transferencia, en una línea cada uno separados por "|". */
+  BANK_TRANSFER_INSTRUCTIONS: z.string().optional(),
+  /** Secreto para las tareas programadas (Vercel Cron envía Authorization: Bearer <CRON_SECRET>). */
+  CRON_SECRET: z.string().optional(),
 });
+
+const empty = (v: string | undefined) => (v === "" ? undefined : v);
 
 export const env = schema.parse({
   DATABASE_URL: process.env.DATABASE_URL,
+  APP_URL: empty(process.env.APP_URL) ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined),
+  BETTER_AUTH_SECRET: empty(process.env.BETTER_AUTH_SECRET),
+  RESEND_API_KEY: empty(process.env.RESEND_API_KEY),
+  EMAIL_FROM: empty(process.env.EMAIL_FROM),
+  STAFF_NOTIFICATIONS_EMAIL: empty(process.env.STAFF_NOTIFICATIONS_EMAIL),
+  PAYPHONE_TOKEN: empty(process.env.PAYPHONE_TOKEN),
+  PAYPHONE_STORE_ID: empty(process.env.PAYPHONE_STORE_ID),
+  BANK_TRANSFER_INSTRUCTIONS: empty(process.env.BANK_TRANSFER_INSTRUCTIONS),
+  CRON_SECRET: empty(process.env.CRON_SECRET),
 });
+
+export const appUrl = (env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
