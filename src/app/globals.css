@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/*
+ * Identidad visual A/C Project: casa de perfumería con sello de lacre.
+ * Tinta cálida para texto y barras, lacre (#7a1f2b) como color de marca y de precios en oferta,
+ * rosa de las ramas del logo como acento puntual. Superficies blancas para que las fotos
+ * (fondo blanco) se integren sin marcos grises.
+ */
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --color-ink: #231f20;
+  --color-ink-soft: #57504f;
+  --color-brand: #7a1f2b;
+  --color-brand-dark: #4a0f18;
+  --color-brand-soft: #f6e4e7;
+  --color-brand-accent: #e8a7b0;
+  --color-line: #e7e2df;
+  --color-mist: #f6f4f3;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), "Bodoni 72", Didot, Georgia, serif;
+  font-optical-sizing: auto;
+}
