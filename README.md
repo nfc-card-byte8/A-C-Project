@@ -1,2 +1,49 @@
-# A-C-Project
-e-comerce
+# A/C Project · Tienda online
+
+E-commerce completo en TypeScript: tienda, carrito, pago y panel de administración.
+
+## Arquitectura
+
+| Capa | Tecnología | Dónde |
+| --- | --- | --- |
+| Frontend | Next.js (App Router, Cache Components), React, Tailwind CSS | `src/app`, `src/components` |
+| Backend | Servicios de servidor + Server Actions con validación Zod | `src/server`, `src/app/**/actions.ts` |
+| Dominio | Reglas de negocio puras y testeadas (carrito, precios) | `src/domain` |
+| Base de datos | PostgreSQL + Drizzle ORM con migraciones versionadas | `src/db`, `drizzle/` |
+
+Principios:
+
+- El dinero se guarda en céntimos (`integer`), nunca en decimales.
+- Producto = ficha comercial; variante (SKU) = lo que se vende, con precio y stock propios.
+- Las líneas de pedido copian nombre, SKU y precio para que un pedido no cambie si cambia el catálogo.
+- El catálogo se cachea (`"use cache"` + etiqueta `catalog`); carrito y cuenta se sirven en cada petición.
+- El logo definitivo está pendiente: la cabecera usa una marca de texto (`src/components/site-header.tsx`).
+
+## Puesta en marcha
+
+Requisitos: Node 22+, pnpm y PostgreSQL 16.
+
+```bash
+cp .env.example .env        # ajusta DATABASE_URL
+pnpm install
+pnpm db:migrate             # crea las tablas
+pnpm db:seed                # datos de demostración
+pnpm dev                    # http://localhost:3000
+```
+
+## Scripts
+
+- `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
+- `pnpm db:generate` — genera una migración tras cambiar `src/db/schema.ts`
+- `pnpm db:migrate` — aplica migraciones
+- `pnpm db:seed` — recrea el catálogo de demostración
+
+## Estado
+
+- [x] Esqueleto, esquema de base de datos y CI
+- [x] Catálogo con categorías, ficha de producto con variantes y stock
+- [x] Carrito persistente (cookie + base de datos)
+- [ ] Modelo de producto definitivo según el PDF del catálogo
+- [ ] Checkout y pagos
+- [ ] Cuentas de cliente y panel de administración
+- [ ] Despliegue
