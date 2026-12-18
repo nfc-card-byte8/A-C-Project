@@ -22,6 +22,27 @@
       "when": 1797629600998,
       "tag": "0002_currency_usd",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797630037609,
+      "tag": "0003_search_extensions",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797630183382,
+      "tag": "0004_accounts_orders_support",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797630186331,
+      "tag": "0005_drop_order_payment_reference",
+      "breakpoints": true
     }
   ]
 }

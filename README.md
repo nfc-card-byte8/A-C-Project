@@ -28,6 +28,7 @@ cp .env.example .env        # ajusta DATABASE_URL
 pnpm install
 pnpm db:migrate             # crea las tablas
 pnpm db:seed                # importa el catálogo (data/catalog.json)
+pnpm db:seed:reference      # métodos de envío de ejemplo
 pnpm dev                    # http://localhost:3000
 ```
 
@@ -37,6 +38,11 @@ pnpm dev                    # http://localhost:3000
 - `pnpm db:generate` — genera una migración tras cambiar `src/db/schema.ts`
 - `pnpm db:migrate` — aplica migraciones
 - `pnpm db:seed` — importa o actualiza el catálogo desde `data/catalog.json` (extraído del PDF)
+- `pnpm db:seed:reference` — métodos de envío de ejemplo
+- `pnpm db:set-role <email> <customer|support|admin>` — cambia el rol de un usuario (primer admin)
+- `pnpm db:check` — valida las migraciones
+
+Esquema, enums, búsqueda y proveedor: [docs/base-de-datos.md](docs/base-de-datos.md).
 
 ## Estado
 
