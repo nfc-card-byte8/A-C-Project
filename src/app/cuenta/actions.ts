@@ -4,7 +4,7 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/lib/form-state";
 import { opt, str, toFormState } from "@/lib/form-utils";
-import { deleteAddress, saveAddress, setDefaultAddress, updateProfile } from "@/server/account";
+import { deleteAddress, saveAddress, setDefaultAddress, setNewsletterSubscription, updateProfile } from "@/server/account";
 import { changePassword, resendVerificationEmail, requireUser } from "@/server/auth";
 import { cancelMyOrder, retryPayment } from "@/server/orders";
 import { closeMyTicket, createTicket, replyToMyTicket } from "@/server/support";
@@ -100,5 +100,10 @@ export async function replyMyTicketAction(_prev: FormState, formData: FormData):
 
 export async function closeMyTicketAction(formData: FormData): Promise<void> {
   await closeMyTicket(Number(str(formData, "number")));
+  refresh();
+}
+
+export async function newsletterAction(formData: FormData): Promise<void> {
+  await setNewsletterSubscription(str(formData, "subscribe") === "1");
   refresh();
 }

@@ -3,7 +3,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db/client";
 import { addresses, users } from "@/db/schema";
-import { requireUser } from "@/server/auth";
+import { getCurrentUser, requireUser } from "@/server/auth";
 import { shippingAddressSchema } from "@/server/orders";
 
 /** Perfil y direcciones del cliente. Todas las funciones actúan sobre el usuario de la sesión. */
@@ -132,5 +132,19 @@ export async function deleteAddress(id: string): Promise<AccountResult> {
       if (next) await tx.update(addresses).set({ isDefault: true }).where(eq(addresses.id, next.id));
     }
   });
+  return { ok: true, data: undefined };
+}
+
+/** Suscripción al boletín de ofertas (consentimiento de marketing del cliente). */
+export async function getNewsletterStatus(): Promise<{ signedIn: boolean; subscribed: boolean }> {
+  const user = await getCurrentUser();
+  if (!user) return { signedIn: false, subscribed: false };
+  const row = await db.query.users.findFirst({ where: eq(users.id, user.id), columns: { marketingOptIn: true } });
+  return { signedIn: true, subscribed: Boolean(row?.marketingOptIn) };
+}
+
+export async function setNewsletterSubscription(subscribed: boolean): Promise<AccountResult> {
+  const user = await requireUser();
+  await db.update(users).set({ marketingOptIn: subscribed }).where(eq(users.id, user.id));
   return { ok: true, data: undefined };
 }

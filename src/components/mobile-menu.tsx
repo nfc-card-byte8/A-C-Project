@@ -52,6 +52,7 @@ export function MobileMenu({ categories }: Props) {
             <ul>
               <MenuLink href="/productos">Todos los productos</MenuLink>
               <MenuLink href="/ofertas">Ofertas</MenuLink>
+              <MenuLink href="/marcas">Marcas</MenuLink>
               {categories.map((c) => (
                 <MenuLink key={c.slug} href={`/productos?categoria=${c.slug}`}>
                   {c.name}
@@ -62,6 +63,7 @@ export function MobileMenu({ categories }: Props) {
             <ul>
               <MenuLink href="/cuenta">Mi cuenta</MenuLink>
               <MenuLink href="/cuenta/pedidos">Mis pedidos</MenuLink>
+              <MenuLink href="/cuenta/deseos">Lista de deseos</MenuLink>
               <MenuLink href="/carrito">Carrito</MenuLink>
               <MenuLink href="/ayuda">Ayuda y soporte</MenuLink>
             </ul>

@@ -6,6 +6,7 @@ export const metadata: Metadata = { title: { default: "Mi cuenta", template: "%s
 const NAV = [
   { href: "/cuenta", label: "Mis datos", icon: "user" as const, exact: true },
   { href: "/cuenta/pedidos", label: "Mis pedidos", icon: "receipt" as const },
+  { href: "/cuenta/deseos", label: "Lista de deseos", icon: "heart" as const },
   { href: "/cuenta/direcciones", label: "Direcciones", icon: "box" as const },
   { href: "/cuenta/soporte", label: "Soporte", icon: "chat" as const },
   { href: "/cuenta/seguridad", label: "Contraseña", icon: "user" as const },
