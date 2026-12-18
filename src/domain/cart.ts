@@ -48,7 +48,9 @@ export function assertQuantity(quantity: number, stock: number): number {
   if (quantity > stock) {
     throw new CartError(
       "out_of_stock",
-      stock === 0 ? "Este producto está agotado." : `Solo quedan ${stock} unidades disponibles.`,
+      stock === 0 ? "Este producto está agotado." : stock === 1
+          ? "Solo queda 1 unidad disponible."
+          : `Solo quedan ${stock} unidades disponibles.`,
     );
   }
   return quantity;

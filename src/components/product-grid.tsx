@@ -5,6 +5,7 @@ import { ProductImage } from "./product-image";
 type Item = {
   slug: string;
   name: string;
+  brand: string;
   image: { url: string; alt: string } | null;
   fromPriceCents: number;
   inStock: boolean;
@@ -20,7 +21,8 @@ export function ProductGrid({ products }: { products: Item[] }) {
         <li key={p.slug}>
           <Link href={`/productos/${p.slug}`} className="group block">
             <ProductImage image={p.image} name={p.name} />
-            <h3 className="mt-3 text-sm font-medium group-hover:underline">{p.name}</h3>
+            <p className="mt-3 text-xs uppercase tracking-wide text-stone-500">{p.brand}</p>
+            <h3 className="text-sm font-medium group-hover:underline">{p.name}</h3>
             <p className="text-sm text-stone-600">
               {formatPrice(p.fromPriceCents)}
               {!p.inStock && <span className="ml-2 text-red-700">Agotado</span>}

@@ -38,6 +38,7 @@ export async function listActiveProducts(categorySlug?: string) {
   return rows.map((p) => ({
     slug: p.slug,
     name: p.name,
+    brand: p.brand,
     image: p.images[0] ?? null,
     fromPriceCents: Math.min(...p.variants.map((v) => v.priceCents)),
     inStock: p.variants.some((v) => v.stock > 0),

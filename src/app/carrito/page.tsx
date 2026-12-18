@@ -66,7 +66,7 @@ async function CartContents() {
           <span>Subtotal ({totals.itemCount} artículos)</span>
           <span className="font-semibold">{formatPrice(totals.subtotalCents)}</span>
         </div>
-        <p className="mt-2 text-sm text-stone-500">Gastos de envío e impuestos se calculan en el pago.</p>
+        <p className="mt-2 text-sm text-stone-500">El envío se calcula en el pago.</p>
         <button
           type="button"
           disabled

@@ -17,11 +17,12 @@ import {
  * Esquema base de la tienda.
  *
  * Reglas de diseño:
- * - El dinero se guarda SIEMPRE en céntimos (integer) para evitar errores de coma flotante.
+ * - La tienda vende en Ecuador, en dólares (USD).
+ * - El dinero se guarda SIEMPRE en centavos (integer) para evitar errores de coma flotante.
  * - El producto es la ficha comercial; la variante (SKU) es lo que se vende y lleva precio y stock.
  *   Un producto sin tallas/colores tiene una única variante.
- * - Los atributos específicos del catálogo van en `attributes` (jsonb) hasta que el PDF
- *   del catálogo confirme qué campos merecen columna propia.
+ * - La marca tiene columna propia (filtro y búsqueda). Los atributos que dependen de la categoría
+ *   (género y concentración en perfumes, formato, etc.) van en `attributes` (jsonb).
  * - Las líneas de pedido copian nombre, SKU y precio: un pedido no cambia si luego cambia el catálogo.
  */
 
@@ -61,13 +62,18 @@ export const products = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     slug: text("slug").notNull().unique(),
     name: text("name").notNull(),
+    brand: text("brand").notNull().default(""),
     description: text("description").notNull().default(""),
     status: productStatus("status").notNull().default("draft"),
     categoryId: uuid("category_id").references(() => categories.id, { onDelete: "set null" }),
     attributes: jsonb("attributes").$type<Record<string, string | number | boolean>>().notNull().default({}),
     ...timestamps,
   },
-  (t) => [index("products_category_idx").on(t.categoryId), index("products_status_idx").on(t.status)],
+  (t) => [
+    index("products_category_idx").on(t.categoryId),
+    index("products_status_idx").on(t.status),
+    index("products_brand_idx").on(t.brand),
+  ],
 );
 
 export const productVariants = pgTable(
@@ -82,6 +88,9 @@ export const productVariants = pgTable(
     options: jsonb("options").$type<Record<string, string>>().notNull().default({}),
     priceCents: integer("price_cents").notNull(),
     compareAtPriceCents: integer("compare_at_price_cents"),
+    /** Coste de compra (uso interno, nunca se muestra al cliente). Puede estar en otra divisa. */
+    costCents: integer("cost_cents"),
+    costCurrency: text("cost_currency"),
     stock: integer("stock").notNull().default(0),
     position: integer("position").notNull().default(0),
     ...timestamps,
@@ -150,7 +159,7 @@ export const orders = pgTable(
     subtotalCents: integer("subtotal_cents").notNull(),
     shippingCents: integer("shipping_cents").notNull().default(0),
     totalCents: integer("total_cents").notNull(),
-    currency: text("currency").notNull().default("EUR"),
+    currency: text("currency").notNull().default("USD"),
     paymentReference: text("payment_reference"),
     ...timestamps,
   },

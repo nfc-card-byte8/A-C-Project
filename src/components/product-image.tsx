@@ -12,13 +12,13 @@ export function ProductImage({ image, name, priority }: Props) {
     );
   }
   return (
-    <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-stone-100">
+    <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-white">
       <Image
         src={image.url}
         alt={image.alt || name}
         fill
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-        className="object-cover"
+        className="object-contain p-4"
         priority={priority}
       />
     </div>

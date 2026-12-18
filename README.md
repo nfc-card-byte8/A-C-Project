@@ -13,7 +13,7 @@ E-commerce completo en TypeScript: tienda, carrito, pago y panel de administraci
 
 Principios:
 
-- El dinero se guarda en céntimos (`integer`), nunca en decimales.
+- Tienda para Ecuador: dólares (USD), formato `es-EC`. El dinero se guarda en centavos (`integer`), nunca en decimales.
 - Producto = ficha comercial; variante (SKU) = lo que se vende, con precio y stock propios.
 - Las líneas de pedido copian nombre, SKU y precio para que un pedido no cambie si cambia el catálogo.
 - El catálogo se cachea (`"use cache"` + etiqueta `catalog`); carrito y cuenta se sirven en cada petición.
@@ -27,7 +27,7 @@ Requisitos: Node 22+, pnpm y PostgreSQL 16.
 cp .env.example .env        # ajusta DATABASE_URL
 pnpm install
 pnpm db:migrate             # crea las tablas
-pnpm db:seed                # datos de demostración
+pnpm db:seed                # importa el catálogo (data/catalog.json)
 pnpm dev                    # http://localhost:3000
 ```
 
@@ -36,14 +36,15 @@ pnpm dev                    # http://localhost:3000
 - `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
 - `pnpm db:generate` — genera una migración tras cambiar `src/db/schema.ts`
 - `pnpm db:migrate` — aplica migraciones
-- `pnpm db:seed` — recrea el catálogo de demostración
+- `pnpm db:seed` — importa o actualiza el catálogo desde `data/catalog.json` (extraído del PDF)
 
 ## Estado
 
 - [x] Esqueleto, esquema de base de datos y CI
 - [x] Catálogo con categorías, ficha de producto con variantes y stock
 - [x] Carrito persistente (cookie + base de datos)
-- [ ] Modelo de producto definitivo según el PDF del catálogo
+- [x] Catálogo real del PDF: 64 fichas (65 artículos), 5 categorías, marca y atributos
+- [ ] Precios de venta definitivos (ahora = precio de referencia del PDF) y stock real (ahora 1 ud.)
 - [ ] Checkout y pagos
 - [ ] Cuentas de cliente y panel de administración
 - [ ] Despliegue

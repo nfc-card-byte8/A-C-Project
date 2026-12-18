@@ -6,7 +6,7 @@ describe("computeTotals", () => {
     expect(computeTotals([])).toEqual({ itemCount: 0, subtotalCents: 0 });
   });
 
-  it("suma unidades y subtotal en céntimos", () => {
+  it("suma unidades y subtotal en centavos", () => {
     const totals = computeTotals([
       { variantId: "a", unitPriceCents: 1999, quantity: 2, stock: 10 },
       { variantId: "b", unitPriceCents: 550, quantity: 3, stock: 10 },
@@ -26,6 +26,10 @@ describe("assertQuantity", () => {
 
   it("rechaza superar el stock con un mensaje claro", () => {
     expect(() => assertQuantity(4, 3)).toThrow("Solo quedan 3 unidades disponibles.");
+  });
+
+  it("usa singular cuando queda una unidad", () => {
+    expect(() => assertQuantity(2, 1)).toThrow("Solo queda 1 unidad disponible.");
   });
 
   it("avisa de producto agotado", () => {

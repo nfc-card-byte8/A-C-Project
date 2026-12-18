@@ -31,7 +31,9 @@ export function AddToCartForm({ variants }: { variants: Variant[] }) {
 
       {variants.length > 1 && (
         <fieldset>
-          <legend className="mb-2 text-sm font-medium">Opción</legend>
+          <legend className="mb-2 text-sm font-medium">
+            {variants.every((v) => v.name.startsWith("Talla")) ? "Talla" : "Opción"}
+          </legend>
           <div className="flex flex-wrap gap-2">
             {variants.map((v) => (
               <label

@@ -8,6 +8,20 @@
       "when": 1797628547898,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797629549153,
+      "tag": "0001_catalog_brand_cost",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797629600998,
+      "tag": "0002_currency_usd",
+      "breakpoints": true
     }
   ]
 }
