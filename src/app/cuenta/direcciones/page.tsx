@@ -26,7 +26,7 @@ async function Addresses({ searchParams }: { searchParams: PageProps<"/cuenta/di
         </h2>
         <AddressForm action={saveAddressAction} initial={editing} />
         {list.length > 0 && (
-          <Link href="/cuenta/direcciones" className="mt-4 inline-block text-sm text-stone-600 hover:underline">
+          <Link href="/cuenta/direcciones" className="mt-4 inline-block text-sm text-ink-soft hover:underline">
             Cancelar
           </Link>
         )}
@@ -37,7 +37,7 @@ async function Addresses({ searchParams }: { searchParams: PageProps<"/cuenta/di
   return (
     <>
       {params.guardada && (
-        <p role="status" className="mb-4 rounded-xl bg-green-50 p-3 text-sm text-green-900">
+        <p role="status" className="mb-4 rounded-md bg-green-50 p-3 text-sm text-green-900">
           Dirección guardada.
         </p>
       )}
@@ -51,7 +51,7 @@ async function Addresses({ searchParams }: { searchParams: PageProps<"/cuenta/di
                 <p className="font-semibold">{a.label}</p>
                 {a.isDefault && <Badge tone="brand">Principal</Badge>}
               </div>
-              <address className="flex-1 not-italic leading-relaxed text-stone-700">
+              <address className="flex-1 not-italic leading-relaxed text-ink-soft">
                 {a.recipientName} · {a.phone}
                 <br />
                 {a.line1}

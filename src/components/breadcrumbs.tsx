@@ -3,7 +3,7 @@ import { ChevronRightIcon } from "./ui/icons";
 
 export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
   return (
-    <nav aria-label="Ruta de navegación" className="mb-4 text-sm text-stone-600">
+    <nav aria-label="Ruta de navegación" className="mb-4 text-sm text-ink-soft">
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((item, i) => (
           <li key={i} className="flex items-center gap-1">
@@ -13,7 +13,7 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
                 {item.label}
               </Link>
             ) : (
-              <span aria-current="page" className="line-clamp-1 text-stone-900">
+              <span aria-current="page" className="line-clamp-1 text-ink">
                 {item.label}
               </span>
             )}

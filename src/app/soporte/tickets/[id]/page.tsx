@@ -51,7 +51,7 @@ async function Ticket({ params }: { params: PageProps<"/soporte/tickets/[id]">["
               isInternal: m.isInternal,
             }))}
           />
-          <div className="border-t border-stone-200 pt-4">
+          <div className="border-t border-line pt-4">
             <TicketReplyForm action={staffReplyAction} ticketId={ticket.id} allowInternal />
           </div>
         </div>
@@ -79,9 +79,9 @@ async function Ticket({ params }: { params: PageProps<"/soporte/tickets/[id]">["
                 {ticket.user.name}
               </Link>
             </p>
-            <p className="text-stone-600">{ticket.user.email}</p>
-            {ticket.user.phone && <p className="text-stone-600">{ticket.user.phone}</p>}
-            <p className="text-xs text-stone-500">Cliente desde {formatDate(ticket.user.createdAt)}</p>
+            <p className="text-ink-soft">{ticket.user.email}</p>
+            {ticket.user.phone && <p className="text-ink-soft">{ticket.user.phone}</p>}
+            <p className="text-xs text-ink-soft">Cliente desde {formatDate(ticket.user.createdAt)}</p>
             {ticket.recentOrders.length > 0 && (
               <>
                 <h3 className="mb-1 mt-4 font-medium">Últimos pedidos</h3>

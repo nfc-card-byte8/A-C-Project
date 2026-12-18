@@ -43,26 +43,26 @@ async function Orders({ searchParams }: { searchParams: PageProps<"/admin/pedido
             const s = statusInfo(ORDER_STATUS, o.status);
             const p = statusInfo(PAYMENT_STATUS, o.paymentStatus);
             return (
-              <tr key={o.id} className="hover:bg-stone-50">
+              <tr key={o.id} className="hover:bg-mist">
                 <Td>
                   <Link href={`/admin/pedidos/${o.id}`} className="font-semibold hover:text-brand hover:underline">
                     #{o.number}
                   </Link>
-                  <p className="text-xs text-stone-500">{o.itemCount} art.</p>
+                  <p className="text-xs text-ink-soft">{o.itemCount} art.</p>
                 </Td>
                 <Td>
                   <p className="font-medium">{o.customerName}</p>
-                  <p className="text-xs text-stone-500">{o.city}</p>
+                  <p className="text-xs text-ink-soft">{o.city}</p>
                 </Td>
                 <Td>
                   <Badge tone={s.tone}>{s.label}</Badge>
                 </Td>
                 <Td>
                   <Badge tone={p.tone}>{p.label}</Badge>
-                  {o.paymentMethodLabel && <p className="mt-0.5 text-xs text-stone-500">{o.paymentMethodLabel}</p>}
+                  {o.paymentMethodLabel && <p className="mt-0.5 text-xs text-ink-soft">{o.paymentMethodLabel}</p>}
                 </Td>
                 <Td className="font-medium tabular-nums">{formatPrice(o.totalCents)}</Td>
-                <Td className="whitespace-nowrap text-stone-600">{formatDateTime(o.placedAt)}</Td>
+                <Td className="whitespace-nowrap text-ink-soft">{formatDateTime(o.placedAt)}</Td>
               </tr>
             );
           })}

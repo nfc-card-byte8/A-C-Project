@@ -13,7 +13,7 @@ export function RoleForm({ action, userId, role }: { action: FormAction; userId:
       <input type="hidden" name="id" value={userId} />
       <FormMessage state={state} />
       <SelectField label="Rol" name="role" options={Object.entries(ROLE).map(([value, label]) => ({ value, label }))} defaultValue={role} state={state} />
-      <p className="text-xs text-stone-500">Soporte ve pedidos, clientes y consultas. Administrador puede hacer todo.</p>
+      <p className="text-xs text-ink-soft">Soporte ve pedidos, clientes y consultas. Administrador puede hacer todo.</p>
       <SubmitButton variant="secondary">Cambiar rol</SubmitButton>
     </form>
   );
@@ -41,12 +41,12 @@ export function BanForm({ action, userId, banned }: { action: FormAction; userId
     );
   }
   return (
-    <form action={formAction} className="space-y-3 rounded-xl border border-red-200 bg-red-50/50 p-4">
+    <form action={formAction} className="space-y-3 rounded-md border border-red-200 bg-red-50/50 p-4">
       <input type="hidden" name="id" value={userId} />
       <FormMessage state={state} />
       <Field label="Motivo" name="reason" required state={state} />
       <Field label="Días (vacío = indefinido)" name="days" inputMode="numeric" state={state} />
-      <p className="text-xs text-stone-600">Se cerrarán sus sesiones y no podrá entrar.</p>
+      <p className="text-xs text-ink-soft">Se cerrarán sus sesiones y no podrá entrar.</p>
       <div className="flex gap-2">
         <SubmitButton variant="danger">Suspender</SubmitButton>
         <button type="button" onClick={() => setOpen(false)} className={buttonClass("ghost")}>

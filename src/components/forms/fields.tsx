@@ -33,7 +33,7 @@ export function Field({ label, name, state, hint, id, className, defaultValue, .
         {...props}
       />
       {hint && (
-        <p id={`${fieldId}-hint`} className="mt-1 text-xs text-stone-500">
+        <p id={`${fieldId}-hint`} className="mt-1 text-xs text-ink-soft">
           {hint}
         </p>
       )}
@@ -157,7 +157,7 @@ export function FormMessage({ state }: { state: FormState }) {
       {state?.message && (
         <p
           className={cn(
-            "rounded-lg px-3 py-2 text-sm",
+            "rounded-sm px-3 py-2 text-sm",
             state.ok ? "bg-green-50 text-green-900" : "bg-red-50 text-red-800",
           )}
         >

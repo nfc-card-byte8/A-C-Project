@@ -6,10 +6,10 @@ import { buttonClass, focusRing, inputClass } from "../ui/styles";
 /** Tabla con desplazamiento horizontal en móvil y cabecera accesible. */
 export function DataTable({ caption, head, children }: { caption: string; head: string[]; children: React.ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+    <div className="overflow-x-auto rounded-md border border-line bg-white">
       <table className="w-full min-w-[640px] text-left text-sm">
         <caption className="sr-only">{caption}</caption>
-        <thead className="border-b border-stone-200 bg-stone-50 text-xs uppercase tracking-wide text-stone-600">
+        <thead className="border-b border-line bg-mist text-[13px] font-semibold text-ink-soft">
           <tr>
             {head.map((h) => (
               <th key={h} scope="col" className="px-4 py-3 font-medium">
@@ -18,7 +18,7 @@ export function DataTable({ caption, head, children }: { caption: string; head: 
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-stone-100">{children}</tbody>
+        <tbody className="divide-y divide-line">{children}</tbody>
       </table>
     </div>
   );
@@ -40,12 +40,12 @@ export function FilterTabs({ tabs }: { tabs: { href: string; label: string; coun
               aria-current={t.active ? "page" : undefined}
               className={cn(
                 "flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm",
-                t.active ? "bg-stone-900 text-white" : "bg-white text-stone-700 ring-1 ring-stone-200 hover:ring-stone-400",
+                t.active ? "bg-stone-900 text-white" : "bg-white text-ink-soft ring-1 ring-line hover:ring-stone-400",
                 focusRing,
               )}
             >
               {t.label}
-              {t.count !== undefined && <span className={cn("text-xs", t.active ? "text-stone-300" : "text-stone-500")}>{t.count}</span>}
+              {t.count !== undefined && <span className={cn("text-xs", t.active ? "text-stone-300" : "text-ink-soft")}>{t.count}</span>}
             </Link>
           </li>
         ))}
@@ -75,7 +75,7 @@ export function Pager({ page, pageSize, total, hrefFor }: { page: number; pageSi
   if (pages <= 1) return null;
   return (
     <nav aria-label="Paginación" className="mt-4 flex items-center justify-between text-sm">
-      <p className="text-stone-600">
+      <p className="text-ink-soft">
         Página {page} de {pages} · {total} resultados
       </p>
       <div className="flex gap-2">

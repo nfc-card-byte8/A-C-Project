@@ -18,7 +18,7 @@ export function CancelOrderForm({ action, number }: { action: FormAction; number
     );
   }
   return (
-    <form action={formAction} className="w-full space-y-3 rounded-xl border border-red-200 bg-red-50/50 p-4">
+    <form action={formAction} className="w-full space-y-3 rounded-md border border-red-200 bg-red-50/50 p-4">
       <input type="hidden" name="number" value={number} />
       <FormMessage state={state} />
       <TextAreaField label="¿Por qué lo cancelas? (opcional)" name="reason" rows={2} maxLength={300} />

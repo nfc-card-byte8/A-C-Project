@@ -35,14 +35,14 @@ function ProductAttributes({ attributes, brand }: { attributes: Record<string, s
   if (brand) entries.unshift(["marca", brand]);
   if (entries.length === 0) return null;
   return (
-    <section aria-labelledby="detalles" className="mt-8 border-t border-stone-200 pt-6">
+    <section aria-labelledby="detalles" className="mt-8 border-t border-line pt-6">
       <h2 id="detalles" className="mb-3 font-semibold">
         Detalles
       </h2>
       <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
         {entries.map(([key, value]) => (
           <div key={key} className="contents">
-            <dt className="text-stone-600">{key === "marca" ? "Marca" : (ATTRIBUTE_LABELS[key] ?? key)}</dt>
+            <dt className="text-ink-soft">{key === "marca" ? "Marca" : (ATTRIBUTE_LABELS[key] ?? key)}</dt>
             <dd>{String(value)}</dd>
           </div>
         ))}
@@ -130,7 +130,7 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
               <h2 id="descripcion" className="mb-2 font-semibold">
                 Descripción
               </h2>
-              <p className="whitespace-pre-line leading-relaxed text-stone-700">{product.description}</p>
+              <p className="whitespace-pre-line leading-relaxed text-ink-soft">{product.description}</p>
             </section>
           )}
           <ProductAttributes attributes={product.attributes} brand={product.brand} />

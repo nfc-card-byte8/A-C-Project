@@ -41,7 +41,7 @@ async function Ticket({ params, searchParams }: PageProps<"/cuenta/soporte/[numb
         }
       />
       {query.nuevo && (
-        <p role="status" className="mb-4 rounded-xl bg-green-50 p-3 text-sm text-green-900">
+        <p role="status" className="mb-4 rounded-md bg-green-50 p-3 text-sm text-green-900">
           Recibimos tu consulta. Te avisaremos por correo cuando respondamos.
         </p>
       )}
@@ -56,11 +56,11 @@ async function Ticket({ params, searchParams }: PageProps<"/cuenta/soporte/[numb
             fromStaff: !m.fromCustomer,
           }))}
         />
-        <div className="border-t border-stone-200 pt-4">
+        <div className="border-t border-line pt-4">
           {ticket.canReply ? (
             <TicketReplyForm action={replyMyTicketAction} ticketId={String(ticket.number)} />
           ) : (
-            <p className="text-sm text-stone-600">
+            <p className="text-sm text-ink-soft">
               Esta consulta está cerrada.{" "}
               <Link href="/cuenta/soporte/nuevo" className="text-brand hover:underline">
                 Abre una nueva

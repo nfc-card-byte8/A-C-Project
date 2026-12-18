@@ -44,7 +44,7 @@ type QuoteFn = (input: { shippingMethod: string; province?: string; couponCode?:
 type SavedAddress = AddressValues & { id: string };
 
 const radioCard =
-  "flex cursor-pointer gap-3 rounded-xl border border-stone-300 bg-white p-4 has-[:checked]:border-brand has-[:checked]:ring-2 has-[:checked]:ring-brand/20 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand";
+  "flex cursor-pointer gap-3 rounded-md border border-stone-300 bg-white p-4 has-[:checked]:border-brand has-[:checked]:ring-2 has-[:checked]:ring-brand/20 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand";
 
 const PAYMENT_HELP: Record<string, string> = {
   payphone: "Visa o Mastercard, de forma segura. Te llevamos a Payphone para pagar.",
@@ -127,7 +127,7 @@ export function CheckoutForm({
     <form action={formAction} className="grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-10" noValidate>
       <div className="min-w-0 space-y-6">
         <FormMessage state={state} />
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-ink-soft">
           Comprando como <strong>{email}</strong>. Te enviaremos la confirmación a este correo.
         </p>
 
@@ -148,8 +148,8 @@ export function CheckoutForm({
                     {o.name}
                     <span>{o.priceCents === 0 ? "Gratis" : `Desde ${formatPrice(o.priceCents)}`}</span>
                   </span>
-                  {o.description && <span className="block text-sm text-stone-600">{o.description}</span>}
-                  {deliveryText(o) && <span className="block text-sm text-stone-600">{deliveryText(o)}</span>}
+                  {o.description && <span className="block text-sm text-ink-soft">{o.description}</span>}
+                  {deliveryText(o) && <span className="block text-sm text-ink-soft">{deliveryText(o)}</span>}
                   {o.freeOverCents !== null && (
                     <span className="block text-xs text-brand">Gratis en compras desde {formatPrice(o.freeOverCents)}</span>
                   )}
@@ -259,7 +259,7 @@ export function CheckoutForm({
                 />
                 <span className="text-sm">
                   <span className="block font-medium">{m.label}</span>
-                  <span className="text-stone-600">{PAYMENT_HELP[m.method]}</span>
+                  <span className="text-ink-soft">{PAYMENT_HELP[m.method]}</span>
                 </span>
               </label>
             ))}
@@ -285,7 +285,7 @@ export function CheckoutForm({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 font-medium">{l.productName}</p>
-                <p className="text-stone-600">
+                <p className="text-ink-soft">
                   {l.variantName !== "Estándar" && `${l.variantName} · `}Cant. {l.quantity}
                 </p>
               </div>
@@ -319,7 +319,7 @@ export function CheckoutForm({
           )}
         </div>
 
-        <dl className={cn("space-y-1 border-t border-stone-200 pt-3 text-sm transition-opacity", quoting && "opacity-60")} aria-live="polite">
+        <dl className={cn("space-y-1 border-t border-line pt-3 text-sm transition-opacity", quoting && "opacity-60")} aria-live="polite">
           <div className="flex justify-between">
             <dt>Subtotal</dt>
             <dd>{formatPrice(quote.subtotalCents)}</dd>
@@ -338,7 +338,7 @@ export function CheckoutForm({
             <dt>Total</dt>
             <dd>{formatPrice(quote.totalCents)}</dd>
           </div>
-          <div className="flex justify-between text-xs text-stone-500">
+          <div className="flex justify-between text-xs text-ink-soft">
             <dt>IVA incluido (15 %)</dt>
             <dd>{formatPrice(quote.taxCents)}</dd>
           </div>
@@ -346,7 +346,7 @@ export function CheckoutForm({
         <SubmitButton pendingText="Procesando…" className="w-full">
           {payment === "payphone" ? "Continuar al pago" : "Confirmar pedido"}
         </SubmitButton>
-        <p className="text-center text-xs text-stone-500">Al confirmar aceptas los términos de compra.</p>
+        <p className="text-center text-xs text-ink-soft">Al confirmar aceptas los términos de compra.</p>
       </aside>
     </form>
   );

@@ -35,8 +35,8 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description && <p className="mt-1 text-sm text-stone-600">{description}</p>}
+        <h1 className="font-display text-3xl font-medium">{title}</h1>
+        {description && <p className="mt-1 text-sm text-ink-soft">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
@@ -45,19 +45,19 @@ export function PageHeader({ title, description, actions }: { title: string; des
 
 export function StatCard({ label, value, hint }: { label: string; value: React.ReactNode; hint?: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-4">
-      <p className="text-sm text-stone-600">{label}</p>
+    <div className="rounded-md border border-line bg-white p-4">
+      <p className="text-sm text-ink-soft">{label}</p>
       <p className="mt-1 text-2xl font-semibold tabular-nums">{value}</p>
-      {hint && <p className="mt-1 text-xs text-stone-500">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-ink-soft">{hint}</p>}
     </div>
   );
 }
 
 export function EmptyState({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center">
+    <div className="rounded-md border border-dashed border-stone-300 bg-white p-8 text-center">
       <p className="font-medium">{title}</p>
-      {children && <div className="mt-2 text-sm text-stone-600">{children}</div>}
+      {children && <div className="mt-2 text-sm text-ink-soft">{children}</div>}
     </div>
   );
 }

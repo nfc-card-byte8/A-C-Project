@@ -31,8 +31,8 @@ export function PanelNavLinks({ items, label, pathname }: { items: PanelNavItem[
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center gap-3 whitespace-nowrap rounded-xl px-3 text-sm",
-                  active ? "bg-brand text-white" : "text-stone-700 hover:bg-stone-100",
+                  "flex min-h-11 items-center gap-3 whitespace-nowrap rounded-md px-3 text-sm",
+                  active ? "bg-brand text-white" : "text-ink-soft hover:bg-mist",
                   focusRing,
                 )}
               >

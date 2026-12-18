@@ -55,19 +55,19 @@ async function Queue({ searchParams }: { searchParams: PageProps<"/soporte">["se
             const s = statusInfo(TICKET_STATUS, t.status);
             const p = statusInfo(TICKET_PRIORITY, t.priority);
             return (
-              <tr key={t.id} className="hover:bg-stone-50">
+              <tr key={t.id} className="hover:bg-mist">
                 <Td>
                   <Link href={`/soporte/tickets/${t.id}`} className="font-medium hover:text-brand hover:underline">
                     #{t.number} {t.subject}
                   </Link>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-ink-soft">
                     {t.categoryLabel}
                     {t.order && ` · Pedido #${t.order.number}`}
                   </p>
                 </Td>
                 <Td>
                   <p>{t.customer.name}</p>
-                  <p className="text-xs text-stone-500">{t.customer.email}</p>
+                  <p className="text-xs text-ink-soft">{t.customer.email}</p>
                 </Td>
                 <Td>
                   <Badge tone={s.tone}>{s.label}</Badge>
@@ -75,8 +75,8 @@ async function Queue({ searchParams }: { searchParams: PageProps<"/soporte">["se
                 <Td>
                   <Badge tone={p.tone}>{p.label}</Badge>
                 </Td>
-                <Td className="text-stone-600">{t.assignee?.name ?? "—"}</Td>
-                <Td className="whitespace-nowrap text-stone-600">{formatDateTime(t.lastMessageAt)}</Td>
+                <Td className="text-ink-soft">{t.assignee?.name ?? "—"}</Td>
+                <Td className="whitespace-nowrap text-ink-soft">{formatDateTime(t.lastMessageAt)}</Td>
               </tr>
             );
           })}

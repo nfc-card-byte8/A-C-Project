@@ -35,12 +35,12 @@ async function Customers({ searchParams }: { searchParams: PageProps<"/admin/cli
       ) : (
         <DataTable caption="Clientes" head={["Persona", "Rol", "Pedidos", "Gastado", "Alta"]}>
           {data.items.map((u) => (
-            <tr key={u.id} className="hover:bg-stone-50">
+            <tr key={u.id} className="hover:bg-mist">
               <Td>
                 <Link href={`/admin/clientes/${u.id}`} className="font-medium hover:text-brand hover:underline">
                   {u.name}
                 </Link>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-ink-soft">
                   {u.email}
                   {!u.emailVerified && " · sin confirmar"}
                 </p>
@@ -53,7 +53,7 @@ async function Customers({ searchParams }: { searchParams: PageProps<"/admin/cli
               </Td>
               <Td className="tabular-nums">{u.orderCount}</Td>
               <Td className="tabular-nums">{formatPrice(u.spentCents ?? 0)}</Td>
-              <Td className="whitespace-nowrap text-stone-600">{formatDate(u.createdAt)}</Td>
+              <Td className="whitespace-nowrap text-ink-soft">{formatDate(u.createdAt)}</Td>
             </tr>
           ))}
         </DataTable>

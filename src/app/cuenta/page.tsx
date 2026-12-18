@@ -14,12 +14,12 @@ async function Profile({ searchParams }: { searchParams: PageProps<"/cuenta">["s
     <>
       <PageHeader title={`Hola, ${profile.name.split(" ")[0]}`} description="Aquí gestionas tus datos, pedidos y consultas." />
       {params.bienvenida && (
-        <p role="status" className="mb-4 rounded-xl bg-green-50 p-4 text-sm text-green-900">
+        <p role="status" className="mb-4 rounded-md bg-green-50 p-4 text-sm text-green-900">
           ¡Tu correo está confirmado! Ya puedes comprar.
         </p>
       )}
       {!profile.emailVerified && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md bg-amber-50 p-4 text-sm text-amber-900">
           <p>
             {params.verificacion
               ? "Te enviamos un enlace nuevo. Revisa tu correo (y la carpeta de spam)."

@@ -42,17 +42,17 @@ async function Products({ searchParams }: { searchParams: PageProps<"/admin/prod
       ) : (
         <DataTable caption="Productos" head={["Producto", "Estado", "Precio", "Stock", "Categoría"]}>
           {data.items.map((p) => (
-            <tr key={p.id} className="hover:bg-stone-50">
+            <tr key={p.id} className="hover:bg-mist">
               <Td>
                 <div className="flex items-center gap-3">
-                  <div className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-stone-200 bg-white">
+                  <div className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-line bg-white">
                     {p.image && <Image src={p.image.url} alt="" fill sizes="48px" className="object-contain p-0.5" />}
                   </div>
                   <div className="min-w-0">
                     <Link href={`/admin/productos/${p.id}`} className="font-medium hover:text-brand hover:underline">
                       {p.name}
                     </Link>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-ink-soft">
                       {p.brand}
                       {p.variants.length > 1 && ` · ${p.variants.length} variantes`}
                       {p.featured && " · ★ Destacado"}
@@ -67,7 +67,7 @@ async function Products({ searchParams }: { searchParams: PageProps<"/admin/prod
               <Td className={p.lowStock ? "font-medium text-amber-800" : "tabular-nums"}>
                 {p.stock === 0 ? <span className="text-red-700">Agotado</span> : `${p.stock} ud`}
               </Td>
-              <Td className="text-stone-600">{p.category?.name ?? "—"}</Td>
+              <Td className="text-ink-soft">{p.category?.name ?? "—"}</Td>
             </tr>
           ))}
         </DataTable>

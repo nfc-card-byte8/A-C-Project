@@ -31,7 +31,7 @@ export function SignUpForm({ action }: { action: FormAction }) {
     return (
       <div role="status" className="space-y-3 text-center">
         <p className="text-lg font-medium">Revisa tu correo</p>
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-ink-soft">
           {state.message ?? "Te enviamos un enlace para confirmar tu cuenta. Ábrelo para empezar a comprar."}
         </p>
       </div>
@@ -49,7 +49,7 @@ export function SignUpForm({ action }: { action: FormAction }) {
         hint="Mínimo 8 caracteres."
         state={state}
       />
-      <label className="flex items-start gap-2 text-sm text-stone-700">
+      <label className="flex items-start gap-2 text-sm text-ink-soft">
         <input type="checkbox" name="terms" value="1" required className="mt-0.5 size-4 accent-brand" />
         <span>Acepto los términos de compra y la política de privacidad.</span>
       </label>
@@ -65,7 +65,7 @@ export function RequestResetForm({ action }: { action: FormAction }) {
   const [state, formAction] = useActionState(action, null);
   if (state?.ok) {
     return (
-      <p role="status" className="rounded-lg bg-green-50 p-4 text-sm text-green-900">
+      <p role="status" className="rounded-sm bg-green-50 p-4 text-sm text-green-900">
         {state.message ?? "Si existe una cuenta con ese correo, te enviamos un enlace para crear una contraseña nueva."}
       </p>
     );
@@ -104,7 +104,7 @@ function PasswordField(props: { label: string; name: string; autoComplete: strin
         type="button"
         onClick={() => setVisible((v) => !v)}
         aria-pressed={visible}
-        className="absolute right-1 top-7 h-9 rounded-md px-3 text-sm text-brand hover:bg-stone-100"
+        className="absolute right-1 top-7 h-9 rounded-md px-3 text-sm text-brand hover:bg-mist"
       >
         {visible ? "Ocultar" : "Mostrar"}
         <span className="sr-only"> contraseña</span>

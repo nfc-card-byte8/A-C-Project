@@ -40,12 +40,12 @@ async function Order({ params, searchParams }: PageProps<"/cuenta/pedidos/[numbe
         }
       />
       {query.nuevo && (
-        <p role="status" className="mb-4 rounded-xl bg-green-50 p-4 text-sm text-green-900">
+        <p role="status" className="mb-4 rounded-md bg-green-50 p-4 text-sm text-green-900">
           ¡Gracias por tu compra! Te enviamos la confirmación por correo.
         </p>
       )}
       {result && (
-        <p role="status" className={`mb-4 rounded-xl p-4 text-sm ${result.tone}`}>
+        <p role="status" className={`mb-4 rounded-md p-4 text-sm ${result.tone}`}>
           {result.text}
         </p>
       )}
@@ -70,14 +70,14 @@ async function Order({ params, searchParams }: PageProps<"/cuenta/pedidos/[numbe
         actions={
           <>
             {order.paymentInstructions.length > 0 && (
-              <div className="rounded-xl bg-stone-50 p-4 text-sm">
+              <div className="rounded-md bg-mist p-4 text-sm">
                 <p className="mb-2 font-medium">Datos para tu transferencia o depósito</p>
                 <ul className="space-y-0.5">
                   {order.paymentInstructions.map((line) => (
                     <li key={line}>{line}</li>
                   ))}
                 </ul>
-                <p className="mt-2 text-stone-600">Cuando recibamos el pago te avisaremos por correo y prepararemos tu pedido.</p>
+                <p className="mt-2 text-ink-soft">Cuando recibamos el pago te avisaremos por correo y prepararemos tu pedido.</p>
               </div>
             )}
             <div className="flex flex-wrap gap-3">

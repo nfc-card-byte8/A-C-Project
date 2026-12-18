@@ -39,14 +39,14 @@ export default function HelpPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-10">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight">Ayuda y soporte</h1>
-        <p className="mt-2 text-stone-600">Respuestas rápidas a las dudas más comunes. ¿No encuentras la tuya? Escríbenos.</p>
+        <h1 className="font-display text-3xl font-medium">Ayuda y soporte</h1>
+        <p className="mt-2 text-ink-soft">Respuestas rápidas a las dudas más comunes. ¿No encuentras la tuya? Escríbenos.</p>
       </div>
 
       <section className={cn(cardClass, "flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between")}>
         <div>
           <h2 className="text-lg font-semibold">Habla con nuestro equipo</h2>
-          <p className="text-sm text-stone-600">Abre una consulta y te respondemos en tu cuenta y por correo.</p>
+          <p className="text-sm text-ink-soft">Abre una consulta y te respondemos en tu cuenta y por correo.</p>
         </div>
         <Link href="/cuenta/soporte/nuevo" className={buttonClass("primary")}>
           Abrir una consulta
@@ -57,7 +57,7 @@ export default function HelpPage() {
         <h2 id="faq" className="mb-4 text-xl font-semibold">
           Preguntas frecuentes
         </h2>
-        <div className={cn(cardClass, "divide-y divide-stone-200")}>
+        <div className={cn(cardClass, "divide-y divide-line")}>
           {FAQ.map((item) => (
             <details key={item.q} className="group p-0">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 font-medium hover:text-brand focus-visible:outline-2 focus-visible:outline-brand">
@@ -66,7 +66,7 @@ export default function HelpPage() {
                   +
                 </span>
               </summary>
-              <p className="px-5 pb-5 text-stone-700">{item.a}</p>
+              <p className="px-5 pb-5 text-ink-soft">{item.a}</p>
             </details>
           ))}
         </div>

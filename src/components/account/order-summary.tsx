@@ -16,16 +16,16 @@ export type OrderListItem = {
 
 export function OrderList({ orders, hrefFor }: { orders: OrderListItem[]; hrefFor: (n: number) => string }) {
   return (
-    <ul className={cn(cardClass, "divide-y divide-stone-200")}>
+    <ul className={cn(cardClass, "divide-y divide-line")}>
       {orders.map((o) => {
         const s = statusInfo(ORDER_STATUS, o.status);
         return (
           <li key={o.number}>
-            <Link href={hrefFor(o.number)} className={cn("flex flex-wrap items-center gap-x-4 gap-y-1 p-4 hover:bg-stone-50", focusRing)}>
+            <Link href={hrefFor(o.number)} className={cn("flex flex-wrap items-center gap-x-4 gap-y-1 p-4 hover:bg-mist", focusRing)}>
               <span className="font-semibold">Pedido #{o.number}</span>
               <Badge tone={s.tone}>{s.label}</Badge>
-              <span className="w-full text-sm text-stone-600 sm:w-auto">{formatDateTime(o.placedAt)}</span>
-              <span className="text-sm text-stone-600">
+              <span className="w-full text-sm text-ink-soft sm:w-auto">{formatDateTime(o.placedAt)}</span>
+              <span className="text-sm text-ink-soft">
                 {o.itemCount} {o.itemCount === 1 ? "artículo" : "artículos"}
               </span>
               <span className="ml-auto font-semibold">{formatPrice(o.totalCents)}</span>
@@ -75,7 +75,7 @@ export function OrderProgress({ status }: { status: string }) {
       {STEPS.map((step, i) => (
         <li key={step} aria-current={i === current ? "step" : undefined}>
           <div className={cn("mb-1.5 h-1.5 rounded-full", i <= current ? "bg-brand" : "bg-stone-200")} />
-          <span className={i <= current ? "font-medium text-stone-900" : "text-stone-500"}>
+          <span className={i <= current ? "font-medium text-ink" : "text-ink-soft"}>
             {ORDER_STATUS[step].label}
           </span>
         </li>
@@ -92,7 +92,7 @@ export function OrderDetail({ order, actions }: { order: OrderDetailData; action
       <div className={cn(cardClass, "space-y-4 p-5")}>
         <div className="flex flex-wrap items-center gap-3">
           <Badge tone={s.tone}>{s.label}</Badge>
-          <span className="text-sm text-stone-600">Realizado el {formatDateTime(order.placedAt)}</span>
+          <span className="text-sm text-ink-soft">Realizado el {formatDateTime(order.placedAt)}</span>
         </div>
         <OrderProgress status={order.status} />
         {order.trackingNumber && (
@@ -108,12 +108,12 @@ export function OrderDetail({ order, actions }: { order: OrderDetailData; action
           <h2 id="articulos" className="mb-3 font-semibold">
             Artículos
           </h2>
-          <ul className="divide-y divide-stone-100">
+          <ul className="divide-y divide-line">
             {order.items.map((it) => (
               <li key={it.sku} className="flex justify-between gap-4 py-3 text-sm">
                 <div>
                   <p className="font-medium">{it.productName}</p>
-                  <p className="text-stone-600">
+                  <p className="text-ink-soft">
                     {it.variantName !== "Estándar" && `${it.variantName} · `}
                     {it.quantity} × {formatPrice(it.unitPriceCents)}
                   </p>
@@ -122,7 +122,7 @@ export function OrderDetail({ order, actions }: { order: OrderDetailData; action
               </li>
             ))}
           </ul>
-          <dl className="mt-3 space-y-1 border-t border-stone-200 pt-3 text-sm">
+          <dl className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
             <Row label="Subtotal" value={formatPrice(order.subtotalCents)} />
             {!!order.discountCents && <Row label="Descuento" value={`−${formatPrice(order.discountCents)}`} />}
             <Row label="Envío" value={order.shippingCents ? formatPrice(order.shippingCents) : "Gratis"} />
@@ -140,7 +140,7 @@ export function OrderDetail({ order, actions }: { order: OrderDetailData; action
               <h2 id="entrega" className="mb-2 font-semibold">
                 Entrega
               </h2>
-              {order.shippingMethodName && <p className="mb-1 text-stone-600">{order.shippingMethodName}</p>}
+              {order.shippingMethodName && <p className="mb-1 text-ink-soft">{order.shippingMethodName}</p>}
               <address className="not-italic leading-relaxed">
                 {addr.recipientName ?? addr.name}
                 <br />
@@ -151,7 +151,7 @@ export function OrderDetail({ order, actions }: { order: OrderDetailData; action
                 {addr.reference && (
                   <>
                     <br />
-                    <span className="text-stone-600">Ref.: {addr.reference}</span>
+                    <span className="text-ink-soft">Ref.: {addr.reference}</span>
                   </>
                 )}
                 {addr.phone && (
@@ -180,8 +180,8 @@ export function OrderDetail({ order, actions }: { order: OrderDetailData; action
                 {order.history.map((h, i) => (
                   <li key={i}>
                     <p className="font-medium">{statusInfo(ORDER_STATUS, h.status).label}</p>
-                    <p className="text-xs text-stone-500">{formatDateTime(h.createdAt)}</p>
-                    {h.note && <p className="text-stone-600">{h.note}</p>}
+                    <p className="text-xs text-ink-soft">{formatDateTime(h.createdAt)}</p>
+                    {h.note && <p className="text-ink-soft">{h.note}</p>}
                   </li>
                 ))}
               </ol>
@@ -195,7 +195,7 @@ export function OrderDetail({ order, actions }: { order: OrderDetailData; action
 
 function Row({ label, value, muted }: { label: string; value: string; muted?: boolean }) {
   return (
-    <div className={cn("flex justify-between", muted && "text-stone-500")}>
+    <div className={cn("flex justify-between", muted && "text-ink-soft")}>
       <dt>{label}</dt>
       <dd>{value}</dd>
     </div>

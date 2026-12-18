@@ -53,7 +53,7 @@ export function Filters({ idPrefix, query, result, categories }: Props) {
                   <Link
                     href={catalogHref(query, { marcas })}
                     scroll={false}
-                    className={cn("flex min-h-10 items-center gap-2 rounded-lg px-2 hover:bg-stone-100", focusRing)}
+                    className={cn("flex min-h-10 items-center gap-2 rounded-sm px-2 hover:bg-mist", focusRing)}
                   >
                     <span
                       aria-hidden
@@ -68,7 +68,7 @@ export function Filters({ idPrefix, query, result, categories }: Props) {
                       {b.name}
                       {checked && <span className="sr-only"> (seleccionada, toca para quitar)</span>}
                     </span>
-                    <span className="text-xs text-stone-500">{b.count}</span>
+                    <span className="text-xs text-ink-soft">{b.count}</span>
                   </Link>
                 </li>
               );
@@ -144,7 +144,7 @@ function FilterLink({ href, active, children }: { href: string; active: boolean;
         aria-current={active ? "page" : undefined}
         scroll={false}
         className={cn(
-          "flex min-h-10 items-center rounded-lg px-2 hover:bg-stone-100",
+          "flex min-h-10 items-center rounded-sm px-2 hover:bg-mist",
           active && "bg-brand-soft font-semibold text-brand-dark hover:bg-brand-soft",
           focusRing,
         )}

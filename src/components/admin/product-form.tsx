@@ -153,7 +153,7 @@ export function ProductForm({
         {images.length > 0 && (
           <ul className="flex flex-wrap gap-3">
             {images.map((img, i) => (
-              <li key={img.url + i} className="relative size-24 overflow-hidden rounded-xl border border-stone-200 bg-white">
+              <li key={img.url + i} className="relative size-24 overflow-hidden rounded-md border border-line bg-white">
                 <Image src={img.url} alt={img.alt} fill sizes="96px" className="object-contain p-1" unoptimized={!img.url.startsWith("/")} />
                 <button
                   type="button"
@@ -178,14 +178,14 @@ export function ProductForm({
             Añadir variante
           </button>
         </div>
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-ink-soft">
           Precios en dólares con IVA incluido. El coste es interno y el cliente nunca lo ve. El stock de una variante ya
           creada se cambia abajo, en «Ajustar stock», para que quede registrado.
         </p>
         {state?.fieldErrors?.variants && <p className="text-sm text-red-700">{state.fieldErrors.variants[0]}</p>}
         <ul className="space-y-4">
           {variants.map((v, i) => (
-            <li key={v.id ?? i} className="rounded-xl border border-stone-200 p-4">
+            <li key={v.id ?? i} className="rounded-md border border-line p-4">
               <fieldset className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
                 <legend className="sr-only">Variante {i + 1}</legend>
                 <VariantInputField label="Nombre" value={v.name} onChange={(x) => update(i, { name: x })} placeholder="Talla M, 100 ml…" className="sm:col-span-2" />
@@ -216,7 +216,7 @@ export function ProductForm({
         </ul>
       </section>
 
-      <div className="sticky bottom-0 -mx-4 flex justify-end gap-3 border-t border-stone-200 bg-white/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+      <div className="sticky bottom-0 -mx-4 flex justify-end gap-3 border-t border-line bg-white/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-md sm:border">
         <SubmitButton>{initial?.id ? "Guardar cambios" : "Crear producto"}</SubmitButton>
       </div>
     </form>
@@ -277,7 +277,7 @@ function ImageUploader({
         className="block text-sm file:mr-3 file:min-h-10 file:rounded-full file:border-0 file:bg-brand-soft file:px-4 file:text-brand-dark"
       />
       <p aria-live="polite" className="mt-1 text-sm">
-        {busy && <span className="text-stone-600">Subiendo…</span>}
+        {busy && <span className="text-ink-soft">Subiendo…</span>}
         {error && <span id="upload-error" className="text-red-700">{error}</span>}
       </p>
     </div>

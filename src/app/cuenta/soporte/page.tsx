@@ -22,17 +22,17 @@ async function Tickets() {
     );
   }
   return (
-    <ul className={cn(cardClass, "divide-y divide-stone-200")}>
+    <ul className={cn(cardClass, "divide-y divide-line")}>
       {tickets.map((t) => {
         const s = statusInfo(TICKET_STATUS, t.status);
         return (
           <li key={t.number}>
-            <Link href={`/cuenta/soporte/${t.number}`} className={cn("block p-4 hover:bg-stone-50", focusRing)}>
+            <Link href={`/cuenta/soporte/${t.number}`} className={cn("block p-4 hover:bg-mist", focusRing)}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{t.subject}</span>
                 <Badge tone={s.tone}>{t.needsReply ? "Te respondimos" : s.label}</Badge>
               </div>
-              <p className="mt-1 text-sm text-stone-600">
+              <p className="mt-1 text-sm text-ink-soft">
                 #{t.number} · {t.categoryLabel}
                 {t.orderNumber && ` · Pedido #${t.orderNumber}`} · {formatDateTime(t.lastMessageAt)}
               </p>

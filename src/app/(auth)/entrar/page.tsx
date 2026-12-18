@@ -14,7 +14,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/entrar">["sear
   return (
     <>
       {restablecida && (
-        <p role="status" className="mb-4 rounded-lg bg-green-50 px-3 py-2 text-sm text-green-900">
+        <p role="status" className="mb-4 rounded-sm bg-green-50 px-3 py-2 text-sm text-green-900">
           Contraseña actualizada. Ya puedes entrar.
         </p>
       )}

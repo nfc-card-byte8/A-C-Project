@@ -37,7 +37,7 @@ export function StaffLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-10">
       <aside className="min-w-0 lg:sticky lg:top-32 lg:self-start">
-        <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-stone-200" />}>
+        <Suspense fallback={<div className="h-48 animate-pulse rounded-md bg-stone-200" />}>
           <Nav />
         </Suspense>
       </aside>

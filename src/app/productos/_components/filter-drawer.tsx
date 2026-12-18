@@ -27,12 +27,12 @@ export function FilterDrawer({ activeCount, children }: { activeCount: number; c
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
         className="mx-0 mb-0 mt-auto max-h-[85dvh] w-full max-w-none rounded-t-2xl bg-white p-0 backdrop:bg-black/40"
       >
-        <div className="sticky top-0 flex items-center justify-between border-b border-stone-200 bg-white px-4 py-2">
+        <div className="sticky top-0 flex items-center justify-between border-b border-line bg-white px-4 py-2">
           <p className="font-semibold">Filtros</p>
           <button
             type="button"
             onClick={() => ref.current?.close()}
-            className={`flex size-11 items-center justify-center rounded-full hover:bg-stone-100 ${focusRing}`}
+            className={`flex size-11 items-center justify-center rounded-full hover:bg-mist ${focusRing}`}
           >
             <CloseIcon />
             <span className="sr-only">Cerrar filtros</span>

@@ -25,7 +25,7 @@ async function Content() {
         <h2 id="sesion" className="mb-2 text-lg font-semibold">
           Cerrar sesión
         </h2>
-        <p className="mb-4 text-sm text-stone-600">Sal de tu cuenta en este dispositivo.</p>
+        <p className="mb-4 text-sm text-ink-soft">Sal de tu cuenta en este dispositivo.</p>
         <form action={signOutAction}>
           <SubmitButton variant="secondary" pendingText="Saliendo…">
             Cerrar sesión
@@ -40,7 +40,7 @@ export default function SecurityPage() {
   return (
     <>
       <PageHeader title="Contraseña y sesión" />
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-stone-200" />}>
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-md bg-stone-200" />}>
         <Content />
       </Suspense>
     </>

@@ -73,7 +73,7 @@ async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["par
               Cambiar estado
             </h2>
             {order.nextStatuses.length === 0 ? (
-              <p className="text-sm text-stone-600">Este pedido ya está cerrado.</p>
+              <p className="text-sm text-ink-soft">Este pedido ya está cerrado.</p>
             ) : (
               <OrderStatusForm action={updateOrderStatusAction} orderId={order.id} options={order.nextStatuses.filter((s) => s.status !== "refunded")} />
             )}
@@ -84,7 +84,7 @@ async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["par
               <h2 id="cobro" className="mb-1 font-semibold">
                 Confirmar cobro
               </h2>
-              <p className="mb-3 text-sm text-stone-600">
+              <p className="mb-3 text-sm text-ink-soft">
                 {PAYMENT_METHOD[lastPayment.provider]} por {formatPrice(lastPayment.amountCents)}. Confírmalo cuando el dinero esté en la cuenta.
               </p>
               <ConfirmPaymentForm action={confirmPaymentAction} orderId={order.id} />
@@ -97,7 +97,7 @@ async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["par
             </h2>
             <p>{BILLING_DOC[order.billing.documentType]}: {order.billing.documentNumber}</p>
             <p>{order.billing.name}</p>
-            {order.customerNote && <p className="mt-2 rounded-lg bg-stone-50 p-2">Nota del cliente: {order.customerNote}</p>}
+            {order.customerNote && <p className="mt-2 rounded-sm bg-mist p-2">Nota del cliente: {order.customerNote}</p>}
           </section>
 
           <section aria-labelledby="pagos" className={cn(cardClass, "p-5 text-sm")}>
@@ -110,7 +110,7 @@ async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["par
                   {PAYMENT_METHOD[p.provider] ?? p.provider} · {formatPrice(p.amountCents)} ·{" "}
                   <span className="font-medium">{PAYMENT_ROW_STATUS[p.status] ?? p.status}</span>
                   {p.cardBrand && ` · ${p.cardBrand} ****${p.cardLast4}`}
-                  <span className="block text-xs text-stone-500">{formatDateTime(p.createdAt)}</span>
+                  <span className="block text-xs text-ink-soft">{formatDateTime(p.createdAt)}</span>
                 </li>
               ))}
               {order.refunds.map((r) => (

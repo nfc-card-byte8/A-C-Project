@@ -20,7 +20,7 @@ function Brand() {
     >
       <Image src="/logo.png" alt="" width={48} height={48} priority className="size-10 md:size-12" />
       <span className="hidden flex-col leading-none sm:flex">
-        <span className="font-display text-2xl font-semibold tracking-tight text-ink">A/C Project</span>
+        <span className="font-display font-display text-2xl font-medium text-ink">A/C Project</span>
         <span className="mt-1 text-[11px] tracking-[0.18em] text-ink-soft">perfumería y belleza</span>
       </span>
       <span className="sr-only sm:hidden">A/C Project, inicio</span>

@@ -31,7 +31,7 @@ export function AddToCartForm({ variants }: { variants: Variant[] }) {
   return (
     <form action={formAction} className="space-y-5">
       <Price cents={selected.priceCents} compareAtCents={selected.compareAtPriceCents} className="text-2xl" />
-      <p className="text-xs text-stone-500">Precio en dólares, IVA incluido.</p>
+      <p className="text-xs text-ink-soft">Precio en dólares, IVA incluido.</p>
 
       {variants.length > 1 && (
         <fieldset>
@@ -45,7 +45,7 @@ export function AddToCartForm({ variants }: { variants: Variant[] }) {
                 key={v.id}
                 className={cn(
                   "flex min-h-11 cursor-pointer items-center rounded-sm border px-4 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand",
-                  v.stock === 0 ? "border-stone-200 text-stone-400 line-through" : "border-stone-300 hover:border-brand",
+                  v.stock === 0 ? "border-line text-stone-400 line-through" : "border-stone-300 hover:border-brand",
                 )}
               >
                 <input

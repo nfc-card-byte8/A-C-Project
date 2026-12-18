@@ -18,7 +18,7 @@ async function Checkout() {
 
   if (!user.emailVerified) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl bg-amber-50 p-6 text-amber-900">
+      <div className="mx-auto max-w-lg rounded-md bg-amber-50 p-6 text-amber-900">
         <p className="font-medium">Confirma tu correo para terminar la compra.</p>
         <p className="mt-1 text-sm">Te enviamos un enlace a {user.email}. Tu carrito te espera.</p>
         <Link href="/cuenta" className={buttonClass("secondary", "mt-4")}>
@@ -53,8 +53,8 @@ async function Checkout() {
 export default function CheckoutPage() {
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl">Finalizar compra</h1>
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-stone-200" aria-label="Cargando" />}>
+      <h1 className="mb-6 font-display text-3xl font-medium sm:text-4xl">Finalizar compra</h1>
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-md bg-stone-200" aria-label="Cargando" />}>
         <Checkout />
       </Suspense>
     </div>

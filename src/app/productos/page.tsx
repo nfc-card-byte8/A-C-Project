@@ -34,7 +34,7 @@ async function Catalog({ searchParams }: { searchParams: PageProps<"/productos">
         <h1 className="font-display text-3xl font-medium sm:text-4xl">
           {query.q ? `Resultados para “${query.q}”` : (category?.name ?? "Todos los productos")}
         </h1>
-        <p className="mt-1 text-sm text-stone-600" aria-live="polite">
+        <p className="mt-1 text-sm text-ink-soft" aria-live="polite">
           {result.total === 1 ? "1 producto" : `${result.total} productos`}
         </p>
       </div>
@@ -66,7 +66,7 @@ function NoResults({ query }: { query: CatalogQuery }) {
   return (
     <div className="border border-dashed border-line bg-white p-8 text-center">
       <p className="font-medium">No encontramos productos con esos criterios.</p>
-      <p className="mt-1 text-sm text-stone-600">
+      <p className="mt-1 text-sm text-ink-soft">
         {query.q ? "Revisa la ortografía o prueba con menos palabras." : "Prueba a quitar algún filtro."}
       </p>
       <Link href="/productos" className="mt-4 inline-block text-sm font-medium text-brand underline">
@@ -89,7 +89,7 @@ function Pagination({ query, result }: { query: CatalogQuery; result: CatalogRes
               aria-current={n === result.page ? "page" : undefined}
               className={cn(
                 "flex size-11 items-center justify-center rounded-full text-sm",
-                n === result.page ? "bg-brand font-semibold text-white" : "hover:bg-stone-100",
+                n === result.page ? "bg-brand font-semibold text-white" : "hover:bg-mist",
                 focusRing,
               )}
             >

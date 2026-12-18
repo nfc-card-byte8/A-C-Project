@@ -29,15 +29,15 @@ export function TicketThread({ messages, viewer }: { messages: TicketMessageView
           <li key={m.id} className={cn("flex", mine ? "justify-end" : "justify-start")}>
             <div
               className={cn(
-                "max-w-[85%] rounded-2xl px-4 py-3 text-sm sm:max-w-[75%]",
+                "max-w-[85%] rounded-md px-4 py-3 text-sm sm:max-w-[75%]",
                 m.isInternal
                   ? "border border-dashed border-amber-400 bg-amber-50"
                   : mine
                     ? "bg-brand text-white"
-                    : "border border-stone-200 bg-white",
+                    : "border border-line bg-white",
               )}
             >
-              <p className={cn("mb-1 text-xs", mine && !m.isInternal ? "text-brand-soft" : "text-stone-500")}>
+              <p className={cn("mb-1 text-xs", mine && !m.isInternal ? "text-brand-soft" : "text-ink-soft")}>
                 {m.isInternal && <strong className="text-amber-800">Nota interna · </strong>}
                 {m.authorName ?? (m.fromStaff ? "Equipo A/C Project" : "Sistema")} · {formatDateTime(m.createdAt)}
               </p>

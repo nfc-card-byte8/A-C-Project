@@ -33,11 +33,11 @@ export function ProfileForm({ action, initial }: { action: FormAction; initial: 
           defaultValue={initial.email}
           readOnly
           hint="Para cambiar tu correo, escríbenos desde Ayuda y soporte."
-          className="[&_input]:bg-stone-100"
+          className="[&_input]:bg-mist"
         />
         <Field label="Celular" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="09XXXXXXXX" defaultValue={initial.phone ?? ""} state={state} />
       </div>
-      <fieldset className="grid gap-4 rounded-xl border border-stone-200 p-4 sm:grid-cols-2">
+      <fieldset className="grid gap-4 rounded-md border border-line p-4 sm:grid-cols-2">
         <legend className="px-1 text-sm font-medium">Datos para tu factura</legend>
         <SelectField label="Tipo de documento" name="documentType" options={DOCUMENT_TYPES} defaultValue={initial.documentType ?? "cedula"} state={state} />
         <Field label="Número de documento" name="documentNumber" inputMode="numeric" defaultValue={initial.documentNumber ?? ""} state={state} />

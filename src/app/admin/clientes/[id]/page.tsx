@@ -54,11 +54,11 @@ async function Customer({ params }: { params: PageProps<"/admin/clientes/[id]">[
                   #{o.number}
                 </Link>
                 <Badge tone={statusInfo(ORDER_STATUS, o.status).tone}>{statusInfo(ORDER_STATUS, o.status).label}</Badge>
-                <span className="text-stone-600">{formatDateTime(o.placedAt)}</span>
+                <span className="text-ink-soft">{formatDateTime(o.placedAt)}</span>
                 <span className="font-medium">{formatPrice(o.totalCents)}</span>
               </li>
             ))}
-            {c.orders.length === 0 && <li className="text-stone-600">Sin pedidos.</li>}
+            {c.orders.length === 0 && <li className="text-ink-soft">Sin pedidos.</li>}
           </ul>
         </section>
         <section aria-labelledby="consultas" className={cn(cardClass, "p-5")}>
@@ -74,7 +74,7 @@ async function Customer({ params }: { params: PageProps<"/admin/clientes/[id]">[
                 <Badge tone={statusInfo(TICKET_STATUS, t.status).tone}>{statusInfo(TICKET_STATUS, t.status).label}</Badge>
               </li>
             ))}
-            {c.tickets.length === 0 && <li className="text-stone-600">Sin consultas.</li>}
+            {c.tickets.length === 0 && <li className="text-ink-soft">Sin consultas.</li>}
           </ul>
         </section>
         <section aria-labelledby="direcciones" className={cn(cardClass, "p-5 text-sm")}>
@@ -87,12 +87,12 @@ async function Customer({ params }: { params: PageProps<"/admin/clientes/[id]">[
                 <p className="font-medium">
                   {a.label} {a.isDefault && "· principal"}
                 </p>
-                <p className="text-stone-600">
+                <p className="text-ink-soft">
                   {a.line1}, {a.city}, {a.province} · {a.phone}
                 </p>
               </li>
             ))}
-            {c.addresses.length === 0 && <li className="text-stone-600">Sin direcciones.</li>}
+            {c.addresses.length === 0 && <li className="text-ink-soft">Sin direcciones.</li>}
           </ul>
         </section>
         {(can(me, "customer:set_role") || can(me, "customer:ban")) && (

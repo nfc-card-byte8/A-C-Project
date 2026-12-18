@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 const TONES = {
-  neutral: "bg-stone-100 text-stone-700",
+  neutral: "bg-mist text-ink-soft",
   info: "bg-sky-100 text-sky-900",
   warning: "bg-amber-100 text-amber-900",
   success: "bg-green-100 text-green-900",

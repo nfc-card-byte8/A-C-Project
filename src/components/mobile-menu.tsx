@@ -23,7 +23,7 @@ export function MobileMenu({ categories }: Props) {
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
-        className={`flex size-11 items-center justify-center rounded-full hover:bg-stone-100 lg:hidden ${focusRing}`}
+        className={`flex size-11 items-center justify-center rounded-full hover:bg-mist lg:hidden ${focusRing}`}
         aria-haspopup="dialog"
       >
         <MenuIcon />
@@ -36,19 +36,19 @@ export function MobileMenu({ categories }: Props) {
         className="m-0 h-dvh max-h-none w-[85vw] max-w-sm bg-white p-0 backdrop:bg-black/40"
       >
         <div className="flex h-full flex-col">
-          <div className="flex items-center justify-between border-b border-stone-200 px-4 py-3">
+          <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <span className="font-semibold text-brand">A/C Project</span>
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              className={`flex size-11 items-center justify-center rounded-full hover:bg-stone-100 ${focusRing}`}
+              className={`flex size-11 items-center justify-center rounded-full hover:bg-mist ${focusRing}`}
             >
               <CloseIcon />
               <span className="sr-only">Cerrar menú</span>
             </button>
           </div>
           <nav aria-label="Menú móvil" className="flex-1 overflow-y-auto px-2 py-4">
-            <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-stone-500">Categorías</p>
+            <p className="px-3 pb-2 font-display text-lg font-semibold">Categorías</p>
             <ul>
               <MenuLink href="/productos">Todos los productos</MenuLink>
               <MenuLink href="/ofertas">Ofertas</MenuLink>
@@ -58,7 +58,7 @@ export function MobileMenu({ categories }: Props) {
                 </MenuLink>
               ))}
             </ul>
-            <p className="mt-6 px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-stone-500">Tu cuenta</p>
+            <p className="mt-6 px-3 pb-2 font-display text-lg font-semibold">Tu cuenta</p>
             <ul>
               <MenuLink href="/cuenta">Mi cuenta</MenuLink>
               <MenuLink href="/cuenta/pedidos">Mis pedidos</MenuLink>
@@ -75,7 +75,7 @@ export function MobileMenu({ categories }: Props) {
 function MenuLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className={`flex min-h-11 items-center rounded-lg px-3 text-base hover:bg-stone-100 ${focusRing}`}>
+      <Link href={href} className={`flex min-h-11 items-center rounded-sm px-3 text-base hover:bg-mist ${focusRing}`}>
         {children}
       </Link>
     </li>

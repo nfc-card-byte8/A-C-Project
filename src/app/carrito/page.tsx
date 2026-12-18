@@ -12,7 +12,7 @@ import { updateCartLineAction } from "./actions";
 export const metadata: Metadata = { title: "Carrito", robots: { index: false } };
 
 const stepClass = cn(
-  "flex size-10 items-center justify-center rounded-full text-lg hover:bg-stone-100 disabled:opacity-40",
+  "flex size-10 items-center justify-center rounded-full text-lg hover:bg-mist disabled:opacity-40",
   focusRing,
 );
 
@@ -23,7 +23,7 @@ async function CartContents() {
     return (
       <div className={cn(cardClass, "p-8 text-center")}>
         <p className="text-lg font-medium">Tu carrito está vacío.</p>
-        <p className="mt-1 text-stone-600">Descubre perfumes, maquillaje, cuidado facial y más.</p>
+        <p className="mt-1 text-ink-soft">Descubre perfumes, maquillaje, cuidado facial y más.</p>
         <Link href="/productos" className={buttonClass("primary", "mt-6")}>
           Seguir comprando
         </Link>
@@ -35,7 +35,7 @@ async function CartContents() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:gap-10">
-      <ul className={cn(cardClass, "divide-y divide-stone-200 px-4")} aria-label="Productos en el carrito">
+      <ul className={cn(cardClass, "divide-y divide-line px-4")} aria-label="Productos en el carrito">
         {lines.map((line) => (
           <li key={line.variantId} className="flex gap-3 py-4 sm:gap-4">
             <div className="w-20 shrink-0 sm:w-24">
@@ -50,8 +50,8 @@ async function CartContents() {
                   >
                     {line.productName}
                   </Link>
-                  {line.variantName !== "Estándar" && <p className="text-sm text-stone-600">{line.variantName}</p>}
-                  <p className="text-sm text-stone-600">{formatPrice(line.unitPriceCents)} c/u</p>
+                  {line.variantName !== "Estándar" && <p className="text-sm text-ink-soft">{line.variantName}</p>}
+                  <p className="text-sm text-ink-soft">{formatPrice(line.unitPriceCents)} c/u</p>
                 </div>
                 <p className="shrink-0 font-semibold">{formatPrice(line.unitPriceCents * line.quantity)}</p>
               </div>
@@ -91,7 +91,7 @@ async function CartContents() {
                     name="quantity"
                     value={0}
                     className={cn(
-                      "flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm text-stone-600 hover:bg-stone-100 hover:text-red-700",
+                      "flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm text-ink-soft hover:bg-mist hover:text-red-700",
                       focusRing,
                     )}
                   >
@@ -114,18 +114,18 @@ async function CartContents() {
             <dt>Productos ({totals.itemCount})</dt>
             <dd>{formatPrice(totals.subtotalCents)}</dd>
           </div>
-          <div className="flex justify-between text-stone-600">
+          <div className="flex justify-between text-ink-soft">
             <dt>Envío</dt>
             <dd>Se calcula al pagar</dd>
           </div>
-          <div className="flex justify-between border-t border-stone-200 pt-3 text-base font-semibold">
+          <div className="flex justify-between border-t border-line pt-3 text-base font-semibold">
             <dt>Subtotal</dt>
             <dd>{formatPrice(totals.subtotalCents)}</dd>
           </div>
         </dl>
-        <p className="mt-1 text-xs text-stone-500">Precios en USD con IVA incluido.</p>
+        <p className="mt-1 text-xs text-ink-soft">Precios en USD con IVA incluido.</p>
         {unavailable ? (
-          <p className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-800">
+          <p className="mt-5 rounded-sm bg-red-50 p-3 text-sm text-red-800">
             Ajusta las cantidades marcadas en rojo para continuar.
           </p>
         ) : (
@@ -145,7 +145,7 @@ export default function CartPage() {
   return (
     <div>
       <h1 className="mb-6 font-display text-3xl font-medium sm:text-4xl">Carrito</h1>
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-stone-200" aria-label="Cargando carrito" />}>
+      <Suspense fallback={<div className="h-64 animate-pulse rounded-md bg-stone-200" aria-label="Cargando carrito" />}>
         <CartContents />
       </Suspense>
     </div>

@@ -44,7 +44,7 @@ async function Edit({ params, searchParams }: PageProps<"/admin/productos/[id]">
         }
       />
       {sp.creado && (
-        <p role="status" className="mb-4 rounded-xl bg-green-50 p-3 text-sm text-green-900">
+        <p role="status" className="mb-4 rounded-md bg-green-50 p-3 text-sm text-green-900">
           Producto creado.
         </p>
       )}
@@ -78,7 +78,7 @@ async function Edit({ params, searchParams }: PageProps<"/admin/productos/[id]">
         <h2 id="ajustar" className="mb-1 font-semibold">
           Ajustar stock
         </h2>
-        <p className="mb-4 text-sm text-stone-600">Usa números positivos para entradas (reposición, devolución) y negativos para salidas.</p>
+        <p className="mb-4 text-sm text-ink-soft">Usa números positivos para entradas (reposición, devolución) y negativos para salidas.</p>
         <StockAdjustForm action={adjustStockAction} variants={product.variants.map((v) => ({ id: v.id, label: `${v.name} (${v.sku}) · ${v.stock} ud` }))} />
       </section>
     </>

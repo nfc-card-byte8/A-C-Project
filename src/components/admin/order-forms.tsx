@@ -74,7 +74,7 @@ export function RefundForm({ action, orderId, maxCents }: { action: FormAction; 
         <input type="checkbox" name="restock" value="1" className="size-4 accent-brand" />
         Devolver las unidades al stock
       </label>
-      <p className="text-xs text-stone-500">El dinero se devuelve desde Payphone o por transferencia; aquí solo queda registrado.</p>
+      <p className="text-xs text-ink-soft">El dinero se devuelve desde Payphone o por transferencia; aquí solo queda registrado.</p>
       <SubmitButton variant="danger" pendingText="Registrando…">
         Registrar reembolso
       </SubmitButton>

@@ -48,7 +48,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
       <FilterTabs tabs={RANGES.map((r) => ({ href: withParams("/admin", { dias: r.value }), label: r.label, active: r.value === days }))} />
 
       {todo.length > 0 && (
-        <section aria-labelledby="pendientes" className="rounded-2xl bg-amber-50 p-4">
+        <section aria-labelledby="pendientes" className="rounded-md bg-amber-50 p-4">
           <h2 id="pendientes" className="mb-2 text-sm font-semibold text-amber-900">
             Pendiente ahora
           </h2>
@@ -76,7 +76,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
           Ventas por día
         </h2>
         {stats.revenueByDay.length === 0 ? (
-          <p className="text-sm text-stone-600">Todavía no hay ventas pagadas en este periodo.</p>
+          <p className="text-sm text-ink-soft">Todavía no hay ventas pagadas en este periodo.</p>
         ) : (
           <>
             <div className="flex h-40 items-end gap-1" aria-hidden>
@@ -101,7 +101,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
                 ))}
               </tbody>
             </table>
-            <p className="mt-2 text-xs text-stone-500">IVA incluido en las ventas: {formatPrice(s.taxCents)}</p>
+            <p className="mt-2 text-xs text-ink-soft">IVA incluido en las ventas: {formatPrice(s.taxCents)}</p>
           </>
         )}
       </section>
@@ -112,7 +112,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
             Más vendidos
           </h2>
           {stats.topProducts.length === 0 ? (
-            <p className="text-sm text-stone-600">Sin ventas todavía.</p>
+            <p className="text-sm text-ink-soft">Sin ventas todavía.</p>
           ) : (
             <ol className="space-y-2 text-sm">
               {stats.topProducts.map((p, i) => (
@@ -120,7 +120,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
                   <span className="min-w-0 truncate">
                     {i + 1}. {p.productId ? <Link href={`/admin/productos/${p.productId}`} className="hover:underline">{p.name}</Link> : p.name}
                   </span>
-                  <span className="shrink-0 text-stone-600">
+                  <span className="shrink-0 text-ink-soft">
                     {p.units} ud · {formatPrice(p.revenueCents)}
                   </span>
                 </li>
@@ -134,7 +134,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
             Poco stock
           </h2>
           {stats.lowStock.length === 0 ? (
-            <p className="text-sm text-stone-600">Todo con stock suficiente.</p>
+            <p className="text-sm text-ink-soft">Todo con stock suficiente.</p>
           ) : (
             <ul className="space-y-2 text-sm">
               {stats.lowStock.map((v) => (
@@ -165,7 +165,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
                 <span className="font-medium">{n}</span>
               </li>
             ))}
-            {Object.keys(stats.ordersByStatus).length === 0 && <li className="text-stone-600">Sin pedidos en este periodo.</li>}
+            {Object.keys(stats.ordersByStatus).length === 0 && <li className="text-ink-soft">Sin pedidos en este periodo.</li>}
           </ul>
         </section>
 
@@ -177,22 +177,22 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
             {stats.paymentMix.map((p) => (
               <li key={p.provider} className="flex justify-between gap-3">
                 <span>{PAYMENT_METHOD[p.provider] ?? p.provider}</span>
-                <span className="text-stone-600">
+                <span className="text-ink-soft">
                   {p.n} · {formatPrice(p.amountCents)}
                 </span>
               </li>
             ))}
           </ul>
-          <ul className="mt-4 space-y-2 border-t border-stone-100 pt-4 text-sm">
+          <ul className="mt-4 space-y-2 border-t border-line pt-4 text-sm">
             {stats.revenueByProvince.slice(0, 8).map((p) => (
               <li key={p.province} className="flex justify-between gap-3">
                 <span>{p.province}</span>
-                <span className="text-stone-600">
+                <span className="text-ink-soft">
                   {p.orders} · {formatPrice(p.revenueCents)}
                 </span>
               </li>
             ))}
-            {stats.paymentMix.length === 0 && stats.revenueByProvince.length === 0 && <li className="text-stone-600">Sin pagos en este periodo.</li>}
+            {stats.paymentMix.length === 0 && stats.revenueByProvince.length === 0 && <li className="text-ink-soft">Sin pagos en este periodo.</li>}
           </ul>
         </section>
       </div>
