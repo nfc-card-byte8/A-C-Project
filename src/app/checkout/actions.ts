@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FormState } from "@/lib/form-state";
 import { echo, opt, str } from "@/lib/form-utils";
@@ -49,5 +50,6 @@ export async function placeOrderAction(_prev: FormState, formData: FormData): Pr
       .replace(/^billing\./, "");
     return { ok: false, message: result.error, fieldErrors: field ? { [field]: [result.error] } : undefined, values: echo(formData) };
   }
+  refresh(); // el carrito de la cabecera queda vacío
   redirect(result.next.url);
 }

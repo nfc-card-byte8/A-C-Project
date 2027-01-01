@@ -21,9 +21,11 @@ describe("plantillas de email", () => {
       totalCents: 5000,
       paymentMethodLabel: "Transferencia",
       paymentInstructions: ["Banco Pichincha", "Cuenta 123"],
+      whatsappUrl: "https://wa.me/593983500323?text=Pedido",
     });
     expect(mail.subject).toContain("1001");
     expect(mail.html).toContain("Banco Pichincha");
     expect(mail.text).toMatch(/50/);
+    expect(mail.html).toContain("https://wa.me/593983500323?text=Pedido");
   });
 });

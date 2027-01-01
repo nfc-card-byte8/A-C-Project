@@ -47,6 +47,7 @@ const radioCard =
   "flex cursor-pointer gap-3 rounded-md border border-stone-300 bg-white p-4 has-[:checked]:border-brand has-[:checked]:ring-2 has-[:checked]:ring-brand/20 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand";
 
 const PAYMENT_HELP: Record<string, string> = {
+  whatsapp: "Al confirmar verás el resumen de tu pedido y un botón para enviárnoslo por WhatsApp. En el chat acordamos contigo la forma de pago.",
   payphone: "Visa o Mastercard, de forma segura. Te llevamos a Payphone para pagar.",
   bank_transfer: "Te mostramos los datos bancarios al confirmar. Enviamos tu pedido al recibir el pago (plazo: 48 h).",
   cash_on_delivery: "Pagas en efectivo cuando recibes tu pedido.",

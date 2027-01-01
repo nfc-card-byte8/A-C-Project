@@ -15,7 +15,7 @@ const FAQ = [
   },
   {
     q: "¿Qué formas de pago aceptan?",
-    a: "Tarjeta de crédito o débito (Visa y Mastercard) a través de Payphone, transferencia bancaria y pago contra entrega donde esté disponible.",
+    a: "Coordinamos el pago contigo por WhatsApp. Al confirmar tu pedido verás el resumen y un botón para enviárnoslo ya escrito; en el chat acordamos la forma de pago.",
   },
   {
     q: "¿Los precios incluyen IVA?",

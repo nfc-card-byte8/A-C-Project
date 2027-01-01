@@ -1,15 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { availablePaymentMethods, initialOrderStatus } from "./payment";
+import { availablePaymentMethods, CASH_ON_DELIVERY_MAX_CENTS, initialOrderStatus, PAYMENT_METHODS, paymentTimeoutMinutes } from "./payment";
 
 describe("formas de pago", () => {
-  it("sin Payphone configurado no se ofrece tarjeta", () => {
-    expect(availablePaymentMethods({ totalCents: 1000, payphoneEnabled: false })).toEqual(["bank_transfer", "cash_on_delivery"]);
+  it("la tienda solo ofrece coordinar el pago por WhatsApp", () => {
+    expect(availablePaymentMethods({ totalCents: 1000, payphoneEnabled: true })).toEqual(["whatsapp"]);
   });
-  it("contra entrega solo hasta $200", () => {
-    expect(availablePaymentMethods({ totalCents: 20001, payphoneEnabled: true })).toEqual(["payphone", "bank_transfer"]);
+  it("si se reactivan las demás, respeta sus reglas", () => {
+    expect(availablePaymentMethods({ totalCents: 1000, payphoneEnabled: false }, PAYMENT_METHODS)).toEqual(["whatsapp", "bank_transfer", "cash_on_delivery"]);
+    expect(availablePaymentMethods({ totalCents: CASH_ON_DELIVERY_MAX_CENTS + 1, payphoneEnabled: true }, PAYMENT_METHODS)).toEqual(["whatsapp", "payphone", "bank_transfer"]);
   });
-  it("contra entrega pasa directo a preparación", () => {
+  it("contra entrega pasa directo a preparación; WhatsApp espera el pago", () => {
     expect(initialOrderStatus("cash_on_delivery")).toBe("preparing");
-    expect(initialOrderStatus("payphone")).toBe("pending_payment");
+    expect(initialOrderStatus("whatsapp")).toBe("pending_payment");
+  });
+  it("WhatsApp reserva el stock 7 días, también si el pedido no tiene cobro (total $0)", () => {
+    expect(paymentTimeoutMinutes("whatsapp")).toBe(7 * 24 * 60);
+    expect(paymentTimeoutMinutes(null)).toBe(7 * 24 * 60);
+    expect(paymentTimeoutMinutes("cash_on_delivery")).toBeNull();
   });
 });

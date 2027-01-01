@@ -19,6 +19,8 @@ const schema = z.object({
   /** Payphone (Botón de pagos). Sin token, el pago con tarjeta no se ofrece. */
   PAYPHONE_TOKEN: z.string().optional(),
   PAYPHONE_STORE_ID: z.string().optional(),
+  /** WhatsApp de administración que recibe los pedidos: formato internacional, solo dígitos. */
+  WHATSAPP_ORDERS_NUMBER: z.string().regex(/^\d{10,15}$/).default("593983500323"),
   /** Datos para pago por transferencia, en una línea cada uno separados por "|". */
   BANK_TRANSFER_INSTRUCTIONS: z.string().optional(),
   /** Secreto para las tareas programadas (Vercel Cron envía Authorization: Bearer <CRON_SECRET>). */
@@ -48,6 +50,7 @@ export const env = schema.parse({
   STAFF_NOTIFICATIONS_EMAIL: empty(process.env.STAFF_NOTIFICATIONS_EMAIL),
   PAYPHONE_TOKEN: empty(process.env.PAYPHONE_TOKEN),
   PAYPHONE_STORE_ID: empty(process.env.PAYPHONE_STORE_ID),
+  WHATSAPP_ORDERS_NUMBER: empty(process.env.WHATSAPP_ORDERS_NUMBER),
   BANK_TRANSFER_INSTRUCTIONS: empty(process.env.BANK_TRANSFER_INSTRUCTIONS),
   CRON_SECRET: empty(process.env.CRON_SECRET),
 });

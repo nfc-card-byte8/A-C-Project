@@ -65,7 +65,7 @@ export async function getDashboardStats(range: DashboardRange = lastDays(30)) {
     lowStock,
     paymentMix,
     byProvince,
-    pendingTransfers,
+    pendingPayments,
     toShip,
     openTickets,
     failedPayments,
@@ -142,7 +142,7 @@ export async function getDashboardStats(range: DashboardRange = lastDays(30)) {
     db
       .select({ n: count() })
       .from(orders)
-      .innerJoin(payments, and(eq(payments.orderId, orders.id), eq(payments.status, "pending"), eq(payments.provider, "bank_transfer")))
+      .innerJoin(payments, and(eq(payments.orderId, orders.id), eq(payments.status, "pending"), inArray(payments.provider, ["whatsapp", "bank_transfer"])))
       .where(eq(orders.status, "pending_payment")),
     db.select({ n: count() }).from(orders).where(inArray(orders.status, ["paid", "preparing"])),
     db.select({ n: count() }).from(supportTickets).where(inArray(supportTickets.status, ["open", "waiting_support"])),
@@ -169,7 +169,7 @@ export async function getDashboardStats(range: DashboardRange = lastDays(30)) {
     paymentMix,
     revenueByProvince: byProvince,
     todo: {
-      transfersToConfirm: pendingTransfers[0].n,
+      paymentsToConfirm: pendingPayments[0].n,
       ordersToShip: toShip[0].n,
       ticketsWaiting: openTickets[0].n,
       rejectedPayments: failedPayments[0].n,

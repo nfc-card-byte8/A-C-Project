@@ -44,7 +44,7 @@ PostgreSQL 16 + Drizzle ORM. Esquema en `src/db/schema.ts`, migraciones en `driz
 - `product_status`: draft · active · archived
 - `order_status`: pending_payment · paid · preparing · shipped · delivered · cancelled · refunded
 - `order_payment_status`: unpaid · paid · partially_refunded · refunded · failed
-- `payment_provider`: payphone · kushki · datafast · bank_transfer · cash_on_delivery
+- `payment_provider`: payphone · kushki · datafast · bank_transfer · cash_on_delivery · whatsapp
 - `payment_status`: pending · approved · rejected · cancelled · refunded
 - `refund_status`: pending · completed · failed
 - `inventory_reason`: initial · restock · order · cancel · return · manual_adjust

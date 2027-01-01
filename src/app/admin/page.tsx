@@ -37,7 +37,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
   const s = stats.sales;
   const maxDay = Math.max(1, ...stats.revenueByDay.map((d) => d.revenueCents));
   const todo = [
-    { n: stats.todo.transfersToConfirm, label: "transferencias por confirmar", href: "/admin/pedidos?estado=pending_payment" },
+    { n: stats.todo.paymentsToConfirm, label: "pagos por confirmar", href: "/admin/pedidos?estado=pending_payment" },
     { n: stats.todo.ordersToShip, label: "pedidos por preparar o enviar", href: "/admin/pedidos?estado=preparing" },
     { n: stats.todo.ticketsWaiting, label: "consultas esperando respuesta", href: "/soporte" },
     { n: stats.todo.rejectedPayments, label: "pagos rechazados", href: "/admin/pedidos?estado=pending_payment" },

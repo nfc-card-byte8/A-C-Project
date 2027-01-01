@@ -84,24 +84,66 @@ export function OrderProgress({ status }: { status: string }) {
   );
 }
 
-export function OrderDetail({ order, actions }: { order: OrderDetailData; actions?: React.ReactNode }) {
+/** Estado, progreso y seguimiento del pedido. */
+export function OrderStatusCard({ order, children }: { order: OrderDetailData; children?: React.ReactNode }) {
   const s = statusInfo(ORDER_STATUS, order.status);
+  return (
+    <div className={cn(cardClass, "space-y-4 p-5")}>
+      <div className="flex flex-wrap items-center gap-3">
+        <Badge tone={s.tone}>{s.label}</Badge>
+        <span className="text-sm text-ink-soft">Realizado el {formatDateTime(order.placedAt)}</span>
+      </div>
+      <OrderProgress status={order.status} />
+      {order.trackingNumber && (
+        <p className="text-sm">
+          Seguimiento{order.carrier ? ` (${order.carrier})` : ""}: <span className="font-mono font-medium">{order.trackingNumber}</span>
+        </p>
+      )}
+      {children}
+    </div>
+  );
+}
+
+export function OrderTotals({ order }: { order: OrderDetailData }) {
+  return (
+    <dl className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
+      <Row label="Subtotal" value={formatPrice(order.subtotalCents)} />
+      {!!order.discountCents && <Row label="Descuento" value={`−${formatPrice(order.discountCents)}`} />}
+      <Row label="Envío" value={order.shippingCents ? formatPrice(order.shippingCents) : "Gratis"} />
+      {!!order.taxCents && <Row label="IVA incluido" value={formatPrice(order.taxCents)} muted />}
+      <div className="flex justify-between pt-1 text-base font-semibold">
+        <dt>Total</dt>
+        <dd>{formatPrice(order.totalCents)}</dd>
+      </div>
+    </dl>
+  );
+}
+
+export function OrderHistory({ history }: { history: OrderDetailData["history"] }) {
+  if (!history?.length) return null;
+  return (
+    <section aria-labelledby="historial" className={cn(cardClass, "p-5 text-sm")}>
+      <h2 id="historial" className="mb-2 font-semibold">
+        Historial
+      </h2>
+      <ol className="space-y-2">
+        {history.map((h, i) => (
+          <li key={i}>
+            <p className="font-medium">{statusInfo(ORDER_STATUS, h.status).label}</p>
+            <p className="text-xs text-ink-soft">{formatDateTime(h.createdAt)}</p>
+            {h.note && <p className="text-ink-soft">{h.note}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export function OrderDetail({ order, actions }: { order: OrderDetailData; actions?: React.ReactNode }) {
   const addr = order.shippingAddress;
   return (
     <div className="space-y-6">
-      <div className={cn(cardClass, "space-y-4 p-5")}>
-        <div className="flex flex-wrap items-center gap-3">
-          <Badge tone={s.tone}>{s.label}</Badge>
-          <span className="text-sm text-ink-soft">Realizado el {formatDateTime(order.placedAt)}</span>
-        </div>
-        <OrderProgress status={order.status} />
-        {order.trackingNumber && (
-          <p className="text-sm">
-            Seguimiento{order.carrier ? ` (${order.carrier})` : ""}: <span className="font-mono font-medium">{order.trackingNumber}</span>
-          </p>
-        )}
-        {actions}
-      </div>
+      <OrderStatusCard order={order}>{actions}</OrderStatusCard>
 
       <div className="grid gap-6 md:grid-cols-[1fr_300px]">
         <section aria-labelledby="articulos" className={cn(cardClass, "p-5")}>
@@ -122,16 +164,7 @@ export function OrderDetail({ order, actions }: { order: OrderDetailData; action
               </li>
             ))}
           </ul>
-          <dl className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
-            <Row label="Subtotal" value={formatPrice(order.subtotalCents)} />
-            {!!order.discountCents && <Row label="Descuento" value={`−${formatPrice(order.discountCents)}`} />}
-            <Row label="Envío" value={order.shippingCents ? formatPrice(order.shippingCents) : "Gratis"} />
-            {!!order.taxCents && <Row label="IVA incluido" value={formatPrice(order.taxCents)} muted />}
-            <div className="flex justify-between pt-1 text-base font-semibold">
-              <dt>Total</dt>
-              <dd>{formatPrice(order.totalCents)}</dd>
-            </div>
-          </dl>
+          <OrderTotals order={order} />
         </section>
 
         <div className="space-y-4">
@@ -171,22 +204,7 @@ export function OrderDetail({ order, actions }: { order: OrderDetailData; action
               <p>{PAYMENT_METHOD[order.paymentMethod] ?? order.paymentMethod}</p>
             </section>
           )}
-          {order.history && order.history.length > 0 && (
-            <section aria-labelledby="historial" className={cn(cardClass, "p-5 text-sm")}>
-              <h2 id="historial" className="mb-2 font-semibold">
-                Historial
-              </h2>
-              <ol className="space-y-2">
-                {order.history.map((h, i) => (
-                  <li key={i}>
-                    <p className="font-medium">{statusInfo(ORDER_STATUS, h.status).label}</p>
-                    <p className="text-xs text-ink-soft">{formatDateTime(h.createdAt)}</p>
-                    {h.note && <p className="text-ink-soft">{h.note}</p>}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
+          <OrderHistory history={order.history} />
         </div>
       </div>
     </div>

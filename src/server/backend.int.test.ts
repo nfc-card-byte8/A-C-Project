@@ -1,6 +1,6 @@
 /**
  * Prueba de integración del backend contra PostgreSQL real (migrado y con catálogo importado).
- * Recorre: registro → verificación → compra (transferencia y Payphone simulado) → cancelación →
+ * Recorre: registro → verificación → compra (WhatsApp y Payphone simulado) → cancelación →
  * panel de admin (productos, estados, pagos, métricas) → soporte.
  *
  * Uso: pnpm db:migrate && pnpm db:seed && pnpm db:seed:reference && pnpm test:integration
@@ -144,14 +144,14 @@ describe("cuentas", () => {
 describe("pedidos", () => {
   let orderNumber: number;
 
-  it("compra con transferencia: descuenta stock, registra inventario, historial y pago", async () => {
+  it("compra por WhatsApp: descuenta stock, registra inventario, historial y pago", async () => {
     await signInAs(customerEmail);
     await newCart(variantId, 2);
     const [address] = await account.listAddresses();
     const quote = await orders.quoteCheckout({ shippingMethod: "domicilio", province: "Pichincha" });
     expect(quote.taxCents + quote.taxableBaseCents).toBe(quote.totalCents);
 
-    const res = await orders.placeOrder({ shippingMethod: "domicilio", addressId: address.id, paymentMethod: "bank_transfer" });
+    const res = await orders.placeOrder({ shippingMethod: "domicilio", addressId: address.id, paymentMethod: "whatsapp" });
     expect(res).toMatchObject({ ok: true, next: { type: "order" } });
     if (!res.ok) return;
     orderNumber = res.number;
@@ -159,7 +159,7 @@ describe("pedidos", () => {
     const order = await db.query.orders.findFirst({ where: eq(schema.orders.number, orderNumber), with: { items: true, payments: true, statusHistory: true } });
     expect(order).toMatchObject({ status: "pending_payment", paymentStatus: "unpaid", totalCents: quote.totalCents });
     expect(order!.billing.documentType).toBe("consumidor_final");
-    expect(order!.payments[0]).toMatchObject({ provider: "bank_transfer", status: "pending" });
+    expect(order!.payments[0]).toMatchObject({ provider: "whatsapp", status: "pending" });
     expect(order!.statusHistory).toHaveLength(1);
     const v = await db.query.productVariants.findFirst({ where: eq(schema.productVariants.id, variantId) });
     expect(v!.stock).toBe(1);
@@ -169,25 +169,33 @@ describe("pedidos", () => {
 
   it("no vende más de lo que hay", async () => {
     await newCart(variantId, 2);
-    const res = await orders.placeOrder({ shippingMethod: "retiro", paymentMethod: "bank_transfer" });
+    const res = await orders.placeOrder({ shippingMethod: "retiro", paymentMethod: "whatsapp" });
     expect(res).toMatchObject({ ok: false });
     expect((res as { error: string }).error).toMatch(/stock/);
   });
 
   it("el cliente ve su pedido y lo cancela: el stock vuelve", async () => {
     const mine = await orders.getMyOrder(orderNumber);
-    expect(mine?.paymentInstructions.length).toBeGreaterThan(0);
+    const link = new URL(mine!.whatsappUrl!);
+    expect(link.pathname).toBe("/593983500323");
+    expect(link.searchParams.get("text")).toContain(`Pedido #${orderNumber}`);
+    expect(mine!.internalNote).toBeUndefined();
     expect(mine?.canCancel).toBe(true);
     expect(await orders.cancelMyOrder(orderNumber)).toEqual({ ok: true });
+    expect((await orders.getMyOrder(orderNumber))!.whatsappUrl).toBeNull();
     const v = await db.query.productVariants.findFirst({ where: eq(schema.productVariants.id, variantId) });
     expect(v!.stock).toBe(3);
   });
 
   it("Payphone: prepara el cobro, confirma al volver y marca pagado", async () => {
     await newCart(variantId, 1);
-    const res = await orders.placeOrder({ shippingMethod: "retiro", paymentMethod: "payphone", billing: { documentType: "cedula", documentNumber: "1712345678", name: "Carla Cliente" } });
-    expect(res).toMatchObject({ ok: true, next: { type: "redirect", url: "https://pay.payphone.test/card" } });
+    // La tienda ya no ofrece tarjeta: el pedido se crea por WhatsApp y el cobro se prepara aparte.
+    expect(await orders.placeOrder({ shippingMethod: "retiro", paymentMethod: "payphone" })).toMatchObject({ ok: false });
+    const res = await orders.placeOrder({ shippingMethod: "retiro", paymentMethod: "whatsapp", billing: { documentType: "cedula", documentNumber: "1712345678", name: "Carla Cliente" } });
+    expect(res.ok).toBe(true);
     if (!res.ok) return;
+    const created = await db.query.orders.findFirst({ where: eq(schema.orders.number, res.number) });
+    expect(await payments.startPayphonePayment({ orderId: created!.id, email: customerEmail })).toBe("https://pay.payphone.test/card");
     const order = await db.query.orders.findFirst({ where: eq(schema.orders.number, res.number), with: { payments: true } });
     const attempt = order!.payments.find((p) => p.status === "pending")!;
     expect(payphoneAmount).toBe(order!.totalCents);
@@ -247,27 +255,43 @@ describe("panel de administración", () => {
     expect(audit.map((a) => a.action).sort()).toEqual(["product.create", "product.delete", "product.update"]);
   });
 
-  it("gestiona un pedido contra entrega de principio a fin", async () => {
+  it("gestiona un pedido por WhatsApp de principio a fin", async () => {
     await signInAs(customerEmail);
     await newCart(variantId, 1);
-    const res = await orders.placeOrder({ shippingMethod: "retiro", paymentMethod: "cash_on_delivery" });
+    const res = await orders.placeOrder({ shippingMethod: "retiro", paymentMethod: "whatsapp" });
     expect(res.ok).toBe(true);
     if (!res.ok) return;
     const order = await db.query.orders.findFirst({ where: eq(schema.orders.number, res.number) });
-    expect(order!.status).toBe("preparing");
+    expect(order!.status).toBe("pending_payment");
 
     await signInAs(adminEmail);
+    expect((await metrics.getDashboardStats()).todo.paymentsToConfirm).toBeGreaterThanOrEqual(1);
+    expect(await adminOrders.confirmManualPayment(order!.id, "transferencia acordada por WhatsApp")).toMatchObject({ ok: true });
     expect(await adminOrders.updateOrderStatus(order!.id, { status: "delivered" })).toMatchObject({ ok: false }); // salto imposible
+    expect(await adminOrders.updateOrderStatus(order!.id, { status: "preparing" })).toMatchObject({ ok: true });
     expect(await adminOrders.updateOrderStatus(order!.id, { status: "shipped", carrier: "Servientrega", trackingNumber: "SV123" })).toMatchObject({ ok: true });
     expect(await adminOrders.updateOrderStatus(order!.id, { status: "delivered" })).toMatchObject({ ok: true });
-    expect(await adminOrders.confirmManualPayment(order!.id, "cobrado en efectivo")).toMatchObject({ ok: true });
 
     const detail = await adminOrders.getOrder(order!.id);
     expect(detail).toMatchObject({ status: "delivered", paymentStatus: "paid", trackingNumber: "SV123" });
-    expect(detail!.statusHistory.map((h) => h.toStatus)).toEqual(["preparing", "shipped", "delivered"]);
+    expect(detail!.statusHistory.map((h) => h.toStatus)).toEqual(["pending_payment", "paid", "preparing", "shipped", "delivered"]);
 
     const list = await adminOrders.listOrders({ q: String(res.number) });
     expect(list.items[0]?.number).toBe(res.number);
+  });
+
+  it("caduca a los 7 días un pedido de WhatsApp sin pagar y devuelve el stock", async () => {
+    await signInAs(customerEmail);
+    await newCart(variantId, 1);
+    const res = await orders.placeOrder({ shippingMethod: "retiro", paymentMethod: "whatsapp" });
+    if (!res.ok) throw new Error(res.error);
+    const status = async () => (await db.query.orders.findFirst({ where: eq(schema.orders.number, res.number) }))!.status;
+    const day = 86_400_000;
+    await orders.expireUnpaidOrders(new Date(Date.now() + 6 * day));
+    expect(await status()).toBe("pending_payment");
+    await orders.expireUnpaidOrders(new Date(Date.now() + 8 * day));
+    expect(await status()).toBe("cancelled");
+    await signInAs(adminEmail);
   });
 
   it("reembolso total de un pedido pagado", async () => {

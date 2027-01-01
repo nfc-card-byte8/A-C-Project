@@ -29,9 +29,11 @@ import {
   PAYMENT_METHOD_LABEL,
   PAYMENT_METHODS,
   PAYMENT_TIMEOUT_MINUTES,
+  paymentTimeoutMinutes,
   type PaymentMethod,
 } from "@/domain/payment";
 import { computeOrderTotals, evaluateCoupon, type OrderTotals, type ShippingMethodRule } from "@/domain/pricing";
+import { whatsappOrderMessage, whatsappUrl } from "@/domain/whatsapp-order";
 import { appUrl, env } from "@/lib/env";
 import { formatPrice } from "@/lib/money";
 import { type CurrentUser, requireUser } from "@/server/auth";
@@ -421,9 +423,15 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     }
   }
 
-  // Transferencia y contra entrega: confirmación inmediata. (Payphone se confirma al aprobarse el pago.)
+  // WhatsApp, transferencia y contra entrega: confirmación inmediata. (Payphone se confirma al aprobarse el pago.)
   await sendOrderConfirmation(created.id);
   return { ok: true, number: created.number, next: { type: "order", url: `/cuenta/pedidos/${created.number}?nuevo=1` } };
+}
+
+/** Enlace de WhatsApp con el pedido escrito, mientras falte coordinar el pago (null si no aplica). */
+function orderWhatsappUrl(order: typeof orders.$inferSelect & { items: (typeof orderItems.$inferSelect)[] }, method: PaymentMethod | null, customerName: string) {
+  if (order.status !== "pending_payment" || (method ?? "whatsapp") !== "whatsapp") return null;
+  return whatsappUrl(env.WHATSAPP_ORDERS_NUMBER, whatsappOrderMessage({ ...order, customerName }));
 }
 
 /** Forma de pago de un pedido: la del último intento de cobro. */
@@ -452,6 +460,7 @@ export async function sendOrderConfirmation(orderId: string): Promise<void> {
       totalCents: order.totalCents,
       paymentMethodLabel: methodLabel,
       paymentInstructions: method === "bank_transfer" && order.status === "pending_payment" ? [...bankTransferInstructions(), `Referencia: pedido ${order.number}`] : undefined,
+      whatsappUrl: orderWhatsappUrl(order, method, order.user?.name ?? order.billing.name) ?? undefined,
     }),
     { template: "order_confirmation", userId: order.userId, orderId },
   );
@@ -492,7 +501,6 @@ export async function getMyOrder(number: number) {
   if (!Number.isInteger(number)) return null;
   const order = await db.query.orders.findFirst({
     where: and(eq(orders.number, number), eq(orders.userId, user.id)),
-    columns: { internalNote: false },
     with: {
       items: true,
       statusHistory: { orderBy: (h, { asc }) => [asc(h.createdAt)], columns: { toStatus: true, createdAt: true, note: true } },
@@ -506,6 +514,9 @@ export async function getMyOrder(number: number) {
   const method = (order.payments[0]?.provider as PaymentMethod | undefined) ?? null;
   return {
     ...order,
+    internalNote: undefined, // solo para el equipo
+    customerName: user.name,
+    whatsappUrl: orderWhatsappUrl(order, method, user.name),
     statusLabel: ORDER_STATUS_LABEL[order.status],
     paymentMethod: method,
     paymentMethodLabel: method ? PAYMENT_METHOD_LABEL[method] : null,
@@ -553,7 +564,7 @@ export async function retryPayment(number: number): Promise<{ ok: true; url: str
 // ─────────────────────────── Tareas programadas ───────────────────────────
 
 /**
- * Cancela pedidos impagos pasado su plazo (Payphone 1 h, transferencia 48 h) y devuelve el stock.
+ * Cancela pedidos impagos pasado su plazo (WhatsApp 7 días, Payphone 1 h, transferencia 48 h) y devuelve el stock.
  * Lo llaman /api/cron/pedidos (Vercel Schedules) y cada compra nueva (con after()).
  */
 export async function expireUnpaidOrders(now = new Date()): Promise<number> {
@@ -573,7 +584,7 @@ export async function expireUnpaidOrders(now = new Date()): Promise<number> {
 
   let cancelled = 0;
   for (const o of candidates) {
-    const timeout = PAYMENT_TIMEOUT_MINUTES[providerOf.get(o.id) ?? "payphone"] ?? null;
+    const timeout = paymentTimeoutMinutes(providerOf.get(o.id));
     if (timeout === null || now.getTime() - o.placedAt.getTime() < timeout * 60_000) continue;
     try {
       await changeOrderStatus(o.id, "cancelled", { actor: null, note: "Cancelado automáticamente: no se recibió el pago a tiempo" });

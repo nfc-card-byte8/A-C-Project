@@ -87,6 +87,7 @@ export const paymentProvider = pgEnum("payment_provider", [
   "datafast",
   "bank_transfer",
   "cash_on_delivery",
+  "whatsapp",
 ]);
 
 export const paymentStatus = pgEnum("payment_status", ["pending", "approved", "rejected", "cancelled", "refunded"]);

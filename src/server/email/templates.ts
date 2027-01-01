@@ -61,6 +61,8 @@ export type OrderEmailData = {
   totalCents: number;
   paymentMethodLabel: string;
   paymentInstructions?: string[];
+  /** Enlace para enviar el pedido por WhatsApp y coordinar el pago. */
+  whatsappUrl?: string;
 };
 
 function orderTable(o: OrderEmailData): string {
@@ -79,10 +81,13 @@ export function orderConfirmation(o: OrderEmailData): EmailContent {
     ? p("Para completar tu compra, realiza el pago con estos datos e indica el número de pedido:") +
       `<p style="margin:0 0 12px;padding:12px;background:#f6f3f2;border-radius:8px;line-height:1.6">${o.paymentInstructions.map(escapeHtml).join("<br>")}</p>`
     : "";
+  const whatsapp = o.whatsappUrl
+    ? p("Si aún no lo hiciste, envíanos tu pedido por WhatsApp para coordinar el pago.") + button(o.whatsappUrl, "Enviar pedido por WhatsApp")
+    : "";
   return {
     subject: `Pedido #${o.number} recibido`,
-    html: layout(`¡Gracias, ${o.customerName}!`, p(`Recibimos tu pedido #${o.number}. Forma de pago: ${o.paymentMethodLabel}.`) + instructions + orderTable(o) + button(o.url, "Ver mi pedido")),
-    text: `Recibimos tu pedido #${o.number}. Total ${formatPrice(o.totalCents)}. ${o.paymentInstructions?.join(" / ") ?? ""} Detalle: ${o.url}`,
+    html: layout(`¡Gracias, ${o.customerName}!`, p(`Recibimos tu pedido #${o.number}. Forma de pago: ${o.paymentMethodLabel}.`) + instructions + whatsapp + orderTable(o) + button(o.url, "Ver mi pedido")),
+    text: `Recibimos tu pedido #${o.number}. Total ${formatPrice(o.totalCents)}. ${o.paymentInstructions?.join(" / ") ?? ""}${o.whatsappUrl ? `Coordina el pago por WhatsApp: ${o.whatsappUrl}` : ""} Detalle: ${o.url}`,
   };
 }
 

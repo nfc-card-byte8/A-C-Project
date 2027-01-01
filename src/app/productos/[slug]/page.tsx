@@ -140,7 +140,7 @@ export default async function ProductPage(props: PageProps<"/productos/[slug]">)
           </div>
           <ul className="mt-6 grid gap-3 border-y border-line py-5 text-sm">
             <li className="flex gap-3"><TruckIcon className="shrink-0 text-brand" />Envío a todo Ecuador. El costo se calcula al pagar.</li>
-            <li className="flex gap-3"><ShieldIcon className="shrink-0 text-brand" />Producto original garantizado. Pago seguro con tarjeta, transferencia o contra entrega.</li>
+            <li className="flex gap-3"><ShieldIcon className="shrink-0 text-brand" />Producto original garantizado. Coordinas el pago por WhatsApp con nuestro equipo.</li>
             <li className="flex gap-3"><ChatIcon className="shrink-0 text-brand" />¿Dudas? Escríbenos desde Ayuda y soporte.</li>
           </ul>
           {product.description && (
