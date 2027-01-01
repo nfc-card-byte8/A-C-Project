@@ -61,7 +61,8 @@ Rutas HTTP: `/api/auth/*` (Better Auth), `/api/pagos/payphone/retorno` (vuelta d
 
 ## Variables de entorno
 
-Ver `.env.example`. En producción hacen falta: `BETTER_AUTH_SECRET`, `APP_URL`, `RESEND_API_KEY` + `EMAIL_FROM`
+Ver `.env.example`. En las versiones de prueba de Vercel, sin un `BETTER_AUTH_SECRET` válido se deriva uno de `DATABASE_URL`
+(`src/lib/auth-secret.ts`). En producción hacen falta: `BETTER_AUTH_SECRET` (32 caracteres o más), `APP_URL`, `RESEND_API_KEY` + `EMAIL_FROM`
 (dominio verificado en Resend), `CRON_SECRET`, y para tarjetas `PAYPHONE_TOKEN` + `PAYPHONE_STORE_ID`
 (Payphone Developer → tu aplicación; registra como dominio el de la tienda). `BLOB_READ_WRITE_TOKEN` lo crea Vercel al conectar Blob.
 
