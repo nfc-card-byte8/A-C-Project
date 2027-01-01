@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { AUTH_SECRET_MIN_LENGTH, resolveAuthSecret } from "./auth-secret";
 
 /**
  * Variables de entorno. Solo DATABASE_URL es obligatoria para arrancar; el resto tiene
@@ -9,8 +10,8 @@ const schema = z.object({
   DATABASE_URL: z.url(),
   /** URL pública de la tienda, p. ej. https://acproject.ec. En Vercel se deduce de VERCEL_URL. */
   APP_URL: z.url().optional(),
-  /** Secreto de Better Auth (mín. 32 caracteres). Obligatorio en producción. */
-  BETTER_AUTH_SECRET: z.string().min(32).optional(),
+  /** Secreto de Better Auth (mín. 32 caracteres). Obligatorio en producción; ver auth-secret.ts. */
+  BETTER_AUTH_SECRET: z.string().min(AUTH_SECRET_MIN_LENGTH).optional(),
   /** Emails (Resend). Sin clave, los emails se escriben en la consola del servidor. */
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("A/C Project <tienda@example.com>"),
@@ -44,7 +45,11 @@ function vercelUrl(): string | undefined {
 export const env = schema.parse({
   DATABASE_URL: process.env.DATABASE_URL,
   APP_URL: empty(process.env.APP_URL) ?? vercelUrl(),
-  BETTER_AUTH_SECRET: empty(process.env.BETTER_AUTH_SECRET),
+  BETTER_AUTH_SECRET: resolveAuthSecret({
+    secret: process.env.BETTER_AUTH_SECRET,
+    vercelEnv: process.env.VERCEL_ENV,
+    databaseUrl: process.env.DATABASE_URL,
+  }),
   RESEND_API_KEY: empty(process.env.RESEND_API_KEY),
   EMAIL_FROM: empty(process.env.EMAIL_FROM),
   STAFF_NOTIFICATIONS_EMAIL: empty(process.env.STAFF_NOTIFICATIONS_EMAIL),
