@@ -33,7 +33,7 @@ import {
   type PaymentMethod,
 } from "@/domain/payment";
 import { computeOrderTotals, evaluateCoupon, type OrderTotals, type ShippingMethodRule } from "@/domain/pricing";
-import { whatsappOrderMessage, whatsappUrl } from "@/domain/whatsapp-order";
+import { orderPdfPath, whatsappOrderMessage, whatsappUrl } from "@/domain/whatsapp-order";
 import { appUrl, env } from "@/lib/env";
 import { formatPrice } from "@/lib/money";
 import { type CurrentUser, requireUser } from "@/server/auth";
@@ -431,7 +431,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 /** Enlace de WhatsApp con el pedido escrito, mientras falte coordinar el pago (null si no aplica). */
 function orderWhatsappUrl(order: typeof orders.$inferSelect & { items: (typeof orderItems.$inferSelect)[] }, method: PaymentMethod | null, customerName: string) {
   if (order.status !== "pending_payment" || (method ?? "whatsapp") !== "whatsapp") return null;
-  return whatsappUrl(env.WHATSAPP_ORDERS_NUMBER, whatsappOrderMessage({ ...order, customerName }));
+  return whatsappUrl(env.WHATSAPP_ORDERS_NUMBER, whatsappOrderMessage({ ...order, customerName, pdfUrl: `${appUrl}${orderPdfPath(order.id)}` }));
 }
 
 /** Forma de pago de un pedido: la del último intento de cobro. */
@@ -525,6 +525,17 @@ export async function getMyOrder(number: number) {
     paymentInstructions: order.status === "pending_payment" && method === "bank_transfer" ? [...bankTransferInstructions(), `Referencia: pedido ${order.number}`] : [],
     timeline: order.statusHistory.map((h) => ({ status: h.toStatus, label: ORDER_STATUS_LABEL[h.toStatus], at: h.createdAt, note: h.note })),
   };
+}
+
+/** Datos del PDF. Sin sesión: quien tiene el id aleatorio (del chat o del panel) puede verlo. */
+export async function getOrderForPdf(id: string) {
+  if (!z.uuid().safeParse(id).success) return null;
+  const order = await db.query.orders.findFirst({
+    where: eq(orders.id, id),
+    columns: { internalNote: false },
+    with: { items: true, user: { columns: { name: true } } },
+  });
+  return order ? { ...order, customerName: order.user?.name ?? order.billing.name } : null;
 }
 
 export async function cancelMyOrder(number: number, reason?: string): Promise<{ ok: true } | { ok: false; error: string }> {

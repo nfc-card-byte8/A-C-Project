@@ -3,6 +3,7 @@ import { type WhatsappOrder, whatsappOrderMessage, whatsappUrl } from "./whatsap
 
 const order: WhatsappOrder = {
   number: 1001,
+  pdfUrl: "https://t.ec/pedido/abc/nota.pdf",
   customerName: "Carla",
   items: [
     { productName: "Asad", variantName: "Estándar", quantity: 2, unitPriceCents: 2500 },
@@ -24,6 +25,7 @@ describe("pedido por WhatsApp", () => {
     expect(text).toMatch(/1 × Yara \(100 ml\): \$\s?30/);
     expect(text).toMatch(/Descuento: -\$\s?5/);
     expect(text).toMatch(/\*Total: \$\s?75/);
+    expect(text).toContain("Pedido en PDF: https://t.ec/pedido/abc/nota.pdf\n");
     expect(text).toContain("Av. Amazonas, Quito, Pichincha");
   });
   it("resume pedidos muy largos", () => {

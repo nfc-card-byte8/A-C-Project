@@ -5,11 +5,13 @@ import { Suspense } from "react";
 import { OrderDetail } from "@/components/account/order-summary";
 import { ConfirmPaymentForm, InternalNoteForm, OrderStatusForm, RefundForm } from "@/components/admin/order-forms";
 import { PageHeader } from "@/components/panel/panel-layout";
+import { ReceiptIcon } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
-import { cardClass } from "@/components/ui/styles";
+import { buttonClass, cardClass } from "@/components/ui/styles";
+import { orderPdfPath } from "@/domain/whatsapp-order";
 import { cn } from "@/lib/cn";
 import { formatDateTime } from "@/lib/ecuador";
-import { PAYMENT_METHOD, PAYMENT_STATUS, statusInfo, TICKET_STATUS } from "@/lib/labels";
+import { BILLING_DOCUMENT, PAYMENT_METHOD, PAYMENT_STATUS, statusInfo, TICKET_STATUS } from "@/lib/labels";
 import { formatPrice } from "@/lib/money";
 import { getOrder } from "@/server/admin/orders";
 import Loading from "../../loading";
@@ -24,8 +26,6 @@ const PAYMENT_ROW_STATUS: Record<string, string> = {
   cancelled: "cancelado",
   refunded: "reembolsado",
 };
-
-const BILLING_DOC: Record<string, string> = { cedula: "Cédula", ruc: "RUC", pasaporte: "Pasaporte", consumidor_final: "Consumidor final" };
 
 async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["params"] }) {
   const { id } = await params;
@@ -55,6 +55,10 @@ async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["par
           </span>
         }
       />
+      <a href={orderPdfPath(order.id)} target="_blank" rel="noopener" className={buttonClass("secondary", "mb-6")}>
+        <ReceiptIcon />
+        Ver pedido en PDF
+      </a>
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <OrderDetail
           order={{
@@ -95,7 +99,7 @@ async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["par
             <h2 id="factura" className="mb-2 font-semibold">
               Facturación
             </h2>
-            <p>{BILLING_DOC[order.billing.documentType]}: {order.billing.documentNumber}</p>
+            <p>{BILLING_DOCUMENT[order.billing.documentType]}: {order.billing.documentNumber}</p>
             <p>{order.billing.name}</p>
             {order.customerNote && <p className="mt-2 rounded-sm bg-mist p-2">Nota del cliente: {order.customerNote}</p>}
           </section>

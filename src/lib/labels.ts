@@ -36,6 +36,8 @@ export const TICKET_CATEGORY: Record<string, string> = {
   other: "Otro tema",
 };
 
+export const BILLING_DOCUMENT: Record<string, string> = { cedula: "Cédula", ruc: "RUC", pasaporte: "Pasaporte", consumidor_final: "Consumidor final" };
+
 export const PAYMENT_METHOD: Record<string, string> = {
   whatsapp: "Coordinado por WhatsApp",
   payphone: "Tarjeta de crédito o débito (Payphone)",
