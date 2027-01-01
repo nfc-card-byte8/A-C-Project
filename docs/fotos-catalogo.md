@@ -1,31 +1,42 @@
 # Fotos del catálogo
 
-Fotos de producto en `public/products/<slug>.jpg` (1000×1000, JPG, fondo blanco).
+Fotos de producto en `public/products/<slug>.jpg` (JPG cuadrado, fondo blanco).
+
+## Fotos aportadas por Pedro (2027-01-01)
+
+Foto con caja, fiel al producto. 1000×1000:
+
+- `afeef-edp`
+- `bharara-king-men-edp`
+- `delilah-pour-femme-edp`
+- `hawas-elixir-men-edp`
+- `hawas-fire-men-edp`
+- `hawas-verde-men-edp`
+- `mayar-cherry-intense-edp`
+- `odyssey-candee-women`
+- `opulent-dubai-unisex-edp`
+
+Solo 474×474 (Pedro pidió usarlas igualmente; se ven bien porque la ficha muestra la foto a 360 px):
+
+- `angham-women-edp`
+- `asad-bourbon-men-edp`
+- `asad-edp`
+- `club-de-nuit-intense-bestia-men-edt`
+- `club-de-nuit-women-edp`
+- `hawas-malibu-men-edp`
+- `khamrah-unisex-edp`
+- `marshmallow-blush-women-edp`
+- `musamam-white-intense-women-edp`
+- `odyssey-mandarin-sky-unisex-edp`
+- `yara-elixir-women-edp`
+
+Descartada: la foto de Angham Second Song/Second Love que subió Pedro (caja con texto alterado, "ANONAM", "30ml / 300ml"). Se mantiene la de Oriental Aromas.
 
 ## Sustituidas por fotos de orientalaromas.com
 
 Origen de cada foto (página del producto en Oriental Aromas). **Antes de publicar la tienda, confirmar permiso de uso o condición de distribuidor.**
 
-- `bharara-king-men-edp` — https://orientalaromas.com/products/bharara-king
-- `asad-edp` — https://orientalaromas.com/products/asad-lattafa
-- `hawas-verde-men-edp` — https://orientalaromas.com/products/hawas-verde-men-edp-100ml-3-40z-by-rasasi
 - `angham-second-song-women-edp` — https://orientalaromas.com/products/angham-second-song-edp-100ml-3-40z-by-lattafa
-- `afeef-edp` — https://orientalaromas.com/products/afeef-edp-100ml-3-4oz-by-lattafa
-- `hawas-fire-men-edp` — https://orientalaromas.com/products/hawas-fire-men-edp-100mi-3-40z-by-rasasi
-- `musamam-white-intense-women-edp` — https://orientalaromas.com/products/musamam-white-intense
-- `hawas-elixir-men-edp` — https://orientalaromas.com/products/hawas-elixir-men-edp-100ml-3-4oz-by-rasasi
-- `hawas-malibu-men-edp` — https://orientalaromas.com/products/hawas-malibu-men-edp-100ml-3-40z-by-rasasi
-- `yara-elixir-women-edp` — https://orientalaromas.com/products/yara-elixir-women-edp-100mi-3-40z-by-lattafa
-- `marshmallow-blush-women-edp` — https://orientalaromas.com/products/paris-corner-marshmallow-blush-100ml
-- `club-de-nuit-women-edp` — https://orientalaromas.com/products/club-de-nuit-women
-- `angham-women-edp` — https://orientalaromas.com/products/angham-women-edp-100ml-3-40z-by-lattafa
-- `club-de-nuit-intense-bestia-men-edt` — https://orientalaromas.com/products/armaf-club-de-nuit-intense-bestia-105ml
-- `asad-bourbon-men-edp` — https://orientalaromas.com/products/asad-bourbon
-- `khamrah-unisex-edp` — https://orientalaromas.com/products/khamra
-- `odyssey-mandarin-sky-unisex-edp` — https://orientalaromas.com/products/armaf-odyssey-mandarin-sky-unisex
-- `mayar-cherry-intense-edp` — https://orientalaromas.com/products/mayar-cherry-intense-edp-100ml-3-4oz-by-lattafa
-- `odyssey-candee-women` — https://orientalaromas.com/products/armaf-odyssey-candee-100ml
-- `opulent-dubai-unisex-edp` — https://orientalaromas.com/products/opulent-dubai-unisex-3-4-oz-edp-by-lattafa
 - `khamrah-edp-spray` — https://orientalaromas.com/products/khamra
 - `crema-de-gelatina-de-colageno` — https://orientalaromas.com/products/8809982769903-medicube-collagen-jelly-cream-110ml
 - `mascara-de-envoltura-de-colageno` — https://orientalaromas.com/products/8800256113217-medicube-collagen-night-wrapping-mask-75ml-133240
@@ -34,7 +45,6 @@ Origen de cada foto (página del producto en Oriental Aromas). **Antes de public
 
 Oriental Aromas no vende estos productos.
 
-- Maison Alhambra · Delilah Pour Femme EDP
 - Giorgio Armani · Armani Code Parfum – Refill
 - Mixsoon · Juego de limpieza doble de 2 pasos
 - Medicube · PDRN Pink Glow Serum
