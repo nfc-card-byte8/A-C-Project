@@ -12,6 +12,8 @@ export type WhatsappOrder = {
   shippingMethodName?: string | null;
   shippingAddress?: { recipientName: string; phone: string; line1: string; line2?: string; city: string; province: string; reference?: string } | null;
   customerNote?: string | null;
+  /** Enlace a la nota de pedido en PDF. wa.me no permite adjuntar archivos. */
+  pdfUrl: string;
 };
 
 /** Con más líneas el enlace se vuelve demasiado largo para algunos navegadores; el detalle completo está en el panel. */
@@ -35,6 +37,8 @@ export function whatsappOrderMessage(o: WhatsappOrder): string {
     `Envío: ${o.shippingCents ? formatPrice(o.shippingCents) : "Gratis"}`,
     `*Total: ${formatPrice(o.totalCents)}* (IVA incluido)`,
     "",
+    `Pedido en PDF: ${o.pdfUrl}`,
+    "",
     ...(o.shippingMethodName ? [`Entrega: ${o.shippingMethodName}`] : []),
     ...(a
       ? [
@@ -47,6 +51,11 @@ export function whatsappOrderMessage(o: WhatsappOrder): string {
   ]
     .join("\n")
     .trim();
+}
+
+/** Ruta del PDF. Lleva el id aleatorio del pedido, nunca el número: se abre sin iniciar sesión. */
+export function orderPdfPath(orderId: string): string {
+  return `/pedido/${orderId}/nota.pdf`;
 }
 
 /** Enlace "click to chat": abre la app o WhatsApp Web con el mensaje escrito. `phone` en formato internacional, solo dígitos. */

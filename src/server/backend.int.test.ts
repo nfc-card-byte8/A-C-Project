@@ -179,6 +179,9 @@ describe("pedidos", () => {
     const link = new URL(mine!.whatsappUrl!);
     expect(link.pathname).toBe("/593983500323");
     expect(link.searchParams.get("text")).toContain(`Pedido #${orderNumber}`);
+    expect(link.searchParams.get("text")).toContain(`/pedido/${mine!.id}/nota.pdf`);
+    expect(await orders.getOrderForPdf(mine!.id)).toMatchObject({ number: orderNumber, customerName: "Carla Cliente" });
+    expect(await orders.getOrderForPdf(String(orderNumber))).toBeNull(); // el número visible no da acceso
     expect(mine!.internalNote).toBeUndefined();
     expect(mine?.canCancel).toBe(true);
     expect(await orders.cancelMyOrder(orderNumber)).toEqual({ ok: true });

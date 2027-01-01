@@ -50,7 +50,7 @@ Rutas HTTP: `/api/auth/*` (Better Auth), `/api/pagos/payphone/retorno` (vuelta d
 2. IVA: los precios son PVP con IVA incluido; el 15 % se **desglosa** del total (no se suma).
 3. Pago por WhatsApp (único activo): el pedido queda «Pendiente de pago». El cliente ve la nota de pedido y el botón
    que abre el chat con administración con el pedido escrito (`src/domain/whatsapp-order.ts`). El equipo acuerda el pago
-   en el chat y lo confirma en el panel. Las formas que se ofrecen están en `ACTIVE_PAYMENT_METHODS` (`src/domain/payment.ts`);
+   en el chat (el mensaje lleva un enlace al PDF, `/pedido/[id]/nota.pdf`, abierto sin sesión y protegido por el id aleatorio) y lo confirma en el panel. Las formas que se ofrecen están en `ACTIVE_PAYMENT_METHODS` (`src/domain/payment.ts`);
    los puntos 4 a 6 solo aplican si se reactivan.
 4. Payphone: se prepara el cobro y se lleva al cliente al formulario. Al volver, `/api/pagos/payphone/retorno`
    confirma (obligatorio en < 5 min), comprueba importe e id, y marca el pedido como pagado. Idempotente.

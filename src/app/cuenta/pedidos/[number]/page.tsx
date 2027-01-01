@@ -7,8 +7,9 @@ import { OrderReceipt } from "@/components/account/order-receipt";
 import { OrderHistory, OrderStatusCard } from "@/components/account/order-summary";
 import { SubmitButton } from "@/components/forms/fields";
 import { PageHeader } from "@/components/panel/panel-layout";
-import { ChatIcon } from "@/components/ui/icons";
+import { ChatIcon, ReceiptIcon } from "@/components/ui/icons";
 import { buttonClass } from "@/components/ui/styles";
+import { orderPdfPath } from "@/domain/whatsapp-order";
 import { getMyOrder } from "@/server/orders";
 import Loading from "../../loading";
 import { cancelOrderAction, retryPaymentAction } from "../../actions";
@@ -57,7 +58,7 @@ async function Order({ params, searchParams }: PageProps<"/cuenta/pedidos/[numbe
             <div className="flex flex-col gap-4 rounded-md bg-mist p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="text-sm">
                 <p className="font-medium">Coordina el pago por WhatsApp</p>
-                <p className="text-ink-soft">Se abre el chat con administración y tu pedido ya escrito. Solo tienes que enviarlo.</p>
+                <p className="text-ink-soft">Se abre el chat con administración y tu pedido ya escrito, con el enlace al PDF. Solo tienes que enviarlo.</p>
               </div>
               <a href={order.whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "shrink-0")}>
                 <ChatIcon />
@@ -77,6 +78,10 @@ async function Order({ params, searchParams }: PageProps<"/cuenta/pedidos/[numbe
             </div>
           )}
           <div className="flex flex-wrap gap-3">
+            <a href={orderPdfPath(order.id)} target="_blank" rel="noopener" className={buttonClass("secondary")}>
+              <ReceiptIcon />
+              Ver pedido en PDF
+            </a>
             {order.canRetryPayment && (
               <form action={retryPaymentAction}>
                 <input type="hidden" name="number" value={order.number} />
