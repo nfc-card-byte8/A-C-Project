@@ -1,0 +1,1238 @@
+{
+  "source": "Catalogo_AC_Project.pdf (2026-12-18)",
+  "note": "Precios de referencia en USD tomados de comprobantes; no son precios de venta.",
+  "categories": [
+    {
+      "slug": "perfumeria",
+      "name": "Perfumería"
+    },
+    {
+      "slug": "cuidado-facial",
+      "name": "Cuidado facial"
+    },
+    {
+      "slug": "maquillaje",
+      "name": "Maquillaje"
+    },
+    {
+      "slug": "moda-y-accesorios",
+      "name": "Moda y accesorios"
+    },
+    {
+      "slug": "deporte-y-estilo-de-vida",
+      "name": "Deporte y estilo de vida"
+    }
+  ],
+  "products": [
+    {
+      "slug": "bharara-king-men-edp",
+      "name": "Bharara King Men EDP",
+      "brand": "Bharara",
+      "category": "perfumeria",
+      "description": "Eau de Parfum masculina de Bharara, 100 ml.",
+      "attributes": {
+        "genero": "Masculina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/bharara-king-men-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-001",
+          "name": "Estándar",
+          "referencePriceCents": 3995,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "asad-edp",
+      "name": "Asad EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Aroma intenso y especiado",
+      "attributes": {
+        "formato": "100 ml"
+      },
+      "image": "/products/asad-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-002",
+          "name": "Estándar",
+          "referencePriceCents": 3700,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "hawas-verde-men-edp",
+      "name": "Hawas Verde Men EDP",
+      "brand": "Rasasi",
+      "category": "perfumeria",
+      "description": "Eau de Parfum masculina de Rasasi, 100 ml.",
+      "attributes": {
+        "genero": "Masculina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/hawas-verde-men-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-003",
+          "name": "Estándar",
+          "referencePriceCents": 3575,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "angham-second-song-women-edp",
+      "name": "Angham Second Song Women EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Eau de Parfum femenina de Lattafa, 100 ml.",
+      "attributes": {
+        "genero": "Femenina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/angham-second-song-women-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-004",
+          "name": "Estándar",
+          "referencePriceCents": 3275,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "afeef-edp",
+      "name": "Afeef EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Fragancia versátil",
+      "attributes": {
+        "formato": "100 ml"
+      },
+      "image": "/products/afeef-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-005",
+          "name": "Estándar",
+          "referencePriceCents": 3250,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "hawas-fire-men-edp",
+      "name": "Hawas Fire Men EDP",
+      "brand": "Rasasi",
+      "category": "perfumeria",
+      "description": "Eau de Parfum masculina de Rasasi, 100 ml.",
+      "attributes": {
+        "genero": "Masculina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/hawas-fire-men-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-006",
+          "name": "Estándar",
+          "referencePriceCents": 3195,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "musamam-white-intense-women-edp",
+      "name": "Musamam White Intense Women EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Eau de Parfum femenina de Lattafa, 100 ml.",
+      "attributes": {
+        "genero": "Femenina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/musamam-white-intense-women-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-007",
+          "name": "Estándar",
+          "referencePriceCents": 2795,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "hawas-elixir-men-edp",
+      "name": "Hawas Elixir Men EDP",
+      "brand": "Rasasi",
+      "category": "perfumeria",
+      "description": "Eau de Parfum masculina de Rasasi, 100 ml.",
+      "attributes": {
+        "genero": "Masculina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/hawas-elixir-men-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-008",
+          "name": "Estándar",
+          "referencePriceCents": 2775,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "hawas-malibu-men-edp",
+      "name": "Hawas Malibu Men EDP",
+      "brand": "Rasasi",
+      "category": "perfumeria",
+      "description": "Eau de Parfum masculina de Rasasi, 100 ml.",
+      "attributes": {
+        "genero": "Masculina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/hawas-malibu-men-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-009",
+          "name": "Estándar",
+          "referencePriceCents": 2750,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "yara-elixir-women-edp",
+      "name": "Yara Elixir Women EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Eau de Parfum femenina de Lattafa, 100 ml.",
+      "attributes": {
+        "genero": "Femenina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/yara-elixir-women-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-010",
+          "name": "Estándar",
+          "referencePriceCents": 2495,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "marshmallow-blush-women-edp",
+      "name": "Marshmallow Blush Women EDP",
+      "brand": "Paris Corner",
+      "category": "perfumeria",
+      "description": "Eau de Parfum femenina de Paris Corner, 100 ml.",
+      "attributes": {
+        "genero": "Femenina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/marshmallow-blush-women-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-011",
+          "name": "Estándar",
+          "referencePriceCents": 2475,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "club-de-nuit-women-edp",
+      "name": "Club de Nuit Women EDP",
+      "brand": "Armaf",
+      "category": "perfumeria",
+      "description": "Eau de Parfum femenina de Armaf, 105 ml.",
+      "attributes": {
+        "genero": "Femenina",
+        "concentracion": "Eau de Parfum",
+        "formato": "105 ml"
+      },
+      "image": "/products/club-de-nuit-women-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-012",
+          "name": "Estándar",
+          "referencePriceCents": 2375,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "angham-women-edp",
+      "name": "Angham Women EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Eau de Parfum femenina de Lattafa, 100 ml.",
+      "attributes": {
+        "genero": "Femenina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/angham-women-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-013",
+          "name": "Estándar",
+          "referencePriceCents": 2295,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "club-de-nuit-intense-bestia-men-edt",
+      "name": "Club de Nuit Intense Bestia Men EDT",
+      "brand": "Armaf",
+      "category": "perfumeria",
+      "description": "Eau de Toilette masculina de Armaf, 105 ml.",
+      "attributes": {
+        "genero": "Masculina",
+        "concentracion": "Eau de Toilette",
+        "formato": "105 ml"
+      },
+      "image": "/products/club-de-nuit-intense-bestia-men-edt.jpg",
+      "variants": [
+        {
+          "sku": "AC-014",
+          "name": "Estándar",
+          "referencePriceCents": 2295,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "asad-bourbon-men-edp",
+      "name": "Asad Bourbon Men EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Eau de Parfum masculina de Lattafa, 100 ml.",
+      "attributes": {
+        "genero": "Masculina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/asad-bourbon-men-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-015",
+          "name": "Estándar",
+          "referencePriceCents": 2295,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "khamrah-unisex-edp",
+      "name": "Khamrah Unisex EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Eau de Parfum unisex de Lattafa, 100 ml.",
+      "attributes": {
+        "genero": "Unisex",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/khamrah-unisex-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-016",
+          "name": "Estándar",
+          "referencePriceCents": 2295,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "odyssey-mandarin-sky-unisex-edp",
+      "name": "Odyssey Mandarin Sky Unisex EDP",
+      "brand": "Armaf",
+      "category": "perfumeria",
+      "description": "Eau de Parfum unisex de Armaf, 100 ml.",
+      "attributes": {
+        "genero": "Unisex",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/odyssey-mandarin-sky-unisex-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-017",
+          "name": "Estándar",
+          "referencePriceCents": 2250,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "mayar-cherry-intense-edp",
+      "name": "Mayar Cherry Intense EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Eau de Parfum femenina de Lattafa, 100 ml.",
+      "attributes": {
+        "genero": "Femenina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/mayar-cherry-intense-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-018",
+          "name": "Estándar",
+          "referencePriceCents": 2145,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "odyssey-candee-women",
+      "name": "Odyssey Candee Women",
+      "brand": "Armaf",
+      "category": "perfumeria",
+      "description": "Eau de Parfum femenina de Armaf, 100 ml.",
+      "attributes": {
+        "genero": "Femenina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/odyssey-candee-women.jpg",
+      "variants": [
+        {
+          "sku": "AC-019",
+          "name": "Estándar",
+          "referencePriceCents": 1845,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "delilah-pour-femme-edp",
+      "name": "Delilah Pour Femme EDP",
+      "brand": "Maison Alhambra",
+      "category": "perfumeria",
+      "description": "Eau de Parfum femenina de Maison Alhambra, 100 ml.",
+      "attributes": {
+        "genero": "Femenina",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/delilah-pour-femme-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-020",
+          "name": "Estándar",
+          "referencePriceCents": 1650,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "opulent-dubai-unisex-edp",
+      "name": "Opulent Dubai Unisex EDP",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Eau de Parfum unisex de Lattafa, 100 ml.",
+      "attributes": {
+        "genero": "Unisex",
+        "concentracion": "Eau de Parfum",
+        "formato": "100 ml"
+      },
+      "image": "/products/opulent-dubai-unisex-edp.jpg",
+      "variants": [
+        {
+          "sku": "AC-021",
+          "name": "Estándar",
+          "referencePriceCents": 1550,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "armani-code-parfum-refill",
+      "name": "Armani Code Parfum – Refill",
+      "brand": "Giorgio Armani",
+      "category": "perfumeria",
+      "description": "Recarga de fragancia masculina Armani Code Parfum.",
+      "attributes": {
+        "formato": "5.1 oz"
+      },
+      "image": "/products/armani-code-parfum-refill.jpg",
+      "variants": [
+        {
+          "sku": "AC-022",
+          "name": "Estándar",
+          "referencePriceCents": 12498,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "khamrah-edp-spray",
+      "name": "Khamrah EDP Spray",
+      "brand": "Lattafa",
+      "category": "perfumeria",
+      "description": "Fragancia unisex Eau de Parfum.",
+      "attributes": {
+        "formato": "3.4 oz"
+      },
+      "image": "/products/khamrah-edp-spray.jpg",
+      "variants": [
+        {
+          "sku": "AC-023",
+          "name": "Estándar",
+          "referencePriceCents": 2699,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "juego-de-limpieza-doble-de-2-pasos",
+      "name": "Juego de limpieza doble de 2 pasos",
+      "brand": "Mixsoon",
+      "category": "cuidado-facial",
+      "description": "Espuma de cica y aceite limpiador para una limpieza profunda e hidratante.",
+      "attributes": {
+        "formato": "Kit"
+      },
+      "image": "/products/juego-de-limpieza-doble-de-2-pasos.jpg",
+      "variants": [
+        {
+          "sku": "AC-024",
+          "name": "Estándar",
+          "referencePriceCents": 2590,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "crema-de-gelatina-de-colageno",
+      "name": "Crema de gelatina de colágeno",
+      "brand": "Medicube",
+      "category": "cuidado-facial",
+      "description": "Hidratación y apoyo a la barrera cutánea.",
+      "attributes": {
+        "formato": "1.69 oz"
+      },
+      "image": "/products/crema-de-gelatina-de-colageno.jpg",
+      "variants": [
+        {
+          "sku": "AC-025",
+          "name": "Estándar",
+          "referencePriceCents": 960,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "pdrn-pink-glow-serum",
+      "name": "PDRN Pink Glow Serum",
+      "brand": "Medicube",
+      "category": "cuidado-facial",
+      "description": "Suero con PDRN, péptidos y niacinamida.",
+      "attributes": {},
+      "image": "/products/pdrn-pink-glow-serum.jpg",
+      "variants": [
+        {
+          "sku": "AC-026",
+          "name": "Estándar",
+          "referencePriceCents": 1323,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "booster-pro-x2tm",
+      "name": "Booster Pro X2™",
+      "brand": "Medicube",
+      "category": "cuidado-facial",
+      "description": "Dispositivo de belleza 7 en 1 para rutina facial.",
+      "attributes": {},
+      "image": "/products/booster-pro-x2tm.jpg",
+      "variants": [
+        {
+          "sku": "AC-027",
+          "name": "Estándar",
+          "referencePriceCents": 14900,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "pdrn-volufiline-nad-stick-balm",
+      "name": "PDRN Volufiline NAD Stick Balm",
+      "brand": "Medicube",
+      "category": "cuidado-facial",
+      "description": "Bálsamo multiuso para zonas de líneas finas.",
+      "attributes": {},
+      "image": "/products/pdrn-volufiline-nad-stick-balm.jpg",
+      "variants": [
+        {
+          "sku": "AC-028",
+          "name": "Estándar",
+          "referencePriceCents": 1190,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "mascara-de-envoltura-de-colageno",
+      "name": "Máscara de envoltura de colágeno",
+      "brand": "Medicube",
+      "category": "cuidado-facial",
+      "description": "Mascarilla facial despegable con colágeno hidrolizado.",
+      "attributes": {},
+      "image": "/products/mascara-de-envoltura-de-colageno.jpg",
+      "variants": [
+        {
+          "sku": "AC-029",
+          "name": "Estándar",
+          "referencePriceCents": 1330,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "serum-jelly-mist-con-colageno-pdrn",
+      "name": "Serum Jelly Mist con colágeno PDRN",
+      "brand": "Medicube",
+      "category": "cuidado-facial",
+      "description": "Bruma facial con PDRN, colágeno y ácido hialurónico.",
+      "attributes": {},
+      "image": "/products/serum-jelly-mist-con-colageno-pdrn.jpg",
+      "variants": [
+        {
+          "sku": "AC-030",
+          "name": "Estándar",
+          "referencePriceCents": 941,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "suero-de-crecimiento-de-pestanas",
+      "name": "Suero de crecimiento de pestañas",
+      "brand": "ForChics",
+      "category": "cuidado-facial",
+      "description": "Fórmula con péptidos para ayudar a fortalecer y mejorar el aspecto de las pestañas.",
+      "attributes": {},
+      "image": "/products/suero-de-crecimiento-de-pestanas.jpg",
+      "variants": [
+        {
+          "sku": "AC-031",
+          "name": "Estándar",
+          "referencePriceCents": 2600,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "facial-cleanser-zero-pore-capsule-foam",
+      "name": "Facial Cleanser Zero Pore Capsule Foam",
+      "brand": "Medicube",
+      "category": "cuidado-facial",
+      "description": "Limpiador facial para limpieza diaria.",
+      "attributes": {
+        "formato": "4.23 oz"
+      },
+      "image": "/products/facial-cleanser-zero-pore-capsule-foam.jpg",
+      "variants": [
+        {
+          "sku": "AC-032",
+          "name": "Estándar",
+          "referencePriceCents": 1490,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "hyalu-cica-water-fit-sun-serum",
+      "name": "Hyalu-Cica Water-Fit Sun Serum",
+      "brand": "SKIN1004",
+      "category": "cuidado-facial",
+      "description": "Protector solar facial con centella y ácido hialurónico.",
+      "attributes": {
+        "formato": "50 ml"
+      },
+      "image": "/products/hyalu-cica-water-fit-sun-serum.jpg",
+      "variants": [
+        {
+          "sku": "AC-033",
+          "name": "Estándar",
+          "referencePriceCents": 2690,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "hyalu-cica-water-fit-sun-serum-uv",
+      "name": "Hyalu-CICA Water-Fit Sun Serum UV",
+      "brand": "SKIN1004",
+      "category": "cuidado-facial",
+      "description": "Protector solar en formato twin pack.",
+      "attributes": {
+        "formato": "50 ml × 2 (pack x8)"
+      },
+      "image": "/products/hyalu-cica-water-fit-sun-serum-uv.jpg",
+      "variants": [
+        {
+          "sku": "AC-034",
+          "name": "Estándar",
+          "referencePriceCents": 19440,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "345-relief-cream",
+      "name": "345 Relief Cream",
+      "brand": "Dr. Althea",
+      "category": "cuidado-facial",
+      "description": "Crema calmante para el cuidado diario.",
+      "attributes": {
+        "formato": "50 ml · pack de 2 (x3)"
+      },
+      "image": "/products/345-relief-cream.jpg",
+      "variants": [
+        {
+          "sku": "AC-035",
+          "name": "Estándar",
+          "referencePriceCents": 13770,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "vitamin-c-boosting-serum",
+      "name": "Vitamin C Boosting Serum",
+      "brand": "Dr. Althea",
+      "category": "cuidado-facial",
+      "description": "Suero facial con vitamina C.",
+      "attributes": {
+        "formato": "30 ml · pack de 2"
+      },
+      "image": "/products/vitamin-c-boosting-serum.jpg",
+      "variants": [
+        {
+          "sku": "AC-036",
+          "name": "Estándar",
+          "referencePriceCents": 4063,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "set-glass-glow-de-7-dias",
+      "name": "Set Glass Glow de 7 días",
+      "brand": "Medicube",
+      "category": "cuidado-facial",
+      "description": "Set de rutina facial con crema de gelatina de colágeno.",
+      "attributes": {
+        "formato": "2 sets"
+      },
+      "image": "/products/set-glass-glow-de-7-dias.jpg",
+      "variants": [
+        {
+          "sku": "AC-037",
+          "name": "Estándar",
+          "referencePriceCents": 12320,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "the-vita-a-retinal-shot-duo-set",
+      "name": "The Vita A Retinal Shot Duo Set",
+      "brand": "Celimax",
+      "category": "cuidado-facial",
+      "description": "Retinal 0.1% y Matrixyl 3% para rutina antiedad.",
+      "attributes": {
+        "formato": "Duo set"
+      },
+      "image": "/products/the-vita-a-retinal-shot-duo-set.jpg",
+      "variants": [
+        {
+          "sku": "AC-038",
+          "name": "Estándar",
+          "referencePriceCents": 2660,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "rosy-mcmichael-vol-2-rosa-dream",
+      "name": "Rosy McMichael Vol. 2 – Rosa Dream",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Paleta/colección de maquillaje.",
+      "attributes": {
+        "formato": "x2"
+      },
+      "image": "/products/rosy-mcmichael-vol-2-rosa-dream.jpg",
+      "variants": [
+        {
+          "sku": "AC-039",
+          "name": "Estándar",
+          "referencePriceCents": 3600,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "bye-filter-bundle",
+      "name": "Bye Filter Bundle",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Set de maquillaje.",
+      "attributes": {},
+      "image": "/products/bye-filter-bundle.jpg",
+      "variants": [
+        {
+          "sku": "AC-040",
+          "name": "Estándar",
+          "referencePriceCents": 2700,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "lip-blur-liquid-red-velvet",
+      "name": "Lip Blur Liquid – Red Velvet",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Labial líquido efecto difuminado.",
+      "attributes": {},
+      "image": "/products/lip-blur-liquid-red-velvet.jpg",
+      "variants": [
+        {
+          "sku": "AC-041",
+          "name": "Estándar",
+          "referencePriceCents": 700,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "lip-blur-liquid-teddy-treat",
+      "name": "Lip Blur Liquid – Teddy Treat",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Labial líquido efecto difuminado.",
+      "attributes": {},
+      "image": "/products/lip-blur-liquid-teddy-treat.jpg",
+      "variants": [
+        {
+          "sku": "AC-042",
+          "name": "Estándar",
+          "referencePriceCents": 700,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "lip-blur-liquid-sugar-berry",
+      "name": "Lip Blur Liquid – Sugar Berry",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Labial líquido efecto difuminado.",
+      "attributes": {},
+      "image": "/products/lip-blur-liquid-sugar-berry.jpg",
+      "variants": [
+        {
+          "sku": "AC-043",
+          "name": "Estándar",
+          "referencePriceCents": 700,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "lip-blur-liquid-jam-cloud",
+      "name": "Lip Blur Liquid – Jam Cloud",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Labial líquido efecto difuminado.",
+      "attributes": {},
+      "image": "/products/lip-blur-liquid-jam-cloud.jpg",
+      "variants": [
+        {
+          "sku": "AC-044",
+          "name": "Estándar",
+          "referencePriceCents": 700,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "liquid-gel-tint-better-in-pink",
+      "name": "Liquid Gel Tint – Better in Pink",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Tinte líquido en tono rosa.",
+      "attributes": {},
+      "image": "/products/liquid-gel-tint-better-in-pink.jpg",
+      "variants": [
+        {
+          "sku": "AC-045",
+          "name": "Estándar",
+          "referencePriceCents": 550,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "liquid-gel-tint-magenta-moves",
+      "name": "Liquid Gel Tint – Magenta Moves",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Tinte líquido en tono magenta.",
+      "attributes": {},
+      "image": "/products/liquid-gel-tint-magenta-moves.jpg",
+      "variants": [
+        {
+          "sku": "AC-046",
+          "name": "Estándar",
+          "referencePriceCents": 550,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "liquid-gel-tint-tender-rose",
+      "name": "Liquid Gel Tint – Tender Rose",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Tinte líquido en tono rosa suave.",
+      "attributes": {},
+      "image": "/products/liquid-gel-tint-tender-rose.jpg",
+      "variants": [
+        {
+          "sku": "AC-047",
+          "name": "Estándar",
+          "referencePriceCents": 550,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "liquid-gel-tint-wine-oclock",
+      "name": "Liquid Gel Tint – Wine O’Clock",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Tinte líquido en tono vino.",
+      "attributes": {},
+      "image": "/products/liquid-gel-tint-wine-oclock.jpg",
+      "variants": [
+        {
+          "sku": "AC-048",
+          "name": "Estándar",
+          "referencePriceCents": 550,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "liquid-gel-tint-bearly-brown",
+      "name": "Liquid Gel Tint – Bearly Brown",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Tinte líquido de labios.",
+      "attributes": {},
+      "image": "/products/liquid-gel-tint-bearly-brown.jpg",
+      "variants": [
+        {
+          "sku": "AC-049",
+          "name": "Estándar",
+          "referencePriceCents": 550,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "liquid-gel-tint-red-crush",
+      "name": "Liquid Gel Tint – Red Crush",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Tinte líquido de labios.",
+      "attributes": {},
+      "image": "/products/liquid-gel-tint-red-crush.jpg",
+      "variants": [
+        {
+          "sku": "AC-050",
+          "name": "Estándar",
+          "referencePriceCents": 550,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "liquid-gel-tint-terracotta-tease",
+      "name": "Liquid Gel Tint – Terracotta Tease",
+      "brand": "Beauty Creations",
+      "category": "maquillaje",
+      "description": "Tinte líquido de labios.",
+      "attributes": {},
+      "image": "/products/liquid-gel-tint-terracotta-tease.jpg",
+      "variants": [
+        {
+          "sku": "AC-051",
+          "name": "Estándar",
+          "referencePriceCents": 550,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "ellington-jacquard-halter-midi-dress-pink",
+      "name": "Ellington Jacquard Halter Midi Dress – Pink",
+      "brand": "Fashion Nova",
+      "category": "moda-y-accesorios",
+      "description": "Vestido midi con escote halter.",
+      "attributes": {},
+      "image": "/products/ellington-jacquard-halter-midi-dress-pink.jpg",
+      "variants": [
+        {
+          "sku": "AC-052-L",
+          "name": "Talla L",
+          "referencePriceCents": 3599,
+          "referenceCurrency": "USD"
+        },
+        {
+          "sku": "AC-052-S",
+          "name": "Talla S",
+          "referencePriceCents": 3599,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "ellington-jacquard-halter-midi-dress-light-blue",
+      "name": "Ellington Jacquard Halter Midi Dress – Light Blue",
+      "brand": "Fashion Nova",
+      "category": "moda-y-accesorios",
+      "description": "Vestido midi en azul claro.",
+      "attributes": {},
+      "image": "/products/ellington-jacquard-halter-midi-dress-light-blue.jpg",
+      "variants": [
+        {
+          "sku": "AC-053-S",
+          "name": "Talla S",
+          "referencePriceCents": 3599,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "daphne-chiffon-cowl-neck-mini-dress-yellow",
+      "name": "Daphne Chiffon Cowl Neck Mini Dress – Yellow",
+      "brand": "Fashion Nova",
+      "category": "moda-y-accesorios",
+      "description": "Vestido mini de gasa con escote drapeado.",
+      "attributes": {},
+      "image": "/products/daphne-chiffon-cowl-neck-mini-dress-yellow.jpg",
+      "variants": [
+        {
+          "sku": "AC-054-S",
+          "name": "Talla S",
+          "referencePriceCents": 1999,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "ellena-handbag-brown",
+      "name": "Ellena Handbag – Brown",
+      "brand": "Fashion Nova",
+      "category": "moda-y-accesorios",
+      "description": "Bolso de mano marrón.",
+      "attributes": {},
+      "image": "/products/ellena-handbag-brown.jpg",
+      "variants": [
+        {
+          "sku": "AC-055-OS",
+          "name": "Talla única",
+          "referencePriceCents": 1199,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "alena-halter-midi-dress-black",
+      "name": "Alena Halter Midi Dress – Black",
+      "brand": "Fashion Nova",
+      "category": "moda-y-accesorios",
+      "description": "Vestido midi negro.",
+      "attributes": {},
+      "image": "/products/alena-halter-midi-dress-black.jpg",
+      "variants": [
+        {
+          "sku": "AC-056-S",
+          "name": "Talla S",
+          "referencePriceCents": 1199,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "love-you-forever-short-sleeve-pj-pant-set",
+      "name": "Love You Forever Short Sleeve PJ Pant Set",
+      "brand": "Fashion Nova",
+      "category": "moda-y-accesorios",
+      "description": "Conjunto de pijama de manga corta.",
+      "attributes": {},
+      "image": "/products/love-you-forever-short-sleeve-pj-pant-set.jpg",
+      "variants": [
+        {
+          "sku": "AC-057-L",
+          "name": "Talla L",
+          "referencePriceCents": 1199,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "sunday-stroll-faux-leather-shoulder-handbag",
+      "name": "Sunday Stroll Faux Leather Shoulder Handbag",
+      "brand": "Fashion Nova",
+      "category": "moda-y-accesorios",
+      "description": "Bolso de hombro efecto piel.",
+      "attributes": {},
+      "image": "/products/sunday-stroll-faux-leather-shoulder-handbag.jpg",
+      "variants": [
+        {
+          "sku": "AC-058-OS",
+          "name": "Talla única",
+          "referencePriceCents": 999,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "stanley-iceflow-2-0",
+      "name": "Stanley IceFlow 2.0",
+      "brand": "Stanley",
+      "category": "deporte-y-estilo-de-vida",
+      "description": "Vaso térmico con pajita, tapa giratoria y asa.",
+      "attributes": {
+        "formato": "30 oz"
+      },
+      "image": "/products/stanley-iceflow-2-0.jpg",
+      "variants": [
+        {
+          "sku": "AC-059",
+          "name": "Estándar",
+          "referencePriceCents": 2626,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "conjunto-pijama-saten",
+      "name": "Conjunto pijama satén",
+      "brand": "Victoria’s Secret",
+      "category": "deporte-y-estilo-de-vida",
+      "description": "Camiseta de manga corta y pantalón corto.",
+      "attributes": {
+        "formato": "XS–XXL"
+      },
+      "image": "/products/conjunto-pijama-saten.jpg",
+      "variants": [
+        {
+          "sku": "AC-060",
+          "name": "Estándar",
+          "referencePriceCents": 2798,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "levis-cinch-baggy",
+      "name": "Levi’s Cinch Baggy",
+      "brand": "Levi’s",
+      "category": "deporte-y-estilo-de-vida",
+      "description": "Jeans de mujer de corte baggy.",
+      "attributes": {
+        "formato": "Talla 28"
+      },
+      "image": "/products/levis-cinch-baggy.jpg",
+      "variants": [
+        {
+          "sku": "AC-061",
+          "name": "Estándar",
+          "referencePriceCents": 5999,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "pelotas-de-tenis-de-practica",
+      "name": "Pelotas de tenis de práctica",
+      "brand": "SHYUAJIE",
+      "category": "deporte-y-estilo-de-vida",
+      "description": "Pack de 6 pelotas de entrenamiento.",
+      "attributes": {
+        "formato": "6 unidades"
+      },
+      "image": "/products/pelotas-de-tenis-de-practica.jpg",
+      "variants": [
+        {
+          "sku": "AC-062",
+          "name": "Estándar",
+          "referencePriceCents": 999,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "raqueta-federer-recreativa",
+      "name": "Raqueta Federer recreativa",
+      "brand": "Wilson",
+      "category": "deporte-y-estilo-de-vida",
+      "description": "Raqueta para adultos, agarre 3 – 4 3/8.",
+      "attributes": {
+        "formato": "Adulto"
+      },
+      "image": "/products/raqueta-federer-recreativa.jpg",
+      "variants": [
+        {
+          "sku": "AC-063",
+          "name": "Estándar",
+          "referencePriceCents": 3035,
+          "referenceCurrency": "USD"
+        }
+      ]
+    },
+    {
+      "slug": "raqueta-intrigue-se-105",
+      "name": "Raqueta Intrigue SE 105",
+      "brand": "Wilson",
+      "category": "deporte-y-estilo-de-vida",
+      "description": "Raqueta para adultos con encordado de tensión media.",
+      "attributes": {
+        "formato": "Adulto"
+      },
+      "image": "/products/raqueta-intrigue-se-105.jpg",
+      "variants": [
+        {
+          "sku": "AC-064",
+          "name": "Estándar",
+          "referencePriceCents": 8999,
+          "referenceCurrency": "USD"
+        }
+      ]
+    }
+  ]
+}
