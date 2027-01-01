@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CancelOrderForm } from "@/components/account/cancel-order-form";
-import { OrderDetail } from "@/components/account/order-summary";
+import { OrderReceipt } from "@/components/account/order-receipt";
+import { OrderHistory, OrderStatusCard } from "@/components/account/order-summary";
 import { SubmitButton } from "@/components/forms/fields";
 import { PageHeader } from "@/components/panel/panel-layout";
+import { ChatIcon } from "@/components/ui/icons";
 import { buttonClass } from "@/components/ui/styles";
 import { getMyOrder } from "@/server/orders";
 import Loading from "../../loading";
@@ -41,7 +43,7 @@ async function Order({ params, searchParams }: PageProps<"/cuenta/pedidos/[numbe
       />
       {query.nuevo && (
         <p role="status" className="mb-4 rounded-md bg-green-50 p-4 text-sm text-green-900">
-          ¡Gracias por tu compra! Te enviamos la confirmación por correo.
+          {order.whatsappUrl ? "¡Recibimos tu pedido! Falta un paso: envíanoslo por WhatsApp para coordinar el pago." : "¡Gracias por tu compra! Ya tenemos tu pedido."}
         </p>
       )}
       {result && (
@@ -49,49 +51,44 @@ async function Order({ params, searchParams }: PageProps<"/cuenta/pedidos/[numbe
           {result.text}
         </p>
       )}
-      <OrderDetail
-        order={{
-          number: order.number,
-          status: order.status,
-          placedAt: order.placedAt,
-          paymentMethod: order.paymentMethod,
-          shippingMethodName: order.shippingMethodName,
-          carrier: order.carrier,
-          trackingNumber: order.trackingNumber,
-          shippingAddress: order.shippingAddress,
-          items: order.items,
-          subtotalCents: order.subtotalCents,
-          discountCents: order.discountCents,
-          shippingCents: order.shippingCents,
-          taxCents: order.taxCents,
-          totalCents: order.totalCents,
-          history: order.timeline.map((t) => ({ status: t.status, createdAt: t.at, note: t.note })),
-        }}
-        actions={
-          <>
-            {order.paymentInstructions.length > 0 && (
-              <div className="rounded-md bg-mist p-4 text-sm">
-                <p className="mb-2 font-medium">Datos para tu transferencia o depósito</p>
-                <ul className="space-y-0.5">
-                  {order.paymentInstructions.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-                <p className="mt-2 text-ink-soft">Cuando recibamos el pago te avisaremos por correo y prepararemos tu pedido.</p>
+      <div className="space-y-6">
+        <OrderStatusCard order={order}>
+          {order.whatsappUrl && (
+            <div className="flex flex-col gap-4 rounded-md bg-mist p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="text-sm">
+                <p className="font-medium">Coordina el pago por WhatsApp</p>
+                <p className="text-ink-soft">Se abre el chat con administración y tu pedido ya escrito. Solo tienes que enviarlo.</p>
               </div>
-            )}
-            <div className="flex flex-wrap gap-3">
-              {order.canRetryPayment && (
-                <form action={retryPaymentAction}>
-                  <input type="hidden" name="number" value={order.number} />
-                  <SubmitButton pendingText="Abriendo el pago…">Pagar ahora con tarjeta</SubmitButton>
-                </form>
-              )}
-              {order.canCancel && <CancelOrderForm action={cancelOrderAction} number={order.number} />}
+              <a href={order.whatsappUrl} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "shrink-0")}>
+                <ChatIcon />
+                Enviar pedido por WhatsApp
+              </a>
             </div>
-          </>
-        }
-      />
+          )}
+          {order.paymentInstructions.length > 0 && (
+            <div className="rounded-md bg-mist p-4 text-sm">
+              <p className="mb-2 font-medium">Datos para tu transferencia o depósito</p>
+              <ul className="space-y-0.5">
+                {order.paymentInstructions.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+              <p className="mt-2 text-ink-soft">Cuando recibamos el pago te avisaremos por correo y prepararemos tu pedido.</p>
+            </div>
+          )}
+          <div className="flex flex-wrap gap-3">
+            {order.canRetryPayment && (
+              <form action={retryPaymentAction}>
+                <input type="hidden" name="number" value={order.number} />
+                <SubmitButton pendingText="Abriendo el pago…">Pagar ahora con tarjeta</SubmitButton>
+              </form>
+            )}
+            {order.canCancel && <CancelOrderForm action={cancelOrderAction} number={order.number} />}
+          </div>
+        </OrderStatusCard>
+        <OrderReceipt order={order} />
+        <OrderHistory history={order.timeline.map((t) => ({ status: t.status, createdAt: t.at, note: t.note }))} />
+      </div>
     </>
   );
 }

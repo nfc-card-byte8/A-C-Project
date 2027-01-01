@@ -34,7 +34,7 @@ async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["par
   const pay = statusInfo(PAYMENT_STATUS, order.paymentStatus);
   const lastPayment = order.payments[0];
   const manualPending =
-    lastPayment && lastPayment.status === "pending" && (lastPayment.provider === "bank_transfer" || lastPayment.provider === "cash_on_delivery");
+    lastPayment && lastPayment.status === "pending" && ["whatsapp", "bank_transfer", "cash_on_delivery"].includes(lastPayment.provider);
 
   return (
     <>
@@ -85,7 +85,7 @@ async function Order({ params }: { params: PageProps<"/admin/pedidos/[id]">["par
                 Confirmar cobro
               </h2>
               <p className="mb-3 text-sm text-ink-soft">
-                {PAYMENT_METHOD[lastPayment.provider]} por {formatPrice(lastPayment.amountCents)}. Confírmalo cuando el dinero esté en la cuenta.
+                {PAYMENT_METHOD[lastPayment.provider]}: {formatPrice(lastPayment.amountCents)}. Confírmalo cuando el dinero esté en la cuenta.
               </p>
               <ConfirmPaymentForm action={confirmPaymentAction} orderId={order.id} />
             </section>

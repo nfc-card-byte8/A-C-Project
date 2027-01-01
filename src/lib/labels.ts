@@ -37,6 +37,7 @@ export const TICKET_CATEGORY: Record<string, string> = {
 };
 
 export const PAYMENT_METHOD: Record<string, string> = {
+  whatsapp: "Coordinado por WhatsApp",
   payphone: "Tarjeta de crédito o débito (Payphone)",
   transfer: "Transferencia bancaria",
   bank_transfer: "Transferencia bancaria",

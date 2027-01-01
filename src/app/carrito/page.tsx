@@ -130,7 +130,7 @@ async function CartContents() {
           </p>
         ) : (
           <Link href="/checkout" className={buttonClass("primary", "mt-5 w-full")}>
-            Continuar con el pago
+            Continuar con el pedido
           </Link>
         )}
         <Link href="/productos" className={buttonClass("ghost", "mt-2 w-full")}>
